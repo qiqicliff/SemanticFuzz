@@ -1,0 +1,1011 @@
+{
+ "torch.nn.functional.conv2d": {
+  "param": {
+   "input": [
+    "Tensor"
+   ],
+   "weight": [
+    "Tensor"
+   ],
+   "bias": [
+    "Tensor"
+   ],
+   "stride": [
+    "tuple",
+    "int"
+   ],
+   "padding": [
+    "tuple",
+    "int",
+    "str"
+   ],
+   "dilation": [
+    "tuple",
+    "int"
+   ],
+   "groups": [
+    "int"
+   ]
+  },
+  "functionality": [
+   "支持TensorFloat32",
+   "支持复数数据类型",
+   "CUDA+CuDNN下可能使用非确定性算法",
+   "padding='same'时对偶数长度权重和奇数膨胀不支持高效率"
+  ]
+ },
+ "torch.amin": {
+  "param": {
+   "input": [
+    "Tensor"
+   ],
+   "dim": [
+    "int",
+    "tuple of ints"
+   ],
+   "keepdim": [
+    "bool"
+   ],
+   "out": [
+    "Tensor"
+   ]
+  },
+  "functionality": [
+   "支持在多个维度上进行约简",
+   "不返回索引",
+   "梯度均匀分配给相等值",
+   "与max/min的梯度传播方式不同",
+   "当keepdim为True时，输出张量在指定维度上大小为1",
+   "当keepdim为False时，输出张量会压缩指定维度"
+  ]
+ },
+ "torch.promote_types": {
+  "param": {
+   "type1": [
+    "torch.dtype"
+   ],
+   "type2": [
+    "torch.dtype"
+   ]
+  },
+  "functionality": [
+   "返回最小尺寸且标量种类不小于任一输入类型的dtype"
+  ]
+ },
+ "torch.distributed.get_group_rank": {
+  "param": {
+   "group": [
+    "torch.distributed.distributed_c10d.ProcessGroup"
+   ],
+   "global_rank": [
+    "int"
+   ]
+  },
+  "functionality": [
+   "将全局秩转换为组内秩",
+   "在默认进程组上调用时返回恒等映射"
+  ]
+ },
+ "torch.eye": {
+  "param": {
+   "n": [
+    "int"
+   ],
+   "m": [
+    "int"
+   ],
+   "out": [
+    "Tensor"
+   ],
+   "dtype": [
+    "torch.dtype"
+   ],
+   "layout": [
+    "torch.layout"
+   ],
+   "device": [
+    "torch.device"
+   ],
+   "requires_grad": [
+    "bool"
+   ]
+  },
+  "functionality": [
+   "创建对角线为1、其余为0的二维张量"
+  ]
+ },
+ "torch.nn.init.constant_": {
+  "param": {
+   "tensor": [
+    "torch.Tensor"
+   ],
+   "val": [
+    "float"
+   ]
+  },
+  "functionality": [
+   "用指定值填充输入张量"
+  ]
+ },
+ "torch.movedim": {
+  "param": {
+   "input": [
+    "Tensor"
+   ],
+   "source": [
+    "int",
+    "tuple of ints"
+   ],
+   "destination": [
+    "int",
+    "tuple of ints"
+   ]
+  },
+  "functionality": [
+   "移动指定维度到目标位置",
+   "未移动的维度保持原顺序"
+  ]
+ },
+ "torch.cpu.synchronize": {
+  "param": {
+   "device": [
+    "torch.device",
+    "int",
+    "str"
+   ]
+  },
+  "functionality": [
+   "等待CPU设备上所有流中的内核完成",
+   "用于实现设备无关代码"
+  ]
+ },
+ "torch.special.logit": {
+  "param": {
+   "input": [
+    "Tensor"
+   ],
+   "eps": [
+    "float"
+   ],
+   "out": [
+    "Tensor"
+   ]
+  },
+  "functionality": [
+   "对输入进行logit变换",
+   "当eps不为None时对输入进行钳位",
+   "当eps为None且输入超出[0,1]时返回NaN",
+   "logit计算公式"
+  ]
+ },
+ "torch.argmax": {
+  "param": {
+   "input": [
+    "Tensor"
+   ],
+   "dim": [
+    "int"
+   ],
+   "keepdim": [
+    "bool"
+   ]
+  },
+  "functionality": [
+   "返回输入张量中最大值的索引",
+   "返回指定维度上最大值的索引",
+   "多个最大值时返回第一个的索引",
+   "与torch.max的第二返回值语义一致"
+  ]
+ },
+ "tensorflow.keras.layers.SeparableConvolution2D": {
+  "param": {
+   "filters": [
+    "int"
+   ],
+   "kernel_size": [
+    "int"
+   ],
+   "strides": [
+    "int"
+   ],
+   "padding": [
+    "valid",
+    "same"
+   ],
+   "data_format": [
+    "channels_last",
+    "channels_first"
+   ],
+   "dilation_rate": [
+    "int"
+   ],
+   "depth_multiplier": [
+    "int"
+   ],
+   "activation": [
+    "None"
+   ],
+   "use_bias": [
+    "bool"
+   ],
+   "depthwise_initializer": [
+    "string"
+   ],
+   "pointwise_initializer": [
+    "string"
+   ],
+   "bias_initializer": [
+    "string"
+   ],
+   "depthwise_regularizer": [
+    "None"
+   ],
+   "pointwise_regularizer": [
+    "None"
+   ],
+   "bias_regularizer": [
+    "None"
+   ],
+   "activity_regularizer": [
+    "None"
+   ],
+   "depthwise_constraint": [
+    "None"
+   ],
+   "pointwise_constraint": [
+    "None"
+   ],
+   "bias_constraint": [
+    "None"
+   ]
+  },
+  "functionality": [
+   "执行深度可分离卷积",
+   "添加偏置向量",
+   "可选应用激活函数"
+  ]
+ },
+ "tensorflow.raw_ops.SelectV2": {
+  "param": {
+   "condition": [
+    "bool"
+   ],
+   "t": [
+    "Tensor"
+   ],
+   "e": [
+    "Tensor"
+   ],
+   "name": [
+    "str"
+   ]
+  },
+  "functionality": [
+   "返回与t相同类型的张量"
+  ]
+ },
+ "tensorflow.keras.applications.efficientnet_v2.preprocess_input": {
+  "param": {
+   "x": [
+    "numpy.array",
+    "Tensor"
+   ],
+   "data_format": [
+    "None"
+   ]
+  },
+  "functionality": [
+   "该方法不执行任何处理",
+   "返回输入不变的数据"
+  ]
+ },
+ "tensorflow.queue.PriorityQueue": {
+  "param": {
+   "capacity": [
+    "integer"
+   ],
+   "types": [
+    "DType"
+   ],
+   "shapes": [
+    "TensorShape"
+   ],
+   "names": [
+    "string"
+   ],
+   "shared_name": [
+    "string"
+   ],
+   "name": [
+    "string"
+   ]
+  },
+  "functionality": [
+   "队列按优先级出队",
+   "队列具有有界容量",
+   "每个队列元素是固定长度的张量元组",
+   "优先级必须是int64类型",
+   "enqueue/enqueue_many要求优先级为int64标量/向量",
+   "指定shapes时元素形状必须固定",
+   "未指定shapes时不允许使用dequeue_many",
+   "指定names时dequeue返回字典"
+  ]
+ },
+ "tensorflow.keras.utils.text_dataset_from_directory": {
+  "param": {
+   "directory": [
+    "str"
+   ],
+   "labels": [
+    "str",
+    "list",
+    "tuple"
+   ],
+   "label_mode": [
+    "int",
+    "str"
+   ],
+   "class_names": [
+    "list",
+    "tuple"
+   ],
+   "batch_size": [
+    "int"
+   ],
+   "max_length": [
+    "int"
+   ],
+   "shuffle": [
+    "bool"
+   ],
+   "seed": [
+    "int"
+   ],
+   "validation_split": [
+    "float"
+   ],
+   "subset": [
+    "str"
+   ],
+   "follow_links": [
+    "bool"
+   ],
+   "format": [
+    "str"
+   ],
+   "verbose": [
+    "bool"
+   ]
+  },
+  "functionality": [
+   "根据目录结构自动生成标签",
+   "仅支持.txt文件",
+   "可返回tf.data.Dataset或grain.IterDataset"
+  ]
+ },
+ "tensorflow.raw_ops.ApplyMomentum": {
+  "param": {
+   "var": [
+    "Tensor:float32",
+    "Tensor:float64",
+    "Tensor:int32",
+    "Tensor:uint8",
+    "Tensor:int16",
+    "Tensor:int8",
+    "Tensor:complex64",
+    "Tensor:int64",
+    "Tensor:qint8",
+    "Tensor:quint8",
+    "Tensor:qint32",
+    "Tensor:bfloat16",
+    "Tensor:qint16",
+    "Tensor:quint16",
+    "Tensor:uint16",
+    "Tensor:complex128",
+    "Tensor:half",
+    "Tensor:uint32",
+    "Tensor:uint64"
+   ],
+   "accum": [
+    "Tensor:float32",
+    "Tensor:float64",
+    "Tensor:int32",
+    "Tensor:uint8",
+    "Tensor:int16",
+    "Tensor:int8",
+    "Tensor:complex64",
+    "Tensor:int64",
+    "Tensor:qint8",
+    "Tensor:quint8",
+    "Tensor:qint32",
+    "Tensor:bfloat16",
+    "Tensor:qint16",
+    "Tensor:quint16",
+    "Tensor:uint16",
+    "Tensor:complex128",
+    "Tensor:half",
+    "Tensor:uint32",
+    "Tensor:uint64"
+   ],
+   "lr": [
+    "Tensor:float32",
+    "Tensor:float64",
+    "Tensor:int32",
+    "Tensor:uint8",
+    "Tensor:int16",
+    "Tensor:int8",
+    "Tensor:complex64",
+    "Tensor:int64",
+    "Tensor:qint8",
+    "Tensor:quint8",
+    "Tensor:qint32",
+    "Tensor:bfloat16",
+    "Tensor:qint16",
+    "Tensor:quint16",
+    "Tensor:uint16",
+    "Tensor:complex128",
+    "Tensor:half",
+    "Tensor:uint32",
+    "Tensor:uint64"
+   ],
+   "grad": [
+    "Tensor:float32",
+    "Tensor:float64",
+    "Tensor:int32",
+    "Tensor:uint8",
+    "Tensor:int16",
+    "Tensor:int8",
+    "Tensor:complex64",
+    "Tensor:int64",
+    "Tensor:qint8",
+    "Tensor:quint8",
+    "Tensor:qint32",
+    "Tensor:bfloat16",
+    "Tensor:qint16",
+    "Tensor:quint16",
+    "Tensor:uint16",
+    "Tensor:complex128",
+    "Tensor:half",
+    "Tensor:uint32",
+    "Tensor:uint64"
+   ],
+   "momentum": [
+    "Tensor:float32",
+    "Tensor:float64",
+    "Tensor:int32",
+    "Tensor:uint8",
+    "Tensor:int16",
+    "Tensor:int8",
+    "Tensor:complex64",
+    "Tensor:int64",
+    "Tensor:qint8",
+    "Tensor:quint8",
+    "Tensor:qint32",
+    "Tensor:bfloat16",
+    "Tensor:qint16",
+    "Tensor:quint16",
+    "Tensor:uint16",
+    "Tensor:complex128",
+    "Tensor:half",
+    "Tensor:uint32",
+    "Tensor:uint64"
+   ],
+   "use_locking": [
+    "bool"
+   ],
+   "use_nesterov": [
+    "bool"
+   ],
+   "name": [
+    "str"
+   ]
+  },
+  "functionality": [
+   "更新var根据动量方案",
+   "使用Nesterov动量时的计算方式"
+  ]
+ },
+ "tensorflow.keras.callbacks.History": {
+  "param": {
+   "epoch": [
+    "Integer"
+   ],
+   "logs": [
+    "Dict"
+   ]
+  },
+  "functionality": [
+   "在每个训练周期结束时记录指标",
+   "在训练开始时被调用",
+   "在每个训练周期开始时被调用"
+  ]
+ },
+ "tensorflow.experimental.numpy.argmax": {
+  "param": {
+   "a": [
+    "Tensor"
+   ],
+   "axis": [
+    "int"
+   ]
+  },
+  "functionality": [
+   "TensorFlow变体实现NumPy的argmax功能",
+   "不支持的参数"
+  ]
+ },
+ "tensorflow.linalg.LinearOperator": {
+  "param": {
+   "dtype": [
+    "oneflow.dtype"
+   ],
+   "graph_parents": [
+    "未标注类型"
+   ],
+   "is_non_singular": [
+    "未标注类型"
+   ],
+   "is_self_adjoint": [
+    "未标注类型"
+   ],
+   "is_positive_definite": [
+    "未标注类型"
+   ],
+   "is_square": [
+    "未标注类型"
+   ],
+   "name": [
+    "未标注类型"
+   ],
+   "parameters": [
+    "未标注类型"
+   ]
+  },
+  "functionality": [
+   "允许矩阵自由计算",
+   "利用特殊结构并提供一致API",
+   "子类必须实现带下划线的版本方法",
+   "断言方法必须在O(N^3)时间内完成",
+   "类文档应包含计算复杂度解释",
+   "定义兼容形状的规则",
+   "matmul的兼容形状要求",
+   "solve的兼容形状要求",
+   "线性算子可不实际存储矩阵"
+  ]
+ },
+ "tensorflow.raw_ops.ScatterAdd": {
+  "param": {
+   "ref": [
+    "Tensor:float32",
+    "Tensor:float64",
+    "Tensor:int32",
+    "Tensor:uint8",
+    "Tensor:int16",
+    "Tensor:int8",
+    "Tensor:complex64",
+    "Tensor:int64",
+    "Tensor:qint8",
+    "Tensor:quint8",
+    "Tensor:qint32",
+    "Tensor:bfloat16",
+    "Tensor:qint16",
+    "Tensor:quint16",
+    "Tensor:uint16",
+    "Tensor:complex128",
+    "Tensor:half",
+    "Tensor:uint32",
+    "Tensor:uint64"
+   ],
+   "indices": [
+    "Tensor:int32",
+    "Tensor:int64"
+   ],
+   "updates": [
+    "Tensor:float32",
+    "Tensor:float64",
+    "Tensor:int32",
+    "Tensor:uint8",
+    "Tensor:int16",
+    "Tensor:int8",
+    "Tensor:complex64",
+    "Tensor:int64",
+    "Tensor:qint8",
+    "Tensor:quint8",
+    "Tensor:qint32",
+    "Tensor:bfloat16",
+    "Tensor:qint16",
+    "Tensor:quint16",
+    "Tensor:uint16",
+    "Tensor:complex128",
+    "Tensor:half",
+    "Tensor:uint32",
+    "Tensor:uint64"
+   ],
+   "use_locking": [
+    "bool"
+   ],
+   "name": [
+    "str"
+   ]
+  },
+  "functionality": [
+   "稀疏更新变量引用",
+   "标量索引更新",
+   "向量索引更新",
+   "高维索引更新",
+   "返回更新后的变量",
+   "支持重复索引累加",
+   "输出与输入类型相同"
+  ]
+ },
+ "oneflow.var": {
+  "param": {
+   "input": [
+    "Tensor"
+   ],
+   "dim": [
+    "int",
+    "tuple of ints"
+   ],
+   "unbiased": [
+    "bool"
+   ],
+   "keepdim": [
+    "bool"
+   ]
+  },
+  "functionality": [
+   "输出张量尺寸根据keepdim和dim调整",
+   "返回指定轴上的方差结果",
+   "返回类型为Tensor"
+  ]
+ },
+ "oneflow.nansum": {
+  "param": {
+   "input": [
+    "oneflow.Tensor"
+   ],
+   "dim": [
+    "int"
+   ],
+   "keepdim": [
+    "bool"
+   ],
+   "dtype": [
+    "oneflow.dtype"
+   ]
+  },
+  "functionality": [
+   "将NaN视为零进行求和",
+   "当keepdim为True时，输出张量在dim维度上大小为1",
+   "当keepdim为False时，dim维度被压缩",
+   "当输入全为NaN时，返回0",
+   "当dim为列表时，对所有指定维度进行约简",
+   "接口与PyTorch一致"
+  ]
+ },
+ "oneflow.gelu": {
+  "param": {
+   "input": [
+    "oneflow.Tensor"
+   ],
+   "approximate": [
+    "none",
+    "tanh"
+   ]
+  },
+  "functionality": [
+   "应用高斯误差线性单元函数",
+   "当approximate为'tanh'时使用近似算法",
+   "返回与输入形状相同的张量"
+  ]
+ },
+ "oneflow.randn_like": {
+  "param": {
+   "input": [
+    "oneflow.Tensor"
+   ],
+   "dtype": [
+    "flow.dtype"
+   ],
+   "generator": [
+    "flow.Generator"
+   ],
+   "device": [
+    "flow.device"
+   ],
+   "placement": [
+    "flow.placement"
+   ],
+   "sbp": [
+    "flow.sbp"
+   ],
+   "requires_grad": [
+    "bool"
+   ]
+  },
+  "functionality": [
+   "等价于指定形状和类型的randn"
+  ]
+ },
+ "oneflow.logspace": {
+  "param": {
+   "start": [
+    "float"
+   ],
+   "end": [
+    "float"
+   ],
+   "steps": [
+    "int"
+   ],
+   "base": [
+    "float"
+   ],
+   "dtype": [
+    "oneflow._oneflow_internal.dtype"
+   ],
+   "device": [
+    "Union[str",
+    "oneflow._oneflow_internal.device]"
+   ],
+   "placement": [
+    "oneflow._oneflow_internal.placement"
+   ],
+   "sbp": [
+    "Union[oneflow._oneflow_internal.sbp.sbp",
+    "List[oneflow._oneflow_internal.sbp.sbp]]"
+   ],
+   "requires_grad": [
+    "bool"
+   ]
+  },
+  "functionality": [
+   "创建对数均匀分布的一维张量",
+   "等价于PyTorch的logspace函数"
+  ]
+ },
+ "oneflow.mish": {
+  "param": {
+   "x": [
+    "Tensor"
+   ]
+  },
+  "functionality": [
+   "计算元素级Mish函数"
+  ]
+ },
+ "oneflow.amin": {
+  "param": {
+   "input": [
+    "oneflow.Tensor"
+   ],
+   "dim": [
+    "int",
+    "tuple"
+   ],
+   "keepdim": [
+    "bool"
+   ]
+  },
+  "functionality": [
+   "返回指定维度上的最小值",
+   "保持维度大小",
+   "压缩维度",
+   "与PyTorch等价"
+  ]
+ },
+ "oneflow.softplus": {
+  "param": {
+   "x": [
+    "Tensor"
+   ],
+   "beta": [
+    "double"
+   ],
+   "threshold": [
+    "double"
+   ]
+  },
+  "functionality": [
+   "对输入应用Softplus激活函数",
+   "数值稳定时回退到线性函数"
+  ]
+ },
+ "oneflow.set_printoptions": {
+  "param": {
+   "precision": [
+    "int"
+   ],
+   "threshold": [
+    "int"
+   ],
+   "edgeitems": [
+    "int"
+   ],
+   "linewidth": [
+    "int"
+   ],
+   "profile": [
+    "default",
+    "full",
+    "short"
+   ],
+   "sci_mode": [
+    "bool"
+   ]
+  },
+  "functionality": []
+ },
+ "oneflow.sum": {
+  "param": {
+   "input": [
+    "oneflow.Tensor"
+   ],
+   "dim": [
+    "int",
+    "tuple of ints"
+   ],
+   "keepdim": [
+    "bool"
+   ]
+  },
+  "functionality": [
+   "根据指定维度计算张量元素的和",
+   "保持维度时输出张量在指定维度上大小为1",
+   "不保持维度时压缩指定维度"
+  ]
+ },
+ "paddle.amp.is_bfloat16_supported": {
+  "param": {
+   "device": [
+    "str"
+   ]
+  },
+  "functionality": []
+ },
+ "paddle.as_complex": {
+  "param": {
+   "x": [
+    "Tensor"
+   ],
+   "name": [
+    "str"
+   ]
+  },
+  "functionality": [
+   "输入张量转换为复数张量",
+   "输入张量形状要求最后轴大小为2",
+   "输出张量形状为输入去除最后轴",
+   "输出数据类型与输入精度一致"
+  ]
+ },
+ "paddle.Tensor.scale_": {
+  "param": {
+   "x": [
+    "Tensor"
+   ],
+   "scale": [
+    "float"
+   ],
+   "bias": [
+    "float"
+   ],
+   "bias_after_scale": [
+    "bool"
+   ],
+   "act": [
+    "str"
+   ],
+   "name": [
+    "str"
+   ]
+  },
+  "functionality": []
+ },
+ "paddle.audio.functional.fft_frequencies": {
+  "param": {
+   "sr": [
+    "int"
+   ],
+   "n_fft": [
+    "int"
+   ],
+   "dtype": [
+    "str"
+   ]
+  },
+  "functionality": [
+   "计算FFT频率",
+   "返回频率张量的形状"
+  ]
+ },
+ "paddle.Tensor.floor_": {
+  "param": {
+   "x": [
+    "Tensor"
+   ],
+   "name": [
+    "str"
+   ]
+  },
+  "functionality": [
+   "原地修改输入张量"
+  ]
+ },
+ "paddle.Tensor.to_sparse_coo": {
+  "param": {
+   "sparse_dim": [
+    "int"
+   ]
+  },
+  "functionality": [
+   "将稠密张量转换为COO格式的稀疏张量",
+   "返回SparseCooTensor"
+  ]
+ },
+ "paddle.amin": {
+  "param": {
+   "x": [
+    "Tensor"
+   ],
+   "axis": [
+    "int",
+    "list",
+    "tuple"
+   ],
+   "keepdim": [
+    "bool"
+   ],
+   "name": [
+    "str"
+   ]
+  },
+  "functionality": [
+   "amin在多个最小值时均匀分配梯度"
+  ]
+ },
+ "paddle.Tensor.acosh_": {
+  "param": {
+   "x": [
+    "Tensor"
+   ],
+   "name": [
+    "str"
+   ]
+  },
+  "functionality": [
+   "原地操作"
+  ]
+ },
+ "paddle.assign": {
+  "param": {
+   "x": [
+    "Tensor",
+    "np.ndarray",
+    "list",
+    "tuple",
+    "scalar"
+   ],
+   "output": [
+    "Tensor"
+   ]
+  },
+  "functionality": [
+   "返回与输入x相同形状、数据类型和值的张量"
+  ]
+ },
+ "paddle.acos_": {
+  "param": {
+   "x": [
+    "Tensor"
+   ],
+   "name": [
+    "str"
+   ]
+  },
+  "functionality": [
+   "输出张量与输入张量原地复用"
+  ]
+ }
+}

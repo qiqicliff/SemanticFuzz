@@ -1,0 +1,11 @@
+{
+  "library": "oneflow",
+  "variant": "full",
+  "ablated": null,
+  "n_apis": 100,
+  "total_programs": 232,
+  "sem_coverage": 97,
+  "total_val_ok": 187,
+  "avg_fitness": 3.18,
+  "std_fitness": 1.29
+}

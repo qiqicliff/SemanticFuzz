@@ -1,0 +1,77 @@
+{
+  "169255": {
+    "api": "torch.nn.quantized.Conv2d",
+    "param_enumerated": true,
+    "class_enumerated": true
+  },
+  "161877": {
+    "api": "torch.nn.Conv1d",
+    "param_enumerated": true,
+    "class_enumerated": true
+  },
+  "161874": {
+    "api": "torch.nn.quantized.Conv2d",
+    "param_enumerated": true,
+    "class_enumerated": true
+  },
+  "169741": {
+    "api": "torch.nn.ReplicationPad2d",
+    "param_enumerated": true,
+    "class_enumerated": true
+  },
+  "150388": {
+    "api": "torch.as_strided_scatter",
+    "param_enumerated": true,
+    "class_enumerated": true
+  },
+  "105302": {
+    "api": "tf.raw_ops.TensorListSetItem",
+    "param_enumerated": true,
+    "class_enumerated": true
+  },
+  "104876": {
+    "api": "tf.raw_ops.GatherV2",
+    "param_enumerated": true,
+    "class_enumerated": true
+  },
+  "163450": {
+    "api": "torch.linalg.ldl_solve",
+    "param_enumerated": true,
+    "class_enumerated": true
+  },
+  "166405": {
+    "api": "torch.nn.functional.batch_norm",
+    "param_enumerated": true,
+    "class_enumerated": true
+  },
+  "102492": {
+    "api": "tf.raw_ops.NearestNeighbors",
+    "param_enumerated": true,
+    "class_enumerated": true
+  },
+  "104796": {
+    "api": "tf.raw_ops.ResourceApplyAdagradV2",
+    "param_enumerated": true,
+    "class_enumerated": true
+  },
+  "161769": {
+    "api": "torch.linalg.matrix_rank",
+    "param_enumerated": true,
+    "class_enumerated": true
+  },
+  "175978": {
+    "api": "torch.nn.lstm_cell",
+    "param_enumerated": true,
+    "class_enumerated": true
+  },
+  "97672": {
+    "api": "tf.image.combined_non_max_suppression",
+    "param_enumerated": true,
+    "class_enumerated": true
+  },
+  "166409": {
+    "api": "torch.polygamma",
+    "param_enumerated": true,
+    "class_enumerated": true
+  }
+}

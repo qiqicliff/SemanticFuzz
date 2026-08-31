@@ -1,0 +1,237 @@
+# Semantic-Unit Combination Evaluation — Report
+
+Full combination space `C_full = V_d x V_c x V_p x V_f x V_e` over the five
+semantic units (Definition, Syntactic Constraint, Parameters, Functionality,
+Example), followed by syntax-error pruning (type compatibility, parameter
+dependency, value-range) to obtain the valid space `U`.
+
+## overall
+
+- APIs with combination data: 6,363
+- APIs with any pruned combination (binding/type-incompat/dependency): 37
+
+### theoretical |C_full| (before type-binding)
+
+| Metric | Value |
+| --- | --- |
+| #APIs | 6,363 |
+| min | 1 |
+| median | 3 |
+| mean | 10.69 |
+| max | 1,140 |
+| p90 | 20.00 |
+| p95 | 38.00 |
+| p99 | 150.76 |
+
+### |U| (valid combination count after binding + pruning)
+
+| Metric | Value |
+| --- | --- |
+| #APIs | 6,363 |
+| min | 0 |
+| median | 3 |
+| mean | 10.63 |
+| max | 1,140 |
+| p90 | 20.00 |
+| p95 | 38.00 |
+| p99 | 150.76 |
+
+### |U| histogram
+
+| Bucket | #APIs |
+| --- | --- |
+| 1 | 2,425 |
+| 2-10 | 2,800 |
+| 11-100 | 991 |
+| 101-1e3 | 113 |
+| 1e3-1e4 | 1 |
+| 1e4-1e5 | 0 |
+| 1e5-1e6 | 0 |
+| >1e6 | 0 |
+
+### validity ratio  |U| / |C_full|
+
+| Metric | Value |
+| --- | --- |
+| #APIs | 6,363 |
+| min | 0.00 |
+| median | 1.00 |
+| mean | 0.99 |
+| max | 1.00 |
+| p90 | 1.00 |
+| p95 | 1.00 |
+| p99 | 1.00 |
+
+### Prune reasons
+
+| Reason | #combinations removed |
+| --- | --- |
+| dependency | 76 |
+| type_incompatibility | 75 |
+
+## pytorch
+
+- APIs with combination data: 1,962
+- APIs with any pruned combination (binding/type-incompat/dependency): 6
+
+### theoretical |C_full| (before type-binding)
+
+| Metric | Value |
+| --- | --- |
+| #APIs | 1,962 |
+| min | 1 |
+| median | 2.00 |
+| mean | 6.48 |
+| max | 384 |
+| p90 | 15.00 |
+| p95 | 24.00 |
+| p99 | 72.00 |
+
+### |U| (valid combination count after binding + pruning)
+
+| Metric | Value |
+| --- | --- |
+| #APIs | 1,962 |
+| min | 0 |
+| median | 2.00 |
+| mean | 6.43 |
+| max | 384 |
+| p90 | 15.00 |
+| p95 | 24.00 |
+| p99 | 67.12 |
+
+### |U| histogram
+
+| Bucket | #APIs |
+| --- | --- |
+| 1 | 935 |
+| 2-10 | 771 |
+| 11-100 | 243 |
+| 101-1e3 | 9 |
+| 1e3-1e4 | 0 |
+| 1e4-1e5 | 0 |
+| 1e5-1e6 | 0 |
+| >1e6 | 0 |
+
+### validity ratio  |U| / |C_full|
+
+| Metric | Value |
+| --- | --- |
+| #APIs | 1,962 |
+| min | 0.00 |
+| median | 1.00 |
+| mean | 1.00 |
+| max | 1.00 |
+| p90 | 1.00 |
+| p95 | 1.00 |
+| p99 | 1.00 |
+
+### Prune reasons
+
+| Reason | #combinations removed |
+| --- | --- |
+| type_incompatibility | 12 |
+
+## tensorflow
+
+- APIs with combination data: 4,401
+- APIs with any pruned combination (binding/type-incompat/dependency): 31
+
+### theoretical |C_full| (before type-binding)
+
+| Metric | Value |
+| --- | --- |
+| #APIs | 4,401 |
+| min | 1 |
+| median | 3 |
+| mean | 12.57 |
+| max | 1,140 |
+| p90 | 24 |
+| p95 | 48 |
+| p99 | 190 |
+
+### |U| (valid combination count after binding + pruning)
+
+| Metric | Value |
+| --- | --- |
+| #APIs | 4,401 |
+| min | 0 |
+| median | 3 |
+| mean | 12.51 |
+| max | 1,140 |
+| p90 | 24 |
+| p95 | 48 |
+| p99 | 190 |
+
+### |U| histogram
+
+| Bucket | #APIs |
+| --- | --- |
+| 1 | 1,490 |
+| 2-10 | 2,029 |
+| 11-100 | 748 |
+| 101-1e3 | 104 |
+| 1e3-1e4 | 1 |
+| 1e4-1e5 | 0 |
+| 1e5-1e6 | 0 |
+| >1e6 | 0 |
+
+### validity ratio  |U| / |C_full|
+
+| Metric | Value |
+| --- | --- |
+| #APIs | 4,401 |
+| min | 0.00 |
+| median | 1.00 |
+| mean | 0.99 |
+| max | 1.00 |
+| p90 | 1.00 |
+| p95 | 1.00 |
+| p99 | 1.00 |
+
+### Prune reasons
+
+| Reason | #combinations removed |
+| --- | --- |
+| dependency | 76 |
+| type_incompatibility | 63 |
+
+### pytorch — top-15 largest theoretical combination spaces
+
+| API | |V_d| | |V_c| | |V_p| | |V_f| | |V_e| | |C_full| | |U| | ratio |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `torch.linalg.cond` | 1 | 1 | 4 | 8 | 12 | 384 | 384 | 1.00 |
+| `torch.linalg.matrix_rank` | 1 | 1 | 8 | 8 | 5 | 320 | 320 | 1.00 |
+| `torch.autograd.backward` | 1 | 1 | 32 | 8 | 1 | 256 | 256 | 1.00 |
+| `torch.linalg.pinv` | 1 | 1 | 8 | 8 | 3 | 192 | 192 | 1.00 |
+| `torch.gradient` | 1 | 1 | 3 | 8 | 6 | 144 | 144 | 1.00 |
+| `torch.linalg.norm` | 1 | 1 | 6 | 8 | 3 | 144 | 144 | 1.00 |
+| `torch.jit.script` | 1 | 1 | 3 | 8 | 6 | 144 | 144 | 1.00 |
+| `torch.utils.data.default_convert` | 1 | 1 | 5 | 5 | 5 | 125 | 125 | 1.00 |
+| `torch.nn.Upsample` | 1 | 1 | 2 | 8 | 7 | 112 | 112 | 1.00 |
+| `torch.distributed.HashStore` | 1 | 1 | 1 | 8 | 11 | 88 | 88 | 1.00 |
+| `torch.nn.Conv2d` | 1 | 1 | 3 | 7 | 4 | 84 | 84 | 1.00 |
+| `torch.norm` | 1 | 1 | 12 | 7 | 1 | 84 | 84 | 1.00 |
+| `torch.Generator` | 1 | 1 | 1 | 8 | 10 | 80 | 80 | 1.00 |
+| `torch.linalg.matrix_norm` | 1 | 1 | 4 | 5 | 4 | 80 | 80 | 1.00 |
+| `torch.distributed.Store` | 1 | 1 | 1 | 8 | 10 | 80 | 80 | 1.00 |
+
+### tensorflow — top-15 largest theoretical combination spaces
+
+| API | |V_d| | |V_c| | |V_p| | |V_f| | |V_e| | |C_full| | |U| | ratio |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `tensorflow.raw_ops.SparseAdd` | 1 | 1 | 228 | 5 | 1 | 1,140 | 1,140 | 1.00 |
+| `tensorflow.raw_ops.UnsortedSegmentSum` | 1 | 1 | 114 | 8 | 1 | 912 | 912 | 1.00 |
+| `tensorflow.raw_ops.QuantizedConv2DPerChannel` | 1 | 1 | 250 | 2 | 1 | 500 | 500 | 1.00 |
+| `tensorflow.raw_ops.BatchMatMulV3` | 1 | 1 | 99 | 5 | 1 | 495 | 495 | 1.00 |
+| `tensorflow.add` | 1 | 1 | 16 | 5 | 6 | 480 | 480 | 1.00 |
+| `tensorflow.math.add` | 1 | 1 | 16 | 5 | 6 | 480 | 480 | 1.00 |
+| `tensorflow.math.unsorted_segment_sum` | 1 | 1 | 57 | 8 | 1 | 456 | 456 | 1.00 |
+| `tensorflow.raw_ops.SegmentProdV2` | 1 | 1 | 76 | 6 | 1 | 456 | 456 | 1.00 |
+| `tensorflow.raw_ops.ArgMax` | 1 | 1 | 216 | 2 | 1 | 432 | 432 | 1.00 |
+| `tensorflow.raw_ops.Bitcast` | 1 | 1 | 17 | 6 | 4 | 408 | 408 | 1.00 |
+| `tensorflow.raw_ops.QuantizedMatMulWithBiasAndRequantize` | 1 | 1 | 100 | 4 | 1 | 400 | 400 | 1.00 |
+| `tensorflow.math.unsorted_segment_prod` | 1 | 1 | 76 | 5 | 1 | 380 | 380 | 1.00 |
+| `tensorflow.raw_ops.Cumprod` | 1 | 1 | 19 | 5 | 4 | 380 | 380 | 1.00 |
+| `tensorflow.raw_ops.Cumsum` | 1 | 1 | 19 | 5 | 4 | 380 | 380 | 1.00 |
+| `tensorflow.cumsum` | 1 | 1 | 14 | 5 | 5 | 350 | 350 | 1.00 |

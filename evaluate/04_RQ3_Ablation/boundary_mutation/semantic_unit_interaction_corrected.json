@@ -1,0 +1,15 @@
+{
+  "correction_note": "apply counterfactual: remove one unit; if bug still triggers, that unit is non-necessary",
+  "three_error_sources": {
+    "A_internal_impl_as_F": "把 fused GEMM/oneDNN/cuSolver/backward/sparse 等内部实现误当 Functionality 语义单元",
+    "B_backend_as_F": "把 CPU vs CUDA / eager vs Inductor 差分后端(检测 oracle)误当触发维",
+    "C_param_as_C": "把单个参数取坏值(axis越界/空张量/负值)描述为'约束违反'，本质仍是 Param 一维"
+  },
+  "corrected_3plus_breakdown": {
+    "to_1_unit": 18,
+    "to_2_unit_backend_oracle": 7,
+    "remain_3_unit": 0
+  },
+  "conclusion": "true 3+ semantic-unit-triggered bugs = 0; all triggers reduce to Param (specific input)",
+  "implication": "paper should NOT claim 'bugs triggered by 3+ semantic-unit interaction'; multi-unit interaction is a property of test-case GENERATION (DxCxPxFxE), not of bug triggering"
+}

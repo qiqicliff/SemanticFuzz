@@ -1,0 +1,174 @@
+{
+ "torch.nn.functional.conv2d": {
+  "groups": [
+   "int"
+  ]
+ },
+ "tensorflow.raw_ops.SelectV2": {
+  "name": [
+   "str"
+  ]
+ },
+ "tensorflow.raw_ops.ApplyMomentum": {
+  "name": [
+   "str"
+  ]
+ },
+ "tensorflow.raw_ops.ScatterAdd": {
+  "name": [
+   "str"
+  ]
+ },
+ "tensorflow.keras.layers.SeparableConvolution2D": {
+  "padding": [
+   "valid",
+   "same"
+  ],
+  "data_format": [
+   "channels_last",
+   "channels_first"
+  ]
+ },
+ "tensorflow.keras.applications.efficientnet_v2.preprocess_input": {
+  "x": [
+   "numpy.array",
+   "Tensor"
+  ]
+ },
+ "tensorflow.keras.utils.text_dataset_from_directory": {
+  "directory": [
+   "str"
+  ],
+  "class_names": [
+   "list",
+   "tuple"
+  ],
+  "batch_size": [
+   "int"
+  ],
+  "max_length": [
+   "int"
+  ],
+  "shuffle": [
+   "bool"
+  ],
+  "seed": [
+   "int"
+  ],
+  "validation_split": [
+   "float"
+  ],
+  "subset": [
+   "str"
+  ],
+  "follow_links": [
+   "bool"
+  ],
+  "format": [
+   "str"
+  ],
+  "verbose": [
+   "bool"
+  ],
+  "labels": [
+   "str",
+   "list",
+   "tuple"
+  ],
+  "label_mode": [
+   "int",
+   "str"
+  ]
+ },
+ "tensorflow.experimental.numpy.argmax": {
+  "a": [
+   "Tensor"
+  ],
+  "axis": [
+   "int"
+  ]
+ },
+ "oneflow.gelu": {
+  "approximate": [
+   "none",
+   "tanh"
+  ]
+ },
+ "oneflow.amin": {
+  "dim": [
+   "int",
+   "tuple"
+  ]
+ },
+ "oneflow.set_printoptions": {
+  "precision": [
+   "int"
+  ],
+  "linewidth": [
+   "int"
+  ],
+  "profile": [
+   "default",
+   "full",
+   "short"
+  ],
+  "threshold": [
+   "int"
+  ],
+  "edgeitems": [
+   "int"
+  ],
+  "sci_mode": [
+   "bool"
+  ]
+ },
+ "paddle.Tensor.scale_": {
+  "x": [
+   "Tensor"
+  ],
+  "scale": [
+   "float"
+  ],
+  "bias": [
+   "float"
+  ],
+  "bias_after_scale": [
+   "bool"
+  ],
+  "act": [
+   "str"
+  ],
+  "name": [
+   "str"
+  ]
+ },
+ "paddle.Tensor.floor_": {
+  "name": [
+   "str"
+  ]
+ },
+ "paddle.Tensor.to_sparse_coo": {
+  "sparse_dim": [
+   "int"
+  ]
+ },
+ "paddle.Tensor.acosh_": {
+  "name": [
+   "str"
+  ]
+ },
+ "paddle.acos_": {
+  "name": [
+   "str"
+  ]
+ },
+ "paddle.assign": {
+  "x": [
+   "Tensor",
+   "np.ndarray",
+   "list",
+   "tuple",
+   "scalar"
+  ]
+ }
+}

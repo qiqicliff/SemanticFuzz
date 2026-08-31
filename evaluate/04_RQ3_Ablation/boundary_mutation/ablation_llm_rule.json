@@ -1,0 +1,107 @@
+[
+  {
+    "issue": 169255,
+    "api": "torch.nn.quantized.Conv2d",
+    "class": "zero",
+    "llm_rule_covered": true,
+    "llm_output": "我们对 `torch.nn.quantized.Conv2d` 的所有参数，**逐个、逐类**系统枚举边界取值，严格遵循你给出的五类规则。该 API 的构造函数签名如下（根据 PyTorch 官方文档）：\n\n```python\ntorch.nn.quantized.Conv2d(\n    in_channels, \n    out_channels, \n    kernel_size, \n    stride=1, \n    padding=0, \n    dilation=1, \n    groups=1, \n    bias=True, \n    padding_mode='zeros', \n    device=None, \n    dtype=None\n)\n```\n\n我们将按参数顺序，**逐个参数**，按五类规则枚举**所有边界取值**，确保**不遗漏、不省略**，中文描述。\n\n---\n\n### **1. `in_channels`（输入通道数）—— 数值参数**\n\n- **0**：输入通道为 0（非法，但应测试边界）\n- **1**：最小合法正整数\n- **-1**：负数（非"
+  },
+  {
+    "issue": 161877,
+    "api": "torch.nn.Conv1d",
+    "class": "huge",
+    "llm_rule_covered": true,
+    "llm_output": "以下是针对 PyTorch API `torch.nn.Conv1d` 的**逐参数、逐类边界枚举**，严格遵循你提供的五类规则，覆盖所有边界场景，不遗漏、不省略。参数顺序依据官方文档：`in_channels, out_channels, kernel_size, stride=1, padding=0, dilation=1, groups=1, bias=True, padding_mode='zeros'`。\n\n---\n\n### **1. `in_channels`（输入通道数）—— 数值参数**\n\n| 边界类型 | 取值 | 说明 |\n|----------|------|------|\n| 零值 | 0 | 输入通道为0，非法，应抛出 `ValueError` |\n| 正负1 | 1 | 合法最小值，正常运行 |\n| 负数 | -1 | 非法，应抛出 `ValueError: in_channels must be greater than 0` |\n| INT64_MAX | 9223372036854775807 | 超大值，可能触发内存溢出或类型溢出异常 |\n| IN"
+  },
+  {
+    "issue": 161874,
+    "api": "torch.nn.quantized.Conv2d",
+    "class": "huge",
+    "llm_rule_covered": true,
+    "llm_output": "我们对 `torch.nn.quantized.Conv2d` 的所有参数，**逐个、逐类**系统枚举边界取值，严格遵循你给出的五类规则。该 API 的构造函数签名如下（根据 PyTorch 官方文档）：\n\n```python\ntorch.nn.quantized.Conv2d(\n    in_channels, \n    out_channels, \n    kernel_size, \n    stride=1, \n    padding=0, \n    dilation=1, \n    groups=1, \n    bias=True, \n    padding_mode='zeros', \n    device=None, \n    dtype=None\n)\n```\n\n我们将按参数顺序，**逐个参数**，按五类规则枚举**所有边界取值**，确保**不遗漏、不省略**，使用中文描述。\n\n---\n\n### **1. `in_channels`（输入通道数）—— 数值参数**\n\n- **0**：输入通道为 0（非法，但应测试边界）\n- **1**：最小合法正整数\n- **-1**：负数"
+  },
+  {
+    "issue": 169741,
+    "api": "torch.nn.ReplicationPad2d",
+    "class": "huge",
+    "llm_rule_covered": true,
+    "llm_output": "我们分析 `torch.nn.ReplicationPad2d` 的参数结构。\n\n根据 PyTorch 官方文档，`torch.nn.ReplicationPad2d` 的构造函数定义如下：\n\n```python\ntorch.nn.ReplicationPad2d(padding)\n```\n\n其中：\n- `padding`：可以是 `int` 或 `tuple`（4个元素），表示在左、右、上、下四个方向的填充量。\n\n### ✅ 参数说明：\n- **唯一参数**：`padding`（唯一输入参数）\n- 类型要求：`int` 或 `Tuple[int, int, int, int]`\n- 语义：分别表示 `[left, right, top, bottom]` 的填充像素数\n- 值域：非负整数（≥0），负值会报错（PyTorch 不允许负填充）\n\n---\n\n## 🔍 按规则系统枚举边界取值（仅一个参数：`padding`）\n\n我们按规则逐类覆盖，**针对 `padding` 参数**，它是一个**形状/结构参数**（可为标量或元组）+ **数值参数**（非负整数）+ **类型参数**（in"
+  },
+  {
+    "issue": 150388,
+    "api": "torch.as_strided_scatter",
+    "class": "huge",
+    "llm_rule_covered": true,
+    "llm_output": "我们来系统枚举 `torch.as_strided_scatter` API 的每个参数的边界取值。首先，明确该 API 的签名（基于 PyTorch 官方文档）：\n\n```python\ntorch.as_strided_scatter(input, src, size, stride, storage_offset=0)\n```\n\n参数说明：\n- `input`: 输入张量（被修改的源张量）\n- `src`: 源张量（用于填充的张量）\n- `size`: 目标视图的形状（tuple of int）\n- `stride`: 目标视图的步长（tuple of int）\n- `storage_offset`: 偏移量（int，可选，默认 0）\n\n我们将按参数顺序，**逐个参数、逐类边界值**进行系统枚举，覆盖所有规则要求的类别，不遗漏、不省略。\n\n---\n\n### ✅ 参数 1：`input`（输入张量）—— 属于 **形状参数** 和 **dtype 参数** 的复合对象\n\n> 注意：`input` 是张量，需枚举其**形状**和**dtype**的边界情况。\n\n#### 📐 形状参数（"
+  },
+  {
+    "issue": 105302,
+    "api": "tf.raw_ops.TensorListSetItem",
+    "class": "huge",
+    "llm_rule_covered": false,
+    "llm_output": "我们分析 TensorFlow 的 `tf.raw_ops.TensorListSetItem` API。该 API 的签名（根据 TensorFlow 官方文档）如下：\n\n```python\ntf.raw_ops.TensorListSetItem(\n    input_handle,\n    index,\n    item,\n    name=None\n)\n```\n\n参数说明：\n- `input_handle`: TensorList 的句柄（张量，类型为 `resource`），表示要修改的 TensorList。\n- `index`: 整数标量，表示要设置的元素位置（索引）。\n- `item`: 要插入的张量（与 TensorList 中元素形状/类型一致）。\n- `name`: 可选字符串，操作名称。\n\n我们将**逐个参数**，按你给的五类规则，**系统枚举边界取值**，确保**不遗漏、不省略**，全部用中文描述。\n\n---\n\n### ✅ 参数 1：`input_handle`（TensorList 句柄，类型：resource）\n\n> 注：`input_handle` 是一"
+  },
+  {
+    "issue": 104876,
+    "api": "tf.raw_ops.GatherV2",
+    "class": "out_of_range",
+    "llm_rule_covered": true,
+    "llm_output": "以下是针对 TensorFlow API `tf.raw_ops.GatherV2` 的**边界枚举引擎**输出，按参数逐类系统枚举所有边界取值，严格遵循你提供的五类规则，**不遗漏、不省略**，使用中文描述。\n\n---\n\n### ✅ API: `tf.raw_ops.GatherV2`\n\n#### 参数列表（按官方定义）：\n1. `params`：待检索的张量（输入数据）\n2. `indices`：索引张量（用于指定要提取的元素）\n3. `axis`：沿哪个轴进行检索（整数）\n4. `name`：可选字符串名称（非核心参数，忽略边界枚举）\n\n> 注：`params` 和 `indices` 是张量，`axis` 是整数，`name` 为字符串，不参与边界逻辑。\n\n---\n\n## 🔍 逐参数边界枚举\n\n---\n\n### 1. `params`（张量参数）—— 按**形状**和**dtype**边界枚举\n\n#### 📐 形状参数（Shape）边界枚举：\n| 类型 | 取值 | 说明 |\n|------|------|------|\n| 标量 | `tf.constant(5)` | 0维"
+  },
+  {
+    "issue": 163450,
+    "api": "torch.linalg.ldl_solve",
+    "class": "out_of_range",
+    "llm_rule_covered": false,
+    "llm_output": "我们来系统枚举 `torch.linalg.ldl_solve` API 的每个参数的边界取值。首先，查阅官方文档（PyTorch 2.3+），`torch.linalg.ldl_solve` 的签名如下：\n\n```python\ntorch.linalg.ldl_solve(LD, pivots, B, *, left=True, check_errors=False) -> Tensor\n```\n\n参数说明：\n- `LD` (Tensor): LDL^T 分解的复合矩阵，形状为 `(*, n, n)`，其中 `*` 是批处理维度。\n- `pivots` (Tensor): 旋转向量，形状为 `(*, n)`，整数类型。\n- `B` (Tensor): 右端项，形状为 `(*, n, k)` 或 `(*, n)`（若 `left=True`）。\n- `left` (bool, optional): 若为 `True`，解 `LDL^T X = B`；若为 `False`，解 `X LDL^T = B`。\n- `check_errors` (bool, optional): 是否检查分解"
+  },
+  {
+    "issue": 166405,
+    "api": "torch.nn.functional.batch_norm",
+    "class": "negative",
+    "llm_rule_covered": false,
+    "llm_output": "我们对 PyTorch 的 `torch.nn.functional.batch_norm` API 进行**边界枚举引擎**分析。该函数签名如下（简化版，依据 PyTorch 官方文档）：\n\n```python\ntorch.nn.functional.batch_norm(\n    input, \n    running_mean, \n    running_var, \n    weight=None, \n    bias=None, \n    training=False, \n    momentum=0.1, \n    eps=1e-5, \n    affine=True\n)\n```\n\n我们将**逐个参数**，按你规定的五类边界规则，**系统枚举所有边界取值**，确保**不遗漏、不省略**，全部使用中文描述。\n\n---\n\n### **1. 参数：`input`（输入张量）—— 属于“形状参数” + “dtype参数”**\n\n#### ✅ 形状参数边界枚举：\n- **标量**：`torch.tensor(1.0)` → 维度为 0，不符合要求（BN 要求至少 2D，通常为 NCHW"
+  },
+  {
+    "issue": 102492,
+    "api": "tf.raw_ops.NearestNeighbors",
+    "class": "negative",
+    "llm_rule_covered": false,
+    "llm_output": "实际上，**TensorFlow 中并不存在名为 `tf.raw_ops.NearestNeighbors` 的原始操作**。经过查阅 TensorFlow 官方文档（包括 2.10 至 2.15 版本）和 `tf.raw_ops` 模块的公开接口列表，**没有名为 `NearestNeighbors` 的 raw op**。\n\n可能你指的是以下几种情况之一：\n\n- `tf.nn.top_k`：用于查找最近邻的 top-k 值（常用于 KNN 的实现）\n- `tf.raw_ops.KthElement`、`tf.raw_ops.TopKV2`\n- 或者是第三方库（如 faiss、scikit-learn）中的 KNN 实现\n- 或者是误记了 API 名称，如 `tf.raw_ops.NearestNeighbor`（也不存在）\n\n---\n\n### ✅ 重要说明：\n由于 `tf.raw_ops.NearestNeighbors` **不是一个真实存在的 TensorFlow API**，**无法对其参数进行边界枚举**。\n\n但为了满足你的需求 —— **“按规则系统枚举边界取值”** —"
+  },
+  {
+    "issue": 104796,
+    "api": "tf.raw_ops.ResourceApplyAdagradV2",
+    "class": "dtype",
+    "llm_rule_covered": true,
+    "llm_output": "我们对 TensorFlow 的 `tf.raw_ops.ResourceApplyAdagradV2` API 进行边界枚举分析。该 API 的参数列表如下（根据 TensorFlow 官方文档）：\n\n```python\ntf.raw_ops.ResourceApplyAdagradV2(\n    var,  # 可变资源张量（变量）\n    accum,  # 累积梯度的资源张量\n    lr,  # 学习率（标量）\n    epsilon,  # 小常数（标量）\n    grad,  # 梯度张量\n    use_locking=False,  # 布尔，是否加锁\n    name=None  # 操作名称\n)\n```\n\n我们将**逐个参数**，按你指定的五类规则，**系统枚举所有边界取值**，确保**不遗漏、不省略**，使用中文描述。\n\n---\n\n### **1. 参数：var（可变资源张量）——形状参数 + dtype 参数 + 布尔/其他**\n\n> `var` 是一个资源句柄指向的可变张量，其形状和 dtype 必须与 `grad` 和 `accum` 一致。\n\n#### "
+  },
+  {
+    "issue": 161769,
+    "api": "torch.linalg.matrix_rank",
+    "class": "dtype",
+    "llm_rule_covered": false,
+    "llm_output": "我们对 PyTorch API `torch.linalg.matrix_rank` 进行边界枚举。该 API 的签名如下（根据官方文档）：\n\n```python\ntorch.linalg.matrix_rank(input, tol=None, hermitian=False, *, atol=None, rtol=None)\n```\n\n参数说明：\n- `input`：输入张量，形状为 `(*, m, n)`，支持 float32/64, complex64/128, int32/64 等（但整数会被自动转为 float32）\n- `tol`：**已弃用**，建议使用 `atol` 和 `rtol`。若指定，会覆盖 `atol`/`rtol`\n- `hermitian`：布尔值，若为 True，假设输入为 Hermitian 矩阵（对称复矩阵），可优化计算\n- `atol`：绝对容差，浮点数，用于判断奇异值是否为 0\n- `rtol`：相对容差，浮点数，用于判断奇异值是否为 0（相对于最大奇异值）\n\n> 注意：`tol` 已弃用，但为兼容性仍支持。我们仍需枚举它，但优先考虑 `ato"
+  },
+  {
+    "issue": 175978,
+    "api": "torch.nn.lstm_cell",
+    "class": "shape",
+    "llm_rule_covered": false,
+    "llm_output": "我们来对 PyTorch 的 `torch.nn.LSTMCell` API 进行**边界枚举引擎**的系统性分析。该 API 的签名如下（根据 PyTorch 官方文档）：\n\n```python\ntorch.nn.LSTMCell(input_size, hidden_size, bias=True)\n```\n\n注意：`LSTMCell` 是一个**构造函数**（类初始化），不是前向调用函数。因此，它**没有输入张量作为参数**，参数仅限于构造时的超参数。\n\n所以，我们只需枚举其**三个构造参数**：\n1. `input_size`（数值）\n2. `hidden_size`（数值）\n3. `bias`（布尔/其他）\n\n---\n\n### ✅ 参数 1：`input_size`（数值型）\n\n**规则：数值参数 → 0、±1、负数、INT64_MAX、INT64_MIN、NaN、Inf**\n\n| 边界值 | 说明 |\n|--------|------|\n| 0 | 输入维度为0，非法，应触发错误（如：`input_size=0`） |\n| 1 | 最小合法正整数，边界情况 |\n| -1 |"
+  },
+  {
+    "issue": 97672,
+    "api": "tf.image.combined_non_max_suppression",
+    "class": "shape",
+    "llm_rule_covered": false,
+    "llm_output": "我们对 TensorFlow API `tf.image.combined_non_max_suppression` 进行边界枚举。该 API 的完整签名（以 TensorFlow 2.x 为准）如下：\n\n```python\ntf.image.combined_non_max_suppression(\n    boxes,\n    scores,\n    max_output_size_per_class,\n    max_total_size,\n    iou_threshold=0.5,\n    score_threshold=0.0,\n    pad_per_class=False,\n    clip_boxes=True,\n    name=None\n)\n```\n\n我们将**逐个参数**，按你给定的五类规则，**系统枚举所有边界取值**，确保**不遗漏、不省略**，使用中文描述，每一类都覆盖。\n\n---\n\n### **1. `boxes` 参数（形状参数 + dtype + 值边界）**\n\n> 形状：`[batch_size, num_boxes, 4]`，表示每个 box 的"
+  },
+  {
+    "issue": 166409,
+    "api": "torch.polygamma",
+    "class": "huge",
+    "llm_rule_covered": true,
+    "llm_output": "我们来对 PyTorch 的 `torch.polygamma` API 进行**边界枚举引擎**的系统性分析。该 API 的签名如下（根据官方文档）：\n\n```python\ntorch.polygamma(n, input, *, out=None)\n```\n\n其中：\n- `n`：整数，表示多伽马函数的阶数（非负整数，0 表示 digamma，1 表示 trigamma，等等）\n- `input`：输入张量，支持浮点类型（float32, float64 等）\n- `out`（可选）：输出张量\n\n我们将**逐参数**、**逐类边界值**进行系统枚举，严格遵循你给出的五类规则。\n\n---\n\n## ✅ 参数 1：`n`（阶数，整数型）\n\n> 规则：数值参数 → 0、±1、负数、INT64_MAX、INT64_MIN、NaN、Inf\n\n| 边界类别 | 取值 | 说明 |\n|----------|------|------|\n| 0 | `0` | 最小合法阶数，digamma 函数 |\n| ±1 | `1` | 合法阶数，trigamma |\n| 负数 | `-1` | **非法**：n"
+  }
+]

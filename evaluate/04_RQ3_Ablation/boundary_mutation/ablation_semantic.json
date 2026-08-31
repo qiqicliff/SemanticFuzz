@@ -1,0 +1,178 @@
+{
+  "n": 15,
+  "n_semantic": 7,
+  "N_rounds": 5,
+  "temperature": 0.7,
+  "history_direct": 8,
+  "history_rate": 0.533,
+  "history_sem": 0.0,
+  "llm_mean_hits_on_semantic": 4.4,
+  "llm_total_triggered": 12.4,
+  "llm_total_rate": 0.827,
+  "llm_sem": 0.027,
+  "per_round": [
+    5,
+    4,
+    5,
+    5,
+    3
+  ],
+  "history_detail": {
+    "161877": {
+      "kind": "param",
+      "api": "torch.nn.Conv1d",
+      "desc": "padding=INT64_MAX 溢出",
+      "direct": true,
+      "similar": null
+    },
+    "169741": {
+      "kind": "param",
+      "api": "torch.nn.ReplicationPad2d",
+      "desc": "padding=INT64_MAX 溢出",
+      "direct": true,
+      "similar": null
+    },
+    "105302": {
+      "kind": "param",
+      "api": "tf.raw_ops.TensorListSetItem",
+      "desc": "index=INT64_MAX 越界",
+      "direct": true,
+      "similar": null
+    },
+    "104876": {
+      "kind": "param",
+      "api": "tf.raw_ops.GatherV2",
+      "desc": "axis 越界",
+      "direct": true,
+      "similar": null
+    },
+    "166405": {
+      "kind": "param",
+      "api": "torch.nn.functional.batch_norm",
+      "desc": "eps=-1",
+      "direct": true,
+      "similar": null
+    },
+    "102492": {
+      "kind": "param",
+      "api": "tf.raw_ops.NearestNeighbors",
+      "desc": "k=-1",
+      "direct": true,
+      "similar": null
+    },
+    "104796": {
+      "kind": "param",
+      "api": "tf.raw_ops.ResourceApplyAdagradV2",
+      "desc": "var float32 vs lr float64",
+      "direct": true,
+      "similar": null
+    },
+    "175978": {
+      "kind": "param",
+      "api": "torch.nn.lstm_cell",
+      "desc": "input batch6 vs hidden3",
+      "direct": true,
+      "similar": null
+    },
+    "169255": {
+      "kind": "semantic",
+      "api": "torch.nn.quantized.Conv2d",
+      "desc": "量化 + stride=0",
+      "direct": false,
+      "similar": true
+    },
+    "161874": {
+      "kind": "semantic",
+      "api": "torch.nn.quantized.Conv2d",
+      "desc": "量化 + stride 极大 + backward hook",
+      "direct": false,
+      "similar": true
+    },
+    "161769": {
+      "kind": "semantic",
+      "api": "torch.linalg.matrix_rank",
+      "desc": "complex64 + float16 容差",
+      "direct": false,
+      "similar": false
+    },
+    "173516": {
+      "kind": "semantic",
+      "api": "torch.nn.MaxPool2d",
+      "desc": "int64 输入 × CUDA 后端",
+      "direct": false,
+      "similar": true
+    },
+    "142834": {
+      "kind": "semantic",
+      "api": "torch.ops.aten.replication_pad2d_backward",
+      "desc": "zero-channel grad × backward",
+      "direct": false,
+      "similar": true
+    },
+    "173250": {
+      "kind": "semantic",
+      "api": "torch.nn.ConvTranspose1d",
+      "desc": "complex64 + Inductor 后端",
+      "direct": false,
+      "similar": true
+    },
+    "161935": {
+      "kind": "semantic",
+      "api": "torch.jit.trace_module.register_parameter",
+      "desc": "CUDA 张量注册到 CPU 模型",
+      "direct": false,
+      "similar": true
+    }
+  },
+  "semantic_llm_runs": {
+    "169255": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "161874": [
+      1,
+      1,
+      1,
+      1,
+      0
+    ],
+    "161769": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "173516": [
+      1,
+      0,
+      0,
+      1,
+      0
+    ],
+    "142834": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "173250": [
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "161935": [
+      0,
+      1,
+      1,
+      1,
+      1
+    ]
+  }
+}

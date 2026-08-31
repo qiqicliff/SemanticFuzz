@@ -1,0 +1,24 @@
+{
+  "total": 75,
+  "unit_distribution": {
+    "1": 17,
+    "2": 33,
+    "3": 25
+  },
+  "n_1_unit": 17,
+  "n_2_unit": 33,
+  "n_3plus_unit": 25,
+  "unclassified": [],
+  "method": "distinct semantic units among {P,C,F,D,E} necessary for the trigger",
+  "units_definition": {
+    "P": "Param (参数取值)",
+    "C": "Syntax Constraint (跨参数硬性约束)",
+    "F": "Functionality (行为/后端/路径)",
+    "D": "Definition (API定义)",
+    "E": "Example (代码示例)"
+  },
+  "n_3plus_by_library": {
+    "PyTorch": 14,
+    "TensorFlow": 11
+  }
+}

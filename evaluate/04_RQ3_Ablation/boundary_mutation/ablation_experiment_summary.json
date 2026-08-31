@@ -1,0 +1,14 @@
+{
+  "n": 15,
+  "coverage": {
+    "llm": 3,
+    "union_hist_llm": 6,
+    "historical": 4
+  },
+  "ratio": {
+    "document": 0.0,
+    "historical": 0.267,
+    "llm": 0.2,
+    "union_hist_llm": 0.4
+  }
+}

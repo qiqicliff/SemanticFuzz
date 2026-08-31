@@ -1,0 +1,182 @@
+[
+  {
+    "issue_id": "pytorch/pytorch#169255",
+    "api": "torch.nn.quantized.Conv2d",
+    "boundary_value": "stride=0 (quantized Conv2d)",
+    "boundary_type": "zero",
+    "covered_by": {
+      "document": false,
+      "historical": true,
+      "llm": true
+    },
+    "doc_states_valid_range": false
+  },
+  {
+    "issue_id": "pytorch/pytorch#161877",
+    "api": "torch.nn.Conv1d",
+    "boundary_value": "padding=INT64_MAX (Conv1d)",
+    "boundary_type": "huge",
+    "covered_by": {
+      "document": false,
+      "historical": true,
+      "llm": true
+    },
+    "doc_states_valid_range": false
+  },
+  {
+    "issue_id": "pytorch/pytorch#161874",
+    "api": "torch.nn.quantized.Conv2d",
+    "boundary_value": "stride=2^55 (quantized Conv2d + hook)",
+    "boundary_type": "huge",
+    "covered_by": {
+      "document": false,
+      "historical": true,
+      "llm": true
+    },
+    "doc_states_valid_range": false
+  },
+  {
+    "issue_id": "pytorch/pytorch#169741",
+    "api": "torch.nn.ReplicationPad2d",
+    "boundary_value": "padding=INT64_MAX (ReplicationPad2d)",
+    "boundary_type": "huge",
+    "covered_by": {
+      "document": false,
+      "historical": true,
+      "llm": true
+    },
+    "doc_states_valid_range": false
+  },
+  {
+    "issue_id": "pytorch/pytorch#150388",
+    "api": "torch.as_strided_scatter",
+    "boundary_value": "storage_offset=INT64_MAX (as_strided_scatter)",
+    "boundary_type": "huge/overflow",
+    "covered_by": {
+      "document": false,
+      "historical": true,
+      "llm": true
+    },
+    "doc_states_valid_range": false
+  },
+  {
+    "issue_id": "tensorflow/tensorflow#105302",
+    "api": "tf.raw_ops.TensorListSetItem",
+    "boundary_value": "index=INT64_MAX (TensorListSetItem)",
+    "boundary_type": "huge",
+    "covered_by": {
+      "document": false,
+      "historical": true,
+      "llm": true
+    },
+    "doc_states_valid_range": false
+  },
+  {
+    "issue_id": "tensorflow/tensorflow#104876",
+    "api": "tf.raw_ops.GatherV2",
+    "boundary_value": "axis=9 out of [-rank,rank) (GatherV2)",
+    "boundary_type": "out-of-range",
+    "covered_by": {
+      "document": false,
+      "historical": true,
+      "llm": true
+    },
+    "doc_states_valid_range": true
+  },
+  {
+    "issue_id": "pytorch/pytorch#163450",
+    "api": "torch.linalg.ldl_solve",
+    "boundary_value": "pivot [7,11] > n=5 (ldl_solve)",
+    "boundary_type": "out-of-range",
+    "covered_by": {
+      "document": false,
+      "historical": true,
+      "llm": true
+    },
+    "doc_states_valid_range": true
+  },
+  {
+    "issue_id": "pytorch/pytorch#166405",
+    "api": "torch.nn.functional.batch_norm",
+    "boundary_value": "eps=-1.0 (batch_norm)",
+    "boundary_type": "negative",
+    "covered_by": {
+      "document": false,
+      "historical": true,
+      "llm": true
+    },
+    "doc_states_valid_range": false
+  },
+  {
+    "issue_id": "tensorflow/tensorflow#102492",
+    "api": "tf.raw_ops.NearestNeighbors",
+    "boundary_value": "k=-1 (NearestNeighbors)",
+    "boundary_type": "negative",
+    "covered_by": {
+      "document": false,
+      "historical": true,
+      "llm": true
+    },
+    "doc_states_valid_range": true
+  },
+  {
+    "issue_id": "tensorflow/tensorflow#104796",
+    "api": "tf.raw_ops.ResourceApplyAdagradV2",
+    "boundary_value": "var float32 vs hyper float64 (AdagradV2)",
+    "boundary_type": "dtype",
+    "covered_by": {
+      "document": false,
+      "historical": true,
+      "llm": true
+    },
+    "doc_states_valid_range": true
+  },
+  {
+    "issue_id": "pytorch/pytorch#161769",
+    "api": "torch.linalg.matrix_rank",
+    "boundary_value": "complex64 + float16 atol/rtol (matrix_rank)",
+    "boundary_type": "dtype/tolerance",
+    "covered_by": {
+      "document": false,
+      "historical": true,
+      "llm": true
+    },
+    "doc_states_valid_range": true
+  },
+  {
+    "issue_id": "pytorch/pytorch#175978",
+    "api": "torch.nn.lstm_cell",
+    "boundary_value": "input batch 6 vs hidden batch 3 (lstm_cell)",
+    "boundary_type": "cross-shape",
+    "covered_by": {
+      "document": false,
+      "historical": true,
+      "llm": true
+    },
+    "doc_states_valid_range": true
+  },
+  {
+    "issue_id": "tensorflow/tensorflow#97672",
+    "api": "tf.image.combined_non_max_suppression",
+    "boundary_value": "scores [2] vs required [2,3,2] (NMS)",
+    "boundary_type": "rank",
+    "covered_by": {
+      "document": false,
+      "historical": true,
+      "llm": true
+    },
+    "doc_states_valid_range": true
+  },
+  {
+    "issue_id": "pytorch/pytorch#166409",
+    "api": "torch.polygamma",
+    "boundary_value": "order n=200 (polygamma)",
+    "boundary_type": "high-order",
+    "covered_by": {
+      "document": false,
+      "historical": true,
+      "llm": true
+    },
+    "doc_states_valid_range": false
+  }
+]

@@ -1,0 +1,4177 @@
+{
+ "summary": {
+  "lib": "torch",
+  "total": 694,
+  "ok": 667,
+  "timeout": 0,
+  "fail": 27,
+  "profraw_files": 694,
+  "elapsed_s": 946.6
+ },
+ "per_test": [
+  {
+   "name": "torch.abs_109",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.436
+  },
+  {
+   "name": "torch.abs_137",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.436
+  },
+  {
+   "name": "torch.abs_146",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.436
+  },
+  {
+   "name": "torch.abs_147",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.441
+  },
+  {
+   "name": "torch.abs_171",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.428
+  },
+  {
+   "name": "torch.abs_110",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.485
+  },
+  {
+   "name": "torch.abs_161",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.478
+  },
+  {
+   "name": "torch.abs_162",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.481
+  },
+  {
+   "name": "torch.abs_167",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.529
+  },
+  {
+   "name": "torch.abs_160",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.528
+  },
+  {
+   "name": "torch.abs_165",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.53
+  },
+  {
+   "name": "torch.abs_103",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.587
+  },
+  {
+   "name": "torch.abs_12",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.586
+  },
+  {
+   "name": "torch.abs_164",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.581
+  },
+  {
+   "name": "torch.abs_101",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.69
+  },
+  {
+   "name": "torch.abs_134",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.691
+  },
+  {
+   "name": "torch.abs_178",
+   "status": "ok",
+   "rc": 0,
+   "time": 6.876
+  },
+  {
+   "name": "torch.abs_4",
+   "status": "ok",
+   "rc": 0,
+   "time": 6.826
+  },
+  {
+   "name": "torch.abs_57",
+   "status": "ok",
+   "rc": 0,
+   "time": 6.826
+  },
+  {
+   "name": "torch.abs_63",
+   "status": "ok",
+   "rc": 0,
+   "time": 6.927
+  },
+  {
+   "name": "torch.abs_85",
+   "status": "ok",
+   "rc": 0,
+   "time": 6.926
+  },
+  {
+   "name": "torch.abs_8",
+   "status": "ok",
+   "rc": 0,
+   "time": 6.978
+  },
+  {
+   "name": "torch.abs_18",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.125
+  },
+  {
+   "name": "torch.abs_87",
+   "status": "ok",
+   "rc": 0,
+   "time": 6.976
+  },
+  {
+   "name": "torch.abs_3",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.128
+  },
+  {
+   "name": "torch.abs_184",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.177
+  },
+  {
+   "name": "torch.abs_95",
+   "status": "ok",
+   "rc": 0,
+   "time": 6.978
+  },
+  {
+   "name": "torch.abs_176",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.28
+  },
+  {
+   "name": "torch.abs_93",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.027
+  },
+  {
+   "name": "torch.abs_39",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.327
+  },
+  {
+   "name": "torch.abs_42",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.327
+  },
+  {
+   "name": "torch.abs_22",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.427
+  },
+  {
+   "name": "torch.absolute_13",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.077
+  },
+  {
+   "name": "torch.absolute_159",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.127
+  },
+  {
+   "name": "torch.absolute_152",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.177
+  },
+  {
+   "name": "torch.absolute_150",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.226
+  },
+  {
+   "name": "torch.absolute_164",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.029
+  },
+  {
+   "name": "torch.absolute_147",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.277
+  },
+  {
+   "name": "torch.absolute_14",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.529
+  },
+  {
+   "name": "torch.absolute_19",
+   "status": "ok",
+   "rc": 0,
+   "time": 6.977
+  },
+  {
+   "name": "torch.absolute_153",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.377
+  },
+  {
+   "name": "torch.absolute_12",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.627
+  },
+  {
+   "name": "torch.absolute_157",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.327
+  },
+  {
+   "name": "torch.absolute_16",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.378
+  },
+  {
+   "name": "torch.absolute_163",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.329
+  },
+  {
+   "name": "torch.absolute_166",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.228
+  },
+  {
+   "name": "torch.absolute_165",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.426
+  },
+  {
+   "name": "torch.absolute_176",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.376
+  },
+  {
+   "name": "torch.absolute_192",
+   "status": "ok",
+   "rc": 0,
+   "time": 6.677
+  },
+  {
+   "name": "torch.absolute_2",
+   "status": "ok",
+   "rc": 0,
+   "time": 6.675
+  },
+  {
+   "name": "torch.absolute_191",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.028
+  },
+  {
+   "name": "torch.absolute_205",
+   "status": "ok",
+   "rc": 0,
+   "time": 6.726
+  },
+  {
+   "name": "torch.absolute_203",
+   "status": "ok",
+   "rc": 0,
+   "time": 6.777
+  },
+  {
+   "name": "torch.absolute_202",
+   "status": "ok",
+   "rc": 0,
+   "time": 6.876
+  },
+  {
+   "name": "torch.absolute_21",
+   "status": "ok",
+   "rc": 0,
+   "time": 6.827
+  },
+  {
+   "name": "torch.absolute_210",
+   "status": "ok",
+   "rc": 0,
+   "time": 6.828
+  },
+  {
+   "name": "torch.absolute_213",
+   "status": "ok",
+   "rc": 0,
+   "time": 6.725
+  },
+  {
+   "name": "torch.absolute_207",
+   "status": "ok",
+   "rc": 0,
+   "time": 6.927
+  },
+  {
+   "name": "torch.absolute_208",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.077
+  },
+  {
+   "name": "torch.absolute_199",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.277
+  },
+  {
+   "name": "torch.absolute_200",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.277
+  },
+  {
+   "name": "torch.absolute_211",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.179
+  },
+  {
+   "name": "torch.absolute_196",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.528
+  },
+  {
+   "name": "torch.absolute_217",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.027
+  },
+  {
+   "name": "torch.absolute_220",
+   "status": "ok",
+   "rc": 0,
+   "time": 6.777
+  },
+  {
+   "name": "torch.absolute_222",
+   "status": "ok",
+   "rc": 0,
+   "time": 6.976
+  },
+  {
+   "name": "torch.absolute_231",
+   "status": "ok",
+   "rc": 0,
+   "time": 6.727
+  },
+  {
+   "name": "torch.absolute_225",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.08
+  },
+  {
+   "name": "torch.absolute_233",
+   "status": "ok",
+   "rc": 0,
+   "time": 6.826
+  },
+  {
+   "name": "torch.absolute_228",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.026
+  },
+  {
+   "name": "torch.absolute_229",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.027
+  },
+  {
+   "name": "torch.absolute_235",
+   "status": "ok",
+   "rc": 0,
+   "time": 6.927
+  },
+  {
+   "name": "torch.absolute_236",
+   "status": "ok",
+   "rc": 0,
+   "time": 6.926
+  },
+  {
+   "name": "torch.absolute_234",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.078
+  },
+  {
+   "name": "torch.absolute_242",
+   "status": "ok",
+   "rc": 0,
+   "time": 6.727
+  },
+  {
+   "name": "torch.absolute_238",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.027
+  },
+  {
+   "name": "torch.absolute_241",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.076
+  },
+  {
+   "name": "torch.absolute_244",
+   "status": "ok",
+   "rc": 0,
+   "time": 6.927
+  },
+  {
+   "name": "torch.absolute_254",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.177
+  },
+  {
+   "name": "torch.absolute_239",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.428
+  },
+  {
+   "name": "torch.absolute_257",
+   "status": "ok",
+   "rc": 0,
+   "time": 6.926
+  },
+  {
+   "name": "torch.absolute_279",
+   "status": "ok",
+   "rc": 0,
+   "time": 6.676
+  },
+  {
+   "name": "torch.absolute_266",
+   "status": "ok",
+   "rc": 0,
+   "time": 6.878
+  },
+  {
+   "name": "torch.absolute_263",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.077
+  },
+  {
+   "name": "torch.absolute_278",
+   "status": "ok",
+   "rc": 0,
+   "time": 6.927
+  },
+  {
+   "name": "torch.absolute_280",
+   "status": "ok",
+   "rc": 0,
+   "time": 6.925
+  },
+  {
+   "name": "torch.absolute_294",
+   "status": "ok",
+   "rc": 0,
+   "time": 6.875
+  },
+  {
+   "name": "torch.absolute_299",
+   "status": "ok",
+   "rc": 0,
+   "time": 6.727
+  },
+  {
+   "name": "torch.absolute_290",
+   "status": "ok",
+   "rc": 0,
+   "time": 6.976
+  },
+  {
+   "name": "torch.absolute_297",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.026
+  },
+  {
+   "name": "torch.absolute_298",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.128
+  },
+  {
+   "name": "torch.absolute_302",
+   "status": "ok",
+   "rc": 0,
+   "time": 6.976
+  },
+  {
+   "name": "torch.absolute_300",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.227
+  },
+  {
+   "name": "torch.absolute_303",
+   "status": "ok",
+   "rc": 0,
+   "time": 6.977
+  },
+  {
+   "name": "torch.absolute_304",
+   "status": "ok",
+   "rc": 0,
+   "time": 6.977
+  },
+  {
+   "name": "torch.absolute_301",
+   "status": "ok",
+   "rc": 0,
+   "time": 6.927
+  },
+  {
+   "name": "torch.absolute_305",
+   "status": "ok",
+   "rc": 0,
+   "time": 6.726
+  },
+  {
+   "name": "torch.absolute_31",
+   "status": "ok",
+   "rc": 0,
+   "time": 6.676
+  },
+  {
+   "name": "torch.absolute_32",
+   "status": "ok",
+   "rc": 0,
+   "time": 6.626
+  },
+  {
+   "name": "torch.absolute_40",
+   "status": "ok",
+   "rc": 0,
+   "time": 6.726
+  },
+  {
+   "name": "torch.absolute_4",
+   "status": "ok",
+   "rc": 0,
+   "time": 6.828
+  },
+  {
+   "name": "torch.absolute_55",
+   "status": "ok",
+   "rc": 0,
+   "time": 6.826
+  },
+  {
+   "name": "torch.absolute_50",
+   "status": "ok",
+   "rc": 0,
+   "time": 6.926
+  },
+  {
+   "name": "torch.absolute_39",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.179
+  },
+  {
+   "name": "torch.absolute_45",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.177
+  },
+  {
+   "name": "torch.absolute_59",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.327
+  },
+  {
+   "name": "torch.absolute_7",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.176
+  },
+  {
+   "name": "torch.absolute_61",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.679
+  },
+  {
+   "name": "torch.absolute_9",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.328
+  },
+  {
+   "name": "torch.absolute_8",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.377
+  },
+  {
+   "name": "torch.absolute_71",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.428
+  },
+  {
+   "name": "torch.absolute_74",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.628
+  },
+  {
+   "name": "torch.acos_110",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.628
+  },
+  {
+   "name": "torch.acos_1",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.93
+  },
+  {
+   "name": "torch.acos_115",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.878
+  },
+  {
+   "name": "torch.acos_116",
+   "status": "ok",
+   "rc": 0,
+   "time": 7.928
+  },
+  {
+   "name": "torch.acos_124",
+   "status": "ok",
+   "rc": 0,
+   "time": 8.982
+  },
+  {
+   "name": "torch.acos_141",
+   "status": "ok",
+   "rc": 0,
+   "time": 10.433
+  },
+  {
+   "name": "torch.acos_145",
+   "status": "ok",
+   "rc": 0,
+   "time": 11.237
+  },
+  {
+   "name": "torch.acos_125",
+   "status": "ok",
+   "rc": 0,
+   "time": 11.737
+  },
+  {
+   "name": "torch.acos_142",
+   "status": "ok",
+   "rc": 0,
+   "time": 11.989
+  },
+  {
+   "name": "torch.acos_152",
+   "status": "ok",
+   "rc": 0,
+   "time": 12.488
+  },
+  {
+   "name": "torch.acos_164",
+   "status": "ok",
+   "rc": 0,
+   "time": 12.438
+  },
+  {
+   "name": "torch.acos_165",
+   "status": "ok",
+   "rc": 0,
+   "time": 13.243
+  },
+  {
+   "name": "torch.acos_167",
+   "status": "ok",
+   "rc": 0,
+   "time": 13.541
+  },
+  {
+   "name": "torch.acos_17",
+   "status": "ok",
+   "rc": 0,
+   "time": 13.642
+  },
+  {
+   "name": "torch.acos_175",
+   "status": "ok",
+   "rc": 0,
+   "time": 13.488
+  },
+  {
+   "name": "torch.acos_174",
+   "status": "ok",
+   "rc": 0,
+   "time": 13.741
+  },
+  {
+   "name": "torch.acos_185",
+   "status": "ok",
+   "rc": 0,
+   "time": 38.845
+  },
+  {
+   "name": "torch.acos_176",
+   "status": "ok",
+   "rc": 0,
+   "time": 39.096
+  },
+  {
+   "name": "torch.acos_186",
+   "status": "ok",
+   "rc": 0,
+   "time": 39.145
+  },
+  {
+   "name": "torch.acos_192",
+   "status": "ok",
+   "rc": 0,
+   "time": 39.699
+  },
+  {
+   "name": "torch.acos_193",
+   "status": "ok",
+   "rc": 0,
+   "time": 42.551
+  },
+  {
+   "name": "torch.acos_195",
+   "status": "ok",
+   "rc": 0,
+   "time": 45.956
+  },
+  {
+   "name": "torch.acos_196",
+   "status": "ok",
+   "rc": 0,
+   "time": 47.711
+  },
+  {
+   "name": "torch.acos_197",
+   "status": "ok",
+   "rc": 0,
+   "time": 47.51
+  },
+  {
+   "name": "torch.acos_200",
+   "status": "ok",
+   "rc": 0,
+   "time": 47.713
+  },
+  {
+   "name": "torch.acos_204",
+   "status": "ok",
+   "rc": 0,
+   "time": 47.31
+  },
+  {
+   "name": "torch.acos_205",
+   "status": "ok",
+   "rc": 0,
+   "time": 47.613
+  },
+  {
+   "name": "torch.acos_208",
+   "status": "ok",
+   "rc": 0,
+   "time": 46.248
+  },
+  {
+   "name": "torch.acos_206",
+   "status": "ok",
+   "rc": 0,
+   "time": 46.601
+  },
+  {
+   "name": "torch.acos_210",
+   "status": "ok",
+   "rc": 0,
+   "time": 46.214
+  },
+  {
+   "name": "torch.acos_209",
+   "status": "ok",
+   "rc": 0,
+   "time": 46.308
+  },
+  {
+   "name": "torch.acos_214",
+   "status": "ok",
+   "rc": 0,
+   "time": 46.2
+  },
+  {
+   "name": "torch.acos_220",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.556
+  },
+  {
+   "name": "torch.acos_216",
+   "status": "ok",
+   "rc": 0,
+   "time": 21.008
+  },
+  {
+   "name": "torch.acos_219",
+   "status": "ok",
+   "rc": 0,
+   "time": 21.056
+  },
+  {
+   "name": "torch.acos_221",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.056
+  },
+  {
+   "name": "torch.acos_224",
+   "status": "ok",
+   "rc": 0,
+   "time": 17.649
+  },
+  {
+   "name": "torch.acos_226",
+   "status": "ok",
+   "rc": 0,
+   "time": 15.246
+  },
+  {
+   "name": "torch.acos_230",
+   "status": "ok",
+   "rc": 0,
+   "time": 17.849
+  },
+  {
+   "name": "torch.acos_228",
+   "status": "ok",
+   "rc": 0,
+   "time": 17.901
+  },
+  {
+   "name": "torch.acos_232",
+   "status": "ok",
+   "rc": 0,
+   "time": 18.654
+  },
+  {
+   "name": "torch.acos_233",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.054
+  },
+  {
+   "name": "torch.acos_234",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.853
+  },
+  {
+   "name": "torch.acos_237",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.705
+  },
+  {
+   "name": "torch.acos_235",
+   "status": "ok",
+   "rc": 0,
+   "time": 21.107
+  },
+  {
+   "name": "torch.acos_239",
+   "status": "ok",
+   "rc": 0,
+   "time": 21.253
+  },
+  {
+   "name": "torch.acos_240",
+   "status": "ok",
+   "rc": 0,
+   "time": 21.257
+  },
+  {
+   "name": "torch.acos_238",
+   "status": "ok",
+   "rc": 0,
+   "time": 21.404
+  },
+  {
+   "name": "torch.acos_241",
+   "status": "ok",
+   "rc": 0,
+   "time": 25.513
+  },
+  {
+   "name": "torch.acos_244",
+   "status": "ok",
+   "rc": 0,
+   "time": 25.618
+  },
+  {
+   "name": "torch.acos_245",
+   "status": "ok",
+   "rc": 0,
+   "time": 25.718
+  },
+  {
+   "name": "torch.acos_247",
+   "status": "ok",
+   "rc": 0,
+   "time": 25.867
+  },
+  {
+   "name": "torch.acos_248",
+   "status": "ok",
+   "rc": 0,
+   "time": 26.717
+  },
+  {
+   "name": "torch.acos_251",
+   "status": "ok",
+   "rc": 0,
+   "time": 26.319
+  },
+  {
+   "name": "torch.acos_252",
+   "status": "ok",
+   "rc": 0,
+   "time": 25.563
+  },
+  {
+   "name": "torch.acos_254",
+   "status": "ok",
+   "rc": 0,
+   "time": 25.913
+  },
+  {
+   "name": "torch.acos_255",
+   "status": "ok",
+   "rc": 0,
+   "time": 25.768
+  },
+  {
+   "name": "torch.acos_256",
+   "status": "ok",
+   "rc": 0,
+   "time": 26.065
+  },
+  {
+   "name": "torch.acos_258",
+   "status": "ok",
+   "rc": 0,
+   "time": 26.018
+  },
+  {
+   "name": "torch.acos_257",
+   "status": "ok",
+   "rc": 0,
+   "time": 26.665
+  },
+  {
+   "name": "torch.acos_259",
+   "status": "ok",
+   "rc": 0,
+   "time": 26.268
+  },
+  {
+   "name": "torch.acos_261",
+   "status": "ok",
+   "rc": 0,
+   "time": 26.115
+  },
+  {
+   "name": "torch.acos_260",
+   "status": "ok",
+   "rc": 0,
+   "time": 26.215
+  },
+  {
+   "name": "torch.acos_262",
+   "status": "ok",
+   "rc": 0,
+   "time": 26.119
+  },
+  {
+   "name": "torch.acos_263",
+   "status": "ok",
+   "rc": 0,
+   "time": 23.66
+  },
+  {
+   "name": "torch.acos_264",
+   "status": "ok",
+   "rc": 0,
+   "time": 23.563
+  },
+  {
+   "name": "torch.acos_265",
+   "status": "ok",
+   "rc": 0,
+   "time": 23.612
+  },
+  {
+   "name": "torch.acos_266",
+   "status": "ok",
+   "rc": 0,
+   "time": 23.512
+  },
+  {
+   "name": "torch.acos_267",
+   "status": "ok",
+   "rc": 0,
+   "time": 23.41
+  },
+  {
+   "name": "torch.acos_268",
+   "status": "ok",
+   "rc": 0,
+   "time": 23.462
+  },
+  {
+   "name": "torch.acos_269",
+   "status": "ok",
+   "rc": 0,
+   "time": 23.812
+  },
+  {
+   "name": "torch.acos_270",
+   "status": "ok",
+   "rc": 0,
+   "time": 24.461
+  },
+  {
+   "name": "torch.acos_271",
+   "status": "ok",
+   "rc": 0,
+   "time": 25.317
+  },
+  {
+   "name": "torch.acos_272",
+   "status": "ok",
+   "rc": 0,
+   "time": 26.969
+  },
+  {
+   "name": "torch.acos_273",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.47
+  },
+  {
+   "name": "torch.acos_275",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.719
+  },
+  {
+   "name": "torch.acos_277",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.872
+  },
+  {
+   "name": "torch.acos_278",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.072
+  },
+  {
+   "name": "torch.acos_276",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.568
+  },
+  {
+   "name": "torch.acos_28",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.623
+  },
+  {
+   "name": "torch.acos_293",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.723
+  },
+  {
+   "name": "torch.acos_280",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.92
+  },
+  {
+   "name": "torch.acos_30",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.771
+  },
+  {
+   "name": "torch.acos_322",
+   "status": "ok",
+   "rc": 0,
+   "time": 29.125
+  },
+  {
+   "name": "torch.acos_325",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.622
+  },
+  {
+   "name": "torch.acos_326",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.272
+  },
+  {
+   "name": "torch.acos_328",
+   "status": "ok",
+   "rc": 0,
+   "time": 26.468
+  },
+  {
+   "name": "torch.acos_329",
+   "status": "ok",
+   "rc": 0,
+   "time": 26.57
+  },
+  {
+   "name": "torch.acos_330",
+   "status": "ok",
+   "rc": 0,
+   "time": 25.763
+  },
+  {
+   "name": "torch.acos_331",
+   "status": "ok",
+   "rc": 0,
+   "time": 25.114
+  },
+  {
+   "name": "torch.acos_332",
+   "status": "ok",
+   "rc": 0,
+   "time": 25.264
+  },
+  {
+   "name": "torch.acos_333",
+   "status": "ok",
+   "rc": 0,
+   "time": 25.118
+  },
+  {
+   "name": "torch.acos_338",
+   "status": "ok",
+   "rc": 0,
+   "time": 25.112
+  },
+  {
+   "name": "torch.acos_339",
+   "status": "ok",
+   "rc": 0,
+   "time": 25.316
+  },
+  {
+   "name": "torch.acos_340",
+   "status": "ok",
+   "rc": 0,
+   "time": 25.164
+  },
+  {
+   "name": "torch.acos_342",
+   "status": "ok",
+   "rc": 0,
+   "time": 25.067
+  },
+  {
+   "name": "torch.acos_345",
+   "status": "ok",
+   "rc": 0,
+   "time": 23.21
+  },
+  {
+   "name": "torch.acos_343",
+   "status": "ok",
+   "rc": 0,
+   "time": 23.412
+  },
+  {
+   "name": "torch.acos_346",
+   "status": "ok",
+   "rc": 0,
+   "time": 23.209
+  },
+  {
+   "name": "torch.acos_348",
+   "status": "ok",
+   "rc": 0,
+   "time": 23.012
+  },
+  {
+   "name": "torch.acos_349",
+   "status": "ok",
+   "rc": 0,
+   "time": 22.406
+  },
+  {
+   "name": "torch.acos_350",
+   "status": "ok",
+   "rc": 0,
+   "time": 21.807
+  },
+  {
+   "name": "torch.acos_351",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.707
+  },
+  {
+   "name": "torch.acos_352",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.458
+  },
+  {
+   "name": "torch.acos_353",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.253
+  },
+  {
+   "name": "torch.acos_354",
+   "status": "ok",
+   "rc": 0,
+   "time": 19.854
+  },
+  {
+   "name": "torch.acos_357",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.253
+  },
+  {
+   "name": "torch.acos_358",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.257
+  },
+  {
+   "name": "torch.acos_359",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.506
+  },
+  {
+   "name": "torch.acos_363",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.456
+  },
+  {
+   "name": "torch.acos_362",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.607
+  },
+  {
+   "name": "torch.acos_364",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.451
+  },
+  {
+   "name": "torch.acos_366",
+   "status": "ok",
+   "rc": 0,
+   "time": 21.307
+  },
+  {
+   "name": "torch.acos_365",
+   "status": "ok",
+   "rc": 0,
+   "time": 21.305
+  },
+  {
+   "name": "torch.acos_368",
+   "status": "ok",
+   "rc": 0,
+   "time": 21.254
+  },
+  {
+   "name": "torch.acos_37",
+   "status": "ok",
+   "rc": 0,
+   "time": 21.355
+  },
+  {
+   "name": "torch.acos_370",
+   "status": "ok",
+   "rc": 0,
+   "time": 21.407
+  },
+  {
+   "name": "torch.acos_373",
+   "status": "ok",
+   "rc": 0,
+   "time": 21.256
+  },
+  {
+   "name": "torch.acos_41",
+   "status": "ok",
+   "rc": 0,
+   "time": 21.208
+  },
+  {
+   "name": "torch.acos_55",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.659
+  },
+  {
+   "name": "torch.acos_58",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.555
+  },
+  {
+   "name": "torch.acos_62",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.004
+  },
+  {
+   "name": "torch.acos_64",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.001
+  },
+  {
+   "name": "torch.acos_73",
+   "status": "ok",
+   "rc": 0,
+   "time": 19.905
+  },
+  {
+   "name": "torch.acos_67",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.909
+  },
+  {
+   "name": "torch.acos_74",
+   "status": "ok",
+   "rc": 0,
+   "time": 19.751
+  },
+  {
+   "name": "torch.acos_75",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.001
+  },
+  {
+   "name": "torch.acos_76",
+   "status": "ok",
+   "rc": 0,
+   "time": 19.803
+  },
+  {
+   "name": "torch.acos_9",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.254
+  },
+  {
+   "name": "torch.acosh_106",
+   "status": "ok",
+   "rc": 0,
+   "time": 19.905
+  },
+  {
+   "name": "torch.acosh_10",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.607
+  },
+  {
+   "name": "torch.acosh_105",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.502
+  },
+  {
+   "name": "torch.acosh_107",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.406
+  },
+  {
+   "name": "torch.acosh_117",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.706
+  },
+  {
+   "name": "torch.acosh_125",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.303
+  },
+  {
+   "name": "torch.acosh_128",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.455
+  },
+  {
+   "name": "torch.acosh_13",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.456
+  },
+  {
+   "name": "torch.acosh_130",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.106
+  },
+  {
+   "name": "torch.acosh_135",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.308
+  },
+  {
+   "name": "torch.acosh_137",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.205
+  },
+  {
+   "name": "torch.acosh_14",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.404
+  },
+  {
+   "name": "torch.acosh_149",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.505
+  },
+  {
+   "name": "torch.acosh_158",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.406
+  },
+  {
+   "name": "torch.acosh_16",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.954
+  },
+  {
+   "name": "torch.acosh_17",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.102
+  },
+  {
+   "name": "torch.acosh_166",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.403
+  },
+  {
+   "name": "torch.acosh_168",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.207
+  },
+  {
+   "name": "torch.acosh_185",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.205
+  },
+  {
+   "name": "torch.acosh_19",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.104
+  },
+  {
+   "name": "torch.acosh_191",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.256
+  },
+  {
+   "name": "torch.acosh_205",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.154
+  },
+  {
+   "name": "torch.acosh_206",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.105
+  },
+  {
+   "name": "torch.acosh_208",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.206
+  },
+  {
+   "name": "torch.acosh_215",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.355
+  },
+  {
+   "name": "torch.acosh_22",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.153
+  },
+  {
+   "name": "torch.acosh_224",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.255
+  },
+  {
+   "name": "torch.acosh_226",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.355
+  },
+  {
+   "name": "torch.acosh_227",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.457
+  },
+  {
+   "name": "torch.acosh_228",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.405
+  },
+  {
+   "name": "torch.acosh_23",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.456
+  },
+  {
+   "name": "torch.acosh_239",
+   "status": "ok",
+   "rc": 0,
+   "time": 21.908
+  },
+  {
+   "name": "torch.acosh_235",
+   "status": "ok",
+   "rc": 0,
+   "time": 22.158
+  },
+  {
+   "name": "torch.acosh_241",
+   "status": "ok",
+   "rc": 0,
+   "time": 22.06
+  },
+  {
+   "name": "torch.acosh_230",
+   "status": "ok",
+   "rc": 0,
+   "time": 22.709
+  },
+  {
+   "name": "torch.acosh_243",
+   "status": "ok",
+   "rc": 0,
+   "time": 23.061
+  },
+  {
+   "name": "torch.acosh_245",
+   "status": "ok",
+   "rc": 0,
+   "time": 24.063
+  },
+  {
+   "name": "torch.acosh_246",
+   "status": "ok",
+   "rc": 0,
+   "time": 24.712
+  },
+  {
+   "name": "torch.acosh_255",
+   "status": "ok",
+   "rc": 0,
+   "time": 24.766
+  },
+  {
+   "name": "torch.acosh_259",
+   "status": "ok",
+   "rc": 0,
+   "time": 25.265
+  },
+  {
+   "name": "torch.acosh_262",
+   "status": "ok",
+   "rc": 0,
+   "time": 26.47
+  },
+  {
+   "name": "torch.acosh_272",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.468
+  },
+  {
+   "name": "torch.acosh_273",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.273
+  },
+  {
+   "name": "torch.acosh_278",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.473
+  },
+  {
+   "name": "torch.acosh_274",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.474
+  },
+  {
+   "name": "torch.acosh_276",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.522
+  },
+  {
+   "name": "torch.acosh_280",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.77
+  },
+  {
+   "name": "torch.acosh_284",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.673
+  },
+  {
+   "name": "torch.acosh_283",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.674
+  },
+  {
+   "name": "torch.acosh_282",
+   "status": "ok",
+   "rc": 0,
+   "time": 29.326
+  },
+  {
+   "name": "torch.acosh_287",
+   "status": "ok",
+   "rc": 0,
+   "time": 29.024
+  },
+  {
+   "name": "torch.acosh_288",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.674
+  },
+  {
+   "name": "torch.acosh_289",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.627
+  },
+  {
+   "name": "torch.acosh_290",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.822
+  },
+  {
+   "name": "torch.acosh_293",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.824
+  },
+  {
+   "name": "torch.acosh_299",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.923
+  },
+  {
+   "name": "torch.acosh_319",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.874
+  },
+  {
+   "name": "torch.acosh_32",
+   "status": "ok",
+   "rc": 0,
+   "time": 29.275
+  },
+  {
+   "name": "torch.acosh_333",
+   "status": "ok",
+   "rc": 0,
+   "time": 29.822
+  },
+  {
+   "name": "torch.acosh_343",
+   "status": "ok",
+   "rc": 0,
+   "time": 29.973
+  },
+  {
+   "name": "torch.acosh_339",
+   "status": "ok",
+   "rc": 0,
+   "time": 30.528
+  },
+  {
+   "name": "torch.acosh_34",
+   "status": "ok",
+   "rc": 0,
+   "time": 30.48
+  },
+  {
+   "name": "torch.acosh_35",
+   "status": "ok",
+   "rc": 0,
+   "time": 30.377
+  },
+  {
+   "name": "torch.acosh_37",
+   "status": "ok",
+   "rc": 0,
+   "time": 30.027
+  },
+  {
+   "name": "torch.acosh_362",
+   "status": "ok",
+   "rc": 0,
+   "time": 30.277
+  },
+  {
+   "name": "torch.acosh_379",
+   "status": "ok",
+   "rc": 0,
+   "time": 30.173
+  },
+  {
+   "name": "torch.acosh_393",
+   "status": "ok",
+   "rc": 0,
+   "time": 30.278
+  },
+  {
+   "name": "torch.acosh_398",
+   "status": "ok",
+   "rc": 0,
+   "time": 29.825
+  },
+  {
+   "name": "torch.acosh_399",
+   "status": "ok",
+   "rc": 0,
+   "time": 29.978
+  },
+  {
+   "name": "torch.acosh_401",
+   "status": "ok",
+   "rc": 0,
+   "time": 29.025
+  },
+  {
+   "name": "torch.acosh_405",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.922
+  },
+  {
+   "name": "torch.acosh_410",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.521
+  },
+  {
+   "name": "torch.acosh_419",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.819
+  },
+  {
+   "name": "torch.acosh_420",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.321
+  },
+  {
+   "name": "torch.acosh_52",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.319
+  },
+  {
+   "name": "torch.acosh_54",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.517
+  },
+  {
+   "name": "torch.acosh_55",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.819
+  },
+  {
+   "name": "torch.acosh_58",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.824
+  },
+  {
+   "name": "torch.acosh_63",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.021
+  },
+  {
+   "name": "torch.acosh_8",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.674
+  },
+  {
+   "name": "torch.acosh_93",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.565
+  },
+  {
+   "name": "torch.acosh_7",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.022
+  },
+  {
+   "name": "torch.add_1",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.07
+  },
+  {
+   "name": "torch.add_10",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.171
+  },
+  {
+   "name": "torch.add_124",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.02
+  },
+  {
+   "name": "torch.add_13",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.922
+  },
+  {
+   "name": "torch.add_14",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.172
+  },
+  {
+   "name": "torch.add_3",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.119
+  },
+  {
+   "name": "torch.add_5",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.971
+  },
+  {
+   "name": "torch.add_51",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.169
+  },
+  {
+   "name": "torch.add_8",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.425
+  },
+  {
+   "name": "torch.addcdiv_1",
+   "status": "ok",
+   "rc": 0,
+   "time": 29.474
+  },
+  {
+   "name": "torch.addcdiv_102",
+   "status": "ok",
+   "rc": 0,
+   "time": 30.425
+  },
+  {
+   "name": "torch.addcdiv_114",
+   "status": "ok",
+   "rc": 0,
+   "time": 29.475
+  },
+  {
+   "name": "torch.addcdiv_108",
+   "status": "ok",
+   "rc": 0,
+   "time": 33.435
+  },
+  {
+   "name": "torch.addcdiv_117",
+   "status": "ok",
+   "rc": 0,
+   "time": 29.525
+  },
+  {
+   "name": "torch.addcdiv_120",
+   "status": "ok",
+   "rc": 0,
+   "time": 29.476
+  },
+  {
+   "name": "torch.addcdiv_122",
+   "status": "ok",
+   "rc": 0,
+   "time": 29.676
+  },
+  {
+   "name": "torch.addcdiv_130",
+   "status": "ok",
+   "rc": 0,
+   "time": 29.824
+  },
+  {
+   "name": "torch.addcdiv_175",
+   "status": "ok",
+   "rc": 0,
+   "time": 29.674
+  },
+  {
+   "name": "torch.addcdiv_20",
+   "status": "ok",
+   "rc": 0,
+   "time": 29.575
+  },
+  {
+   "name": "torch.addcdiv_204",
+   "status": "ok",
+   "rc": 0,
+   "time": 29.423
+  },
+  {
+   "name": "torch.addcdiv_205",
+   "status": "ok",
+   "rc": 0,
+   "time": 29.221
+  },
+  {
+   "name": "torch.addcdiv_207",
+   "status": "ok",
+   "rc": 0,
+   "time": 29.171
+  },
+  {
+   "name": "torch.addcdiv_208",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.722
+  },
+  {
+   "name": "torch.addcdiv_209",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.072
+  },
+  {
+   "name": "torch.addcdiv_210",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.52
+  },
+  {
+   "name": "torch.addcdiv_211",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.819
+  },
+  {
+   "name": "torch.addcdiv_214",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.419
+  },
+  {
+   "name": "torch.addcdiv_215",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.719
+  },
+  {
+   "name": "torch.addcdiv_230",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.271
+  },
+  {
+   "name": "torch.addcdiv_232",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.57
+  },
+  {
+   "name": "torch.addcdiv_231",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.966
+  },
+  {
+   "name": "torch.addcdiv_239",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.07
+  },
+  {
+   "name": "torch.addcdiv_241",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.325
+  },
+  {
+   "name": "torch.addcdiv_246",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.323
+  },
+  {
+   "name": "torch.addcdiv_251",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.172
+  },
+  {
+   "name": "torch.addcdiv_265",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.622
+  },
+  {
+   "name": "torch.addcdiv_274",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.269
+  },
+  {
+   "name": "torch.addcdiv_283",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.375
+  },
+  {
+   "name": "torch.addcdiv_288",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.222
+  },
+  {
+   "name": "torch.addcdiv_298",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.521
+  },
+  {
+   "name": "torch.addcdiv_301",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.72
+  },
+  {
+   "name": "torch.addcdiv_324",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.818
+  },
+  {
+   "name": "torch.addcdiv_33",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.568
+  },
+  {
+   "name": "torch.addcdiv_41",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.52
+  },
+  {
+   "name": "torch.addcdiv_45",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.122
+  },
+  {
+   "name": "torch.addcdiv_50",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.674
+  },
+  {
+   "name": "torch.addcdiv_55",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.523
+  },
+  {
+   "name": "torch.addcdiv_56",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.874
+  },
+  {
+   "name": "torch.addcdiv_57",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.924
+  },
+  {
+   "name": "torch.addcdiv_58",
+   "status": "ok",
+   "rc": 0,
+   "time": 29.576
+  },
+  {
+   "name": "torch.addcdiv_7",
+   "status": "ok",
+   "rc": 0,
+   "time": 29.924
+  },
+  {
+   "name": "torch.addcdiv_8",
+   "status": "ok",
+   "rc": 0,
+   "time": 30.627
+  },
+  {
+   "name": "torch.addcdiv_82",
+   "status": "ok",
+   "rc": 0,
+   "time": 30.779
+  },
+  {
+   "name": "torch.addcmul_1",
+   "status": "ok",
+   "rc": 0,
+   "time": 30.626
+  },
+  {
+   "name": "torch.addmm_102",
+   "status": "ok",
+   "rc": 0,
+   "time": 30.73
+  },
+  {
+   "name": "torch.addmm_12",
+   "status": "ok",
+   "rc": 0,
+   "time": 31.027
+  },
+  {
+   "name": "torch.addmm_137",
+   "status": "ok",
+   "rc": 0,
+   "time": 30.476
+  },
+  {
+   "name": "torch.addmm_138",
+   "status": "ok",
+   "rc": 0,
+   "time": 30.578
+  },
+  {
+   "name": "torch.addmm_141",
+   "status": "ok",
+   "rc": 0,
+   "time": 30.878
+  },
+  {
+   "name": "torch.addmm_192",
+   "status": "ok",
+   "rc": 0,
+   "time": 30.625
+  },
+  {
+   "name": "torch.addmm_231",
+   "status": "ok",
+   "rc": 0,
+   "time": 30.326
+  },
+  {
+   "name": "torch.addmm_4",
+   "status": "ok",
+   "rc": 0,
+   "time": 30.375
+  },
+  {
+   "name": "torch.addmm_77",
+   "status": "ok",
+   "rc": 0,
+   "time": 30.728
+  },
+  {
+   "name": "torch.addmm_81",
+   "status": "ok",
+   "rc": 0,
+   "time": 30.225
+  },
+  {
+   "name": "torch.addmv_24",
+   "status": "ok",
+   "rc": 0,
+   "time": 30.776
+  },
+  {
+   "name": "torch.addmv_42",
+   "status": "ok",
+   "rc": 0,
+   "time": 30.568
+  },
+  {
+   "name": "torch.addmv_59",
+   "status": "ok",
+   "rc": 0,
+   "time": 30.428
+  },
+  {
+   "name": "torch.addmv_61",
+   "status": "ok",
+   "rc": 0,
+   "time": 30.526
+  },
+  {
+   "name": "torch.addmv_7",
+   "status": "ok",
+   "rc": 0,
+   "time": 30.525
+  },
+  {
+   "name": "torch.addmv_97",
+   "status": "ok",
+   "rc": 0,
+   "time": 30.478
+  },
+  {
+   "name": "torch.addr_139",
+   "status": "ok",
+   "rc": 0,
+   "time": 30.53
+  },
+  {
+   "name": "torch.addr_140",
+   "status": "ok",
+   "rc": 0,
+   "time": 30.177
+  },
+  {
+   "name": "torch.addr_146",
+   "status": "ok",
+   "rc": 0,
+   "time": 29.926
+  },
+  {
+   "name": "torch.addr_176",
+   "status": "ok",
+   "rc": 0,
+   "time": 29.674
+  },
+  {
+   "name": "torch.addr_185",
+   "status": "ok",
+   "rc": 0,
+   "time": 29.421
+  },
+  {
+   "name": "torch.addr_186",
+   "status": "ok",
+   "rc": 0,
+   "time": 29.723
+  },
+  {
+   "name": "torch.addr_187",
+   "status": "ok",
+   "rc": 0,
+   "time": 29.518
+  },
+  {
+   "name": "torch.addr_24",
+   "status": "ok",
+   "rc": 0,
+   "time": 29.726
+  },
+  {
+   "name": "torch.addr_33",
+   "status": "ok",
+   "rc": 0,
+   "time": 30.178
+  },
+  {
+   "name": "torch.addr_43",
+   "status": "ok",
+   "rc": 0,
+   "time": 30.327
+  },
+  {
+   "name": "torch.addr_51",
+   "status": "ok",
+   "rc": 0,
+   "time": 30.676
+  },
+  {
+   "name": "torch.addr_58",
+   "status": "ok",
+   "rc": 0,
+   "time": 30.476
+  },
+  {
+   "name": "torch.addr_68",
+   "status": "ok",
+   "rc": 0,
+   "time": 30.829
+  },
+  {
+   "name": "torch.addr_80",
+   "status": "ok",
+   "rc": 0,
+   "time": 30.977
+  },
+  {
+   "name": "torch.all_11",
+   "status": "ok",
+   "rc": 0,
+   "time": 31.527
+  },
+  {
+   "name": "torch.all_12",
+   "status": "ok",
+   "rc": 0,
+   "time": 31.227
+  },
+  {
+   "name": "torch.all_121",
+   "status": "ok",
+   "rc": 0,
+   "time": 31.128
+  },
+  {
+   "name": "torch.all_122",
+   "status": "ok",
+   "rc": 0,
+   "time": 30.978
+  },
+  {
+   "name": "torch.all_124",
+   "status": "ok",
+   "rc": 0,
+   "time": 31.581
+  },
+  {
+   "name": "torch.all_125",
+   "status": "ok",
+   "rc": 0,
+   "time": 30.776
+  },
+  {
+   "name": "torch.all_127",
+   "status": "ok",
+   "rc": 0,
+   "time": 30.828
+  },
+  {
+   "name": "torch.all_130",
+   "status": "ok",
+   "rc": 0,
+   "time": 30.774
+  },
+  {
+   "name": "torch.all_135",
+   "status": "ok",
+   "rc": 0,
+   "time": 29.976
+  },
+  {
+   "name": "torch.all_142",
+   "status": "ok",
+   "rc": 0,
+   "time": 29.325
+  },
+  {
+   "name": "torch.all_149",
+   "status": "ok",
+   "rc": 0,
+   "time": 29.174
+  },
+  {
+   "name": "torch.all_155",
+   "status": "ok",
+   "rc": 0,
+   "time": 29.323
+  },
+  {
+   "name": "torch.all_159",
+   "status": "ok",
+   "rc": 0,
+   "time": 29.37
+  },
+  {
+   "name": "torch.all_16",
+   "status": "ok",
+   "rc": 0,
+   "time": 29.323
+  },
+  {
+   "name": "torch.all_166",
+   "status": "ok",
+   "rc": 0,
+   "time": 29.12
+  },
+  {
+   "name": "torch.all_169",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.874
+  },
+  {
+   "name": "torch.all_170",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.923
+  },
+  {
+   "name": "torch.all_174",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.874
+  },
+  {
+   "name": "torch.all_176",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.822
+  },
+  {
+   "name": "torch.all_178",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.873
+  },
+  {
+   "name": "torch.all_179",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.524
+  },
+  {
+   "name": "torch.all_18",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.522
+  },
+  {
+   "name": "torch.all_180",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.37
+  },
+  {
+   "name": "torch.all_181",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.22
+  },
+  {
+   "name": "torch.all_183",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.67
+  },
+  {
+   "name": "torch.all_184",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.971
+  },
+  {
+   "name": "torch.all_187",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.52
+  },
+  {
+   "name": "torch.all_189",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.671
+  },
+  {
+   "name": "torch.all_19",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.571
+  },
+  {
+   "name": "torch.all_190",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.371
+  },
+  {
+   "name": "torch.all_191",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.32
+  },
+  {
+   "name": "torch.all_198",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.571
+  },
+  {
+   "name": "torch.all_2",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.622
+  },
+  {
+   "name": "torch.all_23",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.072
+  },
+  {
+   "name": "torch.all_25",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.774
+  },
+  {
+   "name": "torch.all_27",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.974
+  },
+  {
+   "name": "torch.all_33",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.27
+  },
+  {
+   "name": "torch.all_34",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.173
+  },
+  {
+   "name": "torch.all_36",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.374
+  },
+  {
+   "name": "torch.all_4",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.475
+  },
+  {
+   "name": "torch.all_52",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.12
+  },
+  {
+   "name": "torch.all_6",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.121
+  },
+  {
+   "name": "torch.all_60",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.07
+  },
+  {
+   "name": "torch.all_68",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.273
+  },
+  {
+   "name": "torch.all_8",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.072
+  },
+  {
+   "name": "torch.allclose_109",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.069
+  },
+  {
+   "name": "torch.allclose_11",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.824
+  },
+  {
+   "name": "torch.allclose_118",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.522
+  },
+  {
+   "name": "torch.allclose_119",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.47
+  },
+  {
+   "name": "torch.allclose_12",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.469
+  },
+  {
+   "name": "torch.allclose_123",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.067
+  },
+  {
+   "name": "torch.allclose_125",
+   "status": "ok",
+   "rc": 0,
+   "time": 26.968
+  },
+  {
+   "name": "torch.allclose_127",
+   "status": "ok",
+   "rc": 0,
+   "time": 26.717
+  },
+  {
+   "name": "torch.allclose_129",
+   "status": "ok",
+   "rc": 0,
+   "time": 26.467
+  },
+  {
+   "name": "torch.allclose_141",
+   "status": "ok",
+   "rc": 0,
+   "time": 26.118
+  },
+  {
+   "name": "torch.allclose_149",
+   "status": "ok",
+   "rc": 0,
+   "time": 26.465
+  },
+  {
+   "name": "torch.allclose_152",
+   "status": "ok",
+   "rc": 0,
+   "time": 25.968
+  },
+  {
+   "name": "torch.allclose_154",
+   "status": "ok",
+   "rc": 0,
+   "time": 25.313
+  },
+  {
+   "name": "torch.allclose_153",
+   "status": "ok",
+   "rc": 0,
+   "time": 25.463
+  },
+  {
+   "name": "torch.allclose_155",
+   "status": "ok",
+   "rc": 0,
+   "time": 25.116
+  },
+  {
+   "name": "torch.allclose_157",
+   "status": "ok",
+   "rc": 0,
+   "time": 24.914
+  },
+  {
+   "name": "torch.allclose_161",
+   "status": "ok",
+   "rc": 0,
+   "time": 24.865
+  },
+  {
+   "name": "torch.allclose_162",
+   "status": "ok",
+   "rc": 0,
+   "time": 24.916
+  },
+  {
+   "name": "torch.allclose_164",
+   "status": "ok",
+   "rc": 0,
+   "time": 24.966
+  },
+  {
+   "name": "torch.allclose_168",
+   "status": "ok",
+   "rc": 0,
+   "time": 24.812
+  },
+  {
+   "name": "torch.allclose_171",
+   "status": "ok",
+   "rc": 0,
+   "time": 24.715
+  },
+  {
+   "name": "torch.allclose_172",
+   "status": "ok",
+   "rc": 0,
+   "time": 24.865
+  },
+  {
+   "name": "torch.allclose_175",
+   "status": "ok",
+   "rc": 0,
+   "time": 24.765
+  },
+  {
+   "name": "torch.allclose_182",
+   "status": "ok",
+   "rc": 0,
+   "time": 24.714
+  },
+  {
+   "name": "torch.allclose_189",
+   "status": "ok",
+   "rc": 0,
+   "time": 24.512
+  },
+  {
+   "name": "torch.allclose_190",
+   "status": "ok",
+   "rc": 0,
+   "time": 24.413
+  },
+  {
+   "name": "torch.allclose_201",
+   "status": "ok",
+   "rc": 0,
+   "time": 24.463
+  },
+  {
+   "name": "torch.allclose_210",
+   "status": "ok",
+   "rc": 0,
+   "time": 23.961
+  },
+  {
+   "name": "torch.allclose_232",
+   "status": "ok",
+   "rc": 0,
+   "time": 23.708
+  },
+  {
+   "name": "torch.allclose_233",
+   "status": "ok",
+   "rc": 0,
+   "time": 23.758
+  },
+  {
+   "name": "torch.allclose_235",
+   "status": "ok",
+   "rc": 0,
+   "time": 23.711
+  },
+  {
+   "name": "torch.allclose_237",
+   "status": "ok",
+   "rc": 0,
+   "time": 23.612
+  },
+  {
+   "name": "torch.allclose_24",
+   "status": "ok",
+   "rc": 0,
+   "time": 23.912
+  },
+  {
+   "name": "torch.allclose_244",
+   "status": "ok",
+   "rc": 0,
+   "time": 23.512
+  },
+  {
+   "name": "torch.allclose_273",
+   "status": "ok",
+   "rc": 0,
+   "time": 23.909
+  },
+  {
+   "name": "torch.allclose_274",
+   "status": "ok",
+   "rc": 0,
+   "time": 24.014
+  },
+  {
+   "name": "torch.allclose_277",
+   "status": "ok",
+   "rc": 0,
+   "time": 24.413
+  },
+  {
+   "name": "torch.allclose_278",
+   "status": "ok",
+   "rc": 0,
+   "time": 24.414
+  },
+  {
+   "name": "torch.allclose_279",
+   "status": "ok",
+   "rc": 0,
+   "time": 24.965
+  },
+  {
+   "name": "torch.allclose_28",
+   "status": "ok",
+   "rc": 0,
+   "time": 25.368
+  },
+  {
+   "name": "torch.allclose_280",
+   "status": "ok",
+   "rc": 0,
+   "time": 26.016
+  },
+  {
+   "name": "torch.allclose_283",
+   "status": "ok",
+   "rc": 0,
+   "time": 25.968
+  },
+  {
+   "name": "torch.allclose_284",
+   "status": "ok",
+   "rc": 0,
+   "time": 26.519
+  },
+  {
+   "name": "torch.allclose_286",
+   "status": "ok",
+   "rc": 0,
+   "time": 26.568
+  },
+  {
+   "name": "torch.allclose_289",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.12
+  },
+  {
+   "name": "torch.allclose_288",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.265
+  },
+  {
+   "name": "torch.allclose_295",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.42
+  },
+  {
+   "name": "torch.allclose_296",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.17
+  },
+  {
+   "name": "torch.allclose_298",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.521
+  },
+  {
+   "name": "torch.allclose_30",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.821
+  },
+  {
+   "name": "torch.allclose_301",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.023
+  },
+  {
+   "name": "torch.allclose_308",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.522
+  },
+  {
+   "name": "torch.allclose_37",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.522
+  },
+  {
+   "name": "torch.allclose_49",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.672
+  },
+  {
+   "name": "torch.allclose_5",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.675
+  },
+  {
+   "name": "torch.allclose_51",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.775
+  },
+  {
+   "name": "torch.allclose_52",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.574
+  },
+  {
+   "name": "torch.allclose_56",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.774
+  },
+  {
+   "name": "torch.allclose_59",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.725
+  },
+  {
+   "name": "torch.allclose_60",
+   "status": "ok",
+   "rc": 0,
+   "time": 28.422
+  },
+  {
+   "name": "torch.allclose_67",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.921
+  },
+  {
+   "name": "torch.allclose_65",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.973
+  },
+  {
+   "name": "torch.allclose_75",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.821
+  },
+  {
+   "name": "torch.allclose_8",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.469
+  },
+  {
+   "name": "torch.nn.Conv2d_1",
+   "status": "ok",
+   "rc": 0,
+   "time": 27.569
+  },
+  {
+   "name": "torch.nn.Conv2d_100",
+   "status": "ok",
+   "rc": 0,
+   "time": 26.669
+  },
+  {
+   "name": "torch.nn.Conv2d_102",
+   "status": "ok",
+   "rc": 0,
+   "time": 25.72
+  },
+  {
+   "name": "torch.nn.Conv2d_104",
+   "status": "ok",
+   "rc": 0,
+   "time": 24.915
+  },
+  {
+   "name": "torch.nn.Conv2d_110",
+   "status": "ok",
+   "rc": 0,
+   "time": 24.714
+  },
+  {
+   "name": "torch.nn.Conv2d_111",
+   "status": "ok",
+   "rc": 0,
+   "time": 24.615
+  },
+  {
+   "name": "torch.nn.Conv2d_114",
+   "status": "ok",
+   "rc": 0,
+   "time": 23.963
+  },
+  {
+   "name": "torch.nn.Conv2d_116",
+   "status": "ok",
+   "rc": 0,
+   "time": 23.663
+  },
+  {
+   "name": "torch.nn.Conv2d_117",
+   "status": "ok",
+   "rc": 0,
+   "time": 23.061
+  },
+  {
+   "name": "torch.nn.Conv2d_118",
+   "status": "ok",
+   "rc": 0,
+   "time": 22.859
+  },
+  {
+   "name": "torch.nn.Conv2d_119",
+   "status": "ok",
+   "rc": 0,
+   "time": 22.761
+  },
+  {
+   "name": "torch.nn.Conv2d_12",
+   "status": "ok",
+   "rc": 0,
+   "time": 22.56
+  },
+  {
+   "name": "torch.nn.Conv2d_121",
+   "status": "ok",
+   "rc": 0,
+   "time": 21.758
+  },
+  {
+   "name": "torch.nn.Conv2d_122",
+   "status": "ok",
+   "rc": 0,
+   "time": 21.712
+  },
+  {
+   "name": "torch.nn.Conv2d_129",
+   "status": "ok",
+   "rc": 0,
+   "time": 21.509
+  },
+  {
+   "name": "torch.nn.Conv2d_13",
+   "status": "ok",
+   "rc": 0,
+   "time": 21.355
+  },
+  {
+   "name": "torch.nn.Conv2d_132",
+   "status": "ok",
+   "rc": 0,
+   "time": 21.007
+  },
+  {
+   "name": "torch.nn.Conv2d_133",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.857
+  },
+  {
+   "name": "torch.nn.Conv2d_139",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.655
+  },
+  {
+   "name": "torch.nn.Conv2d_140",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.557
+  },
+  {
+   "name": "torch.nn.Conv2d_145",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.505
+  },
+  {
+   "name": "torch.nn.Conv2d_146",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.305
+  },
+  {
+   "name": "torch.nn.Conv2d_147",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.353
+  },
+  {
+   "name": "torch.nn.Conv2d_149",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.304
+  },
+  {
+   "name": "torch.nn.Conv2d_156",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.155
+  },
+  {
+   "name": "torch.nn.Conv2d_157",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.555
+  },
+  {
+   "name": "torch.nn.Conv2d_160",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.806
+  },
+  {
+   "name": "torch.nn.Conv2d_165",
+   "status": "ok",
+   "rc": 0,
+   "time": 21.004
+  },
+  {
+   "name": "torch.nn.Conv2d_169",
+   "status": "ok",
+   "rc": 0,
+   "time": 21.458
+  },
+  {
+   "name": "torch.nn.Conv2d_170",
+   "status": "ok",
+   "rc": 0,
+   "time": 21.56
+  },
+  {
+   "name": "torch.nn.Conv2d_171",
+   "status": "ok",
+   "rc": 0,
+   "time": 21.56
+  },
+  {
+   "name": "torch.nn.Conv2d_172",
+   "status": "ok",
+   "rc": 0,
+   "time": 22.158
+  },
+  {
+   "name": "torch.nn.Conv2d_173",
+   "status": "ok",
+   "rc": 0,
+   "time": 22.609
+  },
+  {
+   "name": "torch.nn.Conv2d_175",
+   "status": "ok",
+   "rc": 0,
+   "time": 22.961
+  },
+  {
+   "name": "torch.nn.Conv2d_178",
+   "status": "ok",
+   "rc": 0,
+   "time": 22.963
+  },
+  {
+   "name": "torch.nn.Conv2d_179",
+   "status": "ok",
+   "rc": 0,
+   "time": 23.715
+  },
+  {
+   "name": "torch.nn.Conv2d_181",
+   "status": "ok",
+   "rc": 0,
+   "time": 23.711
+  },
+  {
+   "name": "torch.nn.Conv2d_184",
+   "status": "ok",
+   "rc": 0,
+   "time": 23.862
+  },
+  {
+   "name": "torch.nn.Conv2d_185",
+   "status": "ok",
+   "rc": 0,
+   "time": 24.062
+  },
+  {
+   "name": "torch.nn.Conv2d_186",
+   "status": "ok",
+   "rc": 0,
+   "time": 23.912
+  },
+  {
+   "name": "torch.nn.Conv2d_189",
+   "status": "ok",
+   "rc": 0,
+   "time": 23.761
+  },
+  {
+   "name": "torch.nn.Conv2d_19",
+   "status": "ok",
+   "rc": 0,
+   "time": 23.663
+  },
+  {
+   "name": "torch.nn.Conv2d_192",
+   "status": "ok",
+   "rc": 0,
+   "time": 23.262
+  },
+  {
+   "name": "torch.nn.Conv2d_195",
+   "status": "ok",
+   "rc": 0,
+   "time": 23.511
+  },
+  {
+   "name": "torch.nn.Conv2d_2",
+   "status": "ok",
+   "rc": 0,
+   "time": 23.263
+  },
+  {
+   "name": "torch.nn.Conv2d_198",
+   "status": "ok",
+   "rc": 0,
+   "time": 23.611
+  },
+  {
+   "name": "torch.nn.Conv2d_200",
+   "status": "ok",
+   "rc": 0,
+   "time": 23.36
+  },
+  {
+   "name": "torch.nn.Conv2d_202",
+   "status": "ok",
+   "rc": 0,
+   "time": 23.164
+  },
+  {
+   "name": "torch.nn.Conv2d_205",
+   "status": "ok",
+   "rc": 0,
+   "time": 23.46
+  },
+  {
+   "name": "torch.nn.Conv2d_206",
+   "status": "ok",
+   "rc": 0,
+   "time": 23.114
+  },
+  {
+   "name": "torch.nn.Conv2d_21",
+   "status": "ok",
+   "rc": 0,
+   "time": 23.26
+  },
+  {
+   "name": "torch.nn.Conv2d_213",
+   "status": "ok",
+   "rc": 0,
+   "time": 23.11
+  },
+  {
+   "name": "torch.nn.Conv2d_220",
+   "status": "ok",
+   "rc": 0,
+   "time": 23.211
+  },
+  {
+   "name": "torch.nn.Conv2d_225",
+   "status": "ok",
+   "rc": 0,
+   "time": 23.163
+  },
+  {
+   "name": "torch.nn.Conv2d_226",
+   "status": "ok",
+   "rc": 0,
+   "time": 23.01
+  },
+  {
+   "name": "torch.nn.Conv2d_227",
+   "status": "ok",
+   "rc": 0,
+   "time": 22.909
+  },
+  {
+   "name": "torch.nn.Conv2d_228",
+   "status": "ok",
+   "rc": 0,
+   "time": 22.761
+  },
+  {
+   "name": "torch.nn.Conv2d_229",
+   "status": "ok",
+   "rc": 0,
+   "time": 22.659
+  },
+  {
+   "name": "torch.nn.Conv2d_23",
+   "status": "ok",
+   "rc": 0,
+   "time": 22.56
+  },
+  {
+   "name": "torch.nn.Conv2d_230",
+   "status": "ok",
+   "rc": 0,
+   "time": 22.309
+  },
+  {
+   "name": "torch.nn.Conv2d_238",
+   "status": "ok",
+   "rc": 0,
+   "time": 22.26
+  },
+  {
+   "name": "torch.nn.Conv2d_239",
+   "status": "ok",
+   "rc": 0,
+   "time": 22.212
+  },
+  {
+   "name": "torch.nn.Conv2d_24",
+   "status": "ok",
+   "rc": 0,
+   "time": 22.008
+  },
+  {
+   "name": "torch.nn.Conv2d_241",
+   "status": "ok",
+   "rc": 0,
+   "time": 22.308
+  },
+  {
+   "name": "torch.nn.Conv2d_242",
+   "status": "ok",
+   "rc": 0,
+   "time": 22.111
+  },
+  {
+   "name": "torch.nn.Conv2d_243",
+   "status": "ok",
+   "rc": 0,
+   "time": 22.211
+  },
+  {
+   "name": "torch.nn.Conv2d_254",
+   "status": "ok",
+   "rc": 0,
+   "time": 21.755
+  },
+  {
+   "name": "torch.nn.Conv2d_257",
+   "status": "ok",
+   "rc": 0,
+   "time": 21.959
+  },
+  {
+   "name": "torch.nn.Conv2d_258",
+   "status": "ok",
+   "rc": 0,
+   "time": 21.761
+  },
+  {
+   "name": "torch.nn.Conv2d_259",
+   "status": "ok",
+   "rc": 0,
+   "time": 21.808
+  },
+  {
+   "name": "torch.nn.Conv2d_26",
+   "status": "ok",
+   "rc": 0,
+   "time": 21.959
+  },
+  {
+   "name": "torch.nn.Conv2d_263",
+   "status": "ok",
+   "rc": 0,
+   "time": 21.908
+  },
+  {
+   "name": "torch.nn.Conv2d_264",
+   "status": "ok",
+   "rc": 0,
+   "time": 21.855
+  },
+  {
+   "name": "torch.nn.Conv2d_266",
+   "status": "ok",
+   "rc": 0,
+   "time": 21.908
+  },
+  {
+   "name": "torch.nn.Conv2d_267",
+   "status": "ok",
+   "rc": 0,
+   "time": 22.009
+  },
+  {
+   "name": "torch.nn.Conv2d_268",
+   "status": "ok",
+   "rc": 0,
+   "time": 22.36
+  },
+  {
+   "name": "torch.nn.Conv2d_275",
+   "status": "ok",
+   "rc": 0,
+   "time": 22.259
+  },
+  {
+   "name": "torch.nn.Conv2d_271",
+   "status": "ok",
+   "rc": 0,
+   "time": 22.56
+  },
+  {
+   "name": "torch.nn.Conv2d_276",
+   "status": "ok",
+   "rc": 0,
+   "time": 22.211
+  },
+  {
+   "name": "torch.nn.Conv2d_278",
+   "status": "ok",
+   "rc": 0,
+   "time": 22.11
+  },
+  {
+   "name": "torch.nn.Conv2d_279",
+   "status": "ok",
+   "rc": 0,
+   "time": 21.91
+  },
+  {
+   "name": "torch.nn.Conv2d_280",
+   "status": "ok",
+   "rc": 0,
+   "time": 21.909
+  },
+  {
+   "name": "torch.nn.Conv2d_281",
+   "status": "ok",
+   "rc": 0,
+   "time": 21.309
+  },
+  {
+   "name": "torch.nn.Conv2d_282",
+   "status": "ok",
+   "rc": 0,
+   "time": 21.006
+  },
+  {
+   "name": "torch.nn.Conv2d_283",
+   "status": "ok",
+   "rc": 0,
+   "time": 21.256
+  },
+  {
+   "name": "torch.nn.Conv2d_284",
+   "status": "ok",
+   "rc": 0,
+   "time": 21.156
+  },
+  {
+   "name": "torch.nn.Conv2d_286",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.958
+  },
+  {
+   "name": "torch.nn.Conv2d_287",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.956
+  },
+  {
+   "name": "torch.nn.Conv2d_288",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.954
+  },
+  {
+   "name": "torch.nn.Conv2d_289",
+   "status": "ok",
+   "rc": 0,
+   "time": 21.356
+  },
+  {
+   "name": "torch.nn.Conv2d_29",
+   "status": "ok",
+   "rc": 0,
+   "time": 21.208
+  },
+  {
+   "name": "torch.nn.Conv2d_291",
+   "status": "ok",
+   "rc": 0,
+   "time": 21.657
+  },
+  {
+   "name": "torch.nn.Conv2d_295",
+   "status": "ok",
+   "rc": 0,
+   "time": 22.612
+  },
+  {
+   "name": "torch.nn.Conv2d_294",
+   "status": "ok",
+   "rc": 0,
+   "time": 22.663
+  },
+  {
+   "name": "torch.nn.Conv2d_296",
+   "status": "ok",
+   "rc": 0,
+   "time": 22.612
+  },
+  {
+   "name": "torch.nn.Conv2d_298",
+   "status": "ok",
+   "rc": 0,
+   "time": 22.509
+  },
+  {
+   "name": "torch.nn.Conv2d_300",
+   "status": "ok",
+   "rc": 0,
+   "time": 23.112
+  },
+  {
+   "name": "torch.nn.Conv2d_302",
+   "status": "ok",
+   "rc": 0,
+   "time": 22.862
+  },
+  {
+   "name": "torch.nn.Conv2d_303",
+   "status": "ok",
+   "rc": 0,
+   "time": 22.509
+  },
+  {
+   "name": "torch.nn.Conv2d_304",
+   "status": "ok",
+   "rc": 0,
+   "time": 22.459
+  },
+  {
+   "name": "torch.nn.Conv2d_305",
+   "status": "ok",
+   "rc": 0,
+   "time": 22.11
+  },
+  {
+   "name": "torch.nn.Conv2d_307",
+   "status": "ok",
+   "rc": 0,
+   "time": 21.808
+  },
+  {
+   "name": "torch.nn.Conv2d_35",
+   "status": "ok",
+   "rc": 0,
+   "time": 21.358
+  },
+  {
+   "name": "torch.nn.Conv2d_37",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.908
+  },
+  {
+   "name": "torch.nn.Conv2d_39",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.706
+  },
+  {
+   "name": "torch.nn.Conv2d_66",
+   "status": "ok",
+   "rc": 0,
+   "time": 20.155
+  },
+  {
+   "name": "torch.nn.Conv2d_94",
+   "status": "ok",
+   "rc": 0,
+   "time": 19.804
+  },
+  {
+   "name": "torch.nn.RReLU_100",
+   "status": "fail",
+   "rc": 1,
+   "time": 20.101
+  },
+  {
+   "name": "torch.nn.RReLU_112",
+   "status": "ok",
+   "rc": 0,
+   "time": 18.253
+  },
+  {
+   "name": "torch.nn.RReLU_105",
+   "status": "fail",
+   "rc": 1,
+   "time": 18.301
+  },
+  {
+   "name": "torch.nn.RReLU_113",
+   "status": "ok",
+   "rc": 0,
+   "time": 18.05
+  },
+  {
+   "name": "torch.nn.RReLU_116",
+   "status": "ok",
+   "rc": 0,
+   "time": 17.801
+  },
+  {
+   "name": "torch.nn.RReLU_118",
+   "status": "ok",
+   "rc": 0,
+   "time": 17.5
+  },
+  {
+   "name": "torch.nn.RReLU_123",
+   "status": "ok",
+   "rc": 0,
+   "time": 17.4
+  },
+  {
+   "name": "torch.nn.RReLU_124",
+   "status": "ok",
+   "rc": 0,
+   "time": 17.35
+  },
+  {
+   "name": "torch.nn.RReLU_125",
+   "status": "ok",
+   "rc": 0,
+   "time": 17.75
+  },
+  {
+   "name": "torch.nn.RReLU_126",
+   "status": "ok",
+   "rc": 0,
+   "time": 17.55
+  },
+  {
+   "name": "torch.nn.RReLU_128",
+   "status": "ok",
+   "rc": 0,
+   "time": 17.849
+  },
+  {
+   "name": "torch.nn.RReLU_13",
+   "status": "ok",
+   "rc": 0,
+   "time": 17.848
+  },
+  {
+   "name": "torch.nn.RReLU_131",
+   "status": "ok",
+   "rc": 0,
+   "time": 18.101
+  },
+  {
+   "name": "torch.nn.RReLU_133",
+   "status": "ok",
+   "rc": 0,
+   "time": 18.0
+  },
+  {
+   "name": "torch.nn.RReLU_140",
+   "status": "ok",
+   "rc": 0,
+   "time": 18.048
+  },
+  {
+   "name": "torch.nn.RReLU_147",
+   "status": "ok",
+   "rc": 0,
+   "time": 17.999
+  },
+  {
+   "name": "torch.nn.RReLU_202",
+   "status": "ok",
+   "rc": 0,
+   "time": 17.799
+  },
+  {
+   "name": "torch.nn.RReLU_204",
+   "status": "ok",
+   "rc": 0,
+   "time": 17.8
+  },
+  {
+   "name": "torch.nn.RReLU_210",
+   "status": "ok",
+   "rc": 0,
+   "time": 17.9
+  },
+  {
+   "name": "torch.nn.RReLU_22",
+   "status": "ok",
+   "rc": 0,
+   "time": 17.8
+  },
+  {
+   "name": "torch.nn.RReLU_225",
+   "status": "ok",
+   "rc": 0,
+   "time": 17.899
+  },
+  {
+   "name": "torch.nn.RReLU_23",
+   "status": "ok",
+   "rc": 0,
+   "time": 17.748
+  },
+  {
+   "name": "torch.nn.RReLU_231",
+   "status": "ok",
+   "rc": 0,
+   "time": 17.802
+  },
+  {
+   "name": "torch.nn.RReLU_233",
+   "status": "fail",
+   "rc": 1,
+   "time": 17.749
+  },
+  {
+   "name": "torch.nn.RReLU_235",
+   "status": "fail",
+   "rc": 1,
+   "time": 17.75
+  },
+  {
+   "name": "torch.nn.RReLU_237",
+   "status": "fail",
+   "rc": 1,
+   "time": 17.598
+  },
+  {
+   "name": "torch.nn.RReLU_239",
+   "status": "fail",
+   "rc": 1,
+   "time": 17.9
+  },
+  {
+   "name": "torch.nn.RReLU_240",
+   "status": "ok",
+   "rc": 0,
+   "time": 17.7
+  },
+  {
+   "name": "torch.nn.RReLU_244",
+   "status": "ok",
+   "rc": 0,
+   "time": 17.55
+  },
+  {
+   "name": "torch.nn.RReLU_243",
+   "status": "fail",
+   "rc": 1,
+   "time": 17.85
+  },
+  {
+   "name": "torch.nn.RReLU_246",
+   "status": "ok",
+   "rc": 0,
+   "time": 18.001
+  },
+  {
+   "name": "torch.nn.RReLU_251",
+   "status": "ok",
+   "rc": 0,
+   "time": 17.799
+  },
+  {
+   "name": "torch.nn.RReLU_253",
+   "status": "fail",
+   "rc": 1,
+   "time": 17.899
+  },
+  {
+   "name": "torch.nn.RReLU_255",
+   "status": "fail",
+   "rc": 1,
+   "time": 18.249
+  },
+  {
+   "name": "torch.nn.RReLU_254",
+   "status": "fail",
+   "rc": 1,
+   "time": 18.399
+  },
+  {
+   "name": "torch.nn.RReLU_258",
+   "status": "fail",
+   "rc": 1,
+   "time": 18.201
+  },
+  {
+   "name": "torch.nn.RReLU_259",
+   "status": "fail",
+   "rc": 1,
+   "time": 18.899
+  },
+  {
+   "name": "torch.nn.RReLU_260",
+   "status": "ok",
+   "rc": 0,
+   "time": 18.901
+  },
+  {
+   "name": "torch.nn.RReLU_266",
+   "status": "fail",
+   "rc": 1,
+   "time": 19.1
+  },
+  {
+   "name": "torch.nn.RReLU_269",
+   "status": "fail",
+   "rc": 1,
+   "time": 18.853
+  },
+  {
+   "name": "torch.nn.RReLU_282",
+   "status": "fail",
+   "rc": 1,
+   "time": 18.854
+  },
+  {
+   "name": "torch.nn.RReLU_278",
+   "status": "fail",
+   "rc": 1,
+   "time": 19.147
+  },
+  {
+   "name": "torch.nn.RReLU_291",
+   "status": "fail",
+   "rc": 1,
+   "time": 18.85
+  },
+  {
+   "name": "torch.nn.RReLU_296",
+   "status": "fail",
+   "rc": 1,
+   "time": 18.702
+  },
+  {
+   "name": "torch.nn.RReLU_297",
+   "status": "ok",
+   "rc": 0,
+   "time": 18.652
+  },
+  {
+   "name": "torch.nn.RReLU_299",
+   "status": "fail",
+   "rc": 1,
+   "time": 18.902
+  },
+  {
+   "name": "torch.nn.RReLU_30",
+   "status": "fail",
+   "rc": 1,
+   "time": 18.551
+  },
+  {
+   "name": "torch.nn.RReLU_303",
+   "status": "ok",
+   "rc": 0,
+   "time": 18.051
+  },
+  {
+   "name": "torch.nn.RReLU_304",
+   "status": "fail",
+   "rc": 1,
+   "time": 17.35
+  },
+  {
+   "name": "torch.nn.RReLU_313",
+   "status": "fail",
+   "rc": 1,
+   "time": 16.448
+  },
+  {
+   "name": "torch.nn.RReLU_308",
+   "status": "fail",
+   "rc": 1,
+   "time": 16.596
+  },
+  {
+   "name": "torch.nn.RReLU_314",
+   "status": "fail",
+   "rc": 1,
+   "time": 16.196
+  },
+  {
+   "name": "torch.nn.RReLU_330",
+   "status": "ok",
+   "rc": 0,
+   "time": 15.144
+  },
+  {
+   "name": "torch.nn.RReLU_331",
+   "status": "ok",
+   "rc": 0,
+   "time": 14.194
+  },
+  {
+   "name": "torch.nn.RReLU_333",
+   "status": "ok",
+   "rc": 0,
+   "time": 13.791
+  },
+  {
+   "name": "torch.nn.RReLU_334",
+   "status": "ok",
+   "rc": 0,
+   "time": 13.592
+  },
+  {
+   "name": "torch.nn.RReLU_339",
+   "status": "ok",
+   "rc": 0,
+   "time": 12.842
+  },
+  {
+   "name": "torch.nn.RReLU_34",
+   "status": "fail",
+   "rc": 1,
+   "time": 12.889
+  },
+  {
+   "name": "torch.nn.RReLU_344",
+   "status": "ok",
+   "rc": 0,
+   "time": 12.689
+  },
+  {
+   "name": "torch.nn.RReLU_347",
+   "status": "ok",
+   "rc": 0,
+   "time": 12.589
+  },
+  {
+   "name": "torch.nn.RReLU_349",
+   "status": "ok",
+   "rc": 0,
+   "time": 12.941
+  },
+  {
+   "name": "torch.nn.RReLU_350",
+   "status": "ok",
+   "rc": 0,
+   "time": 13.091
+  },
+  {
+   "name": "torch.nn.RReLU_353",
+   "status": "ok",
+   "rc": 0,
+   "time": 13.09
+  },
+  {
+   "name": "torch.nn.RReLU_354",
+   "status": "ok",
+   "rc": 0,
+   "time": 12.889
+  },
+  {
+   "name": "torch.nn.RReLU_43",
+   "status": "fail",
+   "rc": 1,
+   "time": 12.94
+  },
+  {
+   "name": "torch.nn.RReLU_46",
+   "status": "ok",
+   "rc": 0,
+   "time": 13.139
+  },
+  {
+   "name": "torch.nn.RReLU_45",
+   "status": "ok",
+   "rc": 0,
+   "time": 13.194
+  },
+  {
+   "name": "torch.nn.RReLU_58",
+   "status": "ok",
+   "rc": 0,
+   "time": 13.143
+  },
+  {
+   "name": "torch.nn.RReLU_7",
+   "status": "ok",
+   "rc": 0,
+   "time": 13.342
+  },
+  {
+   "name": "torch.nn.RReLU_9",
+   "status": "ok",
+   "rc": 0,
+   "time": 13.242
+  },
+  {
+   "name": "torch.nn.RReLU_94",
+   "status": "fail",
+   "rc": 1,
+   "time": 12.841
+  }
+ ]
+}

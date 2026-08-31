@@ -1,0 +1,40 @@
+BUG ACCOUNTING FLOW (candidate -> confirmed)
+======================================================================
+
+Upstream candidate count = 257 (5-run manifests, author-supplied).
+Downstream counts are exact, from source xlsx 'Status' column.
+
+----------------------------------------------------------------------
+Stage                          Count
+----------------------------------------------------------------------
+candidate (oracle-tripped)         257
+triage-invalid removed           run logs
+cross-run duplicates removed     run logs
+confirmed unique bugs               75
+known (pre-existing)                20
+previously unknown                  55
+submitted (reported)                55
+acknowledged (fixed+confirmed)      53
+  -> fixed                          21
+  -> pending (confirmed, unfixed)    32
+  -> rejected                        2
+----------------------------------------------------------------------
+
+Per-library breakdown:
+  PyTorch: total=49 known=15 fixed=14 confirmed=18 rejected=2
+  TensorFlow: total=26 known=5 fixed=7 confirmed=14 rejected=0
+
+
+DEFECT TAXONOMY (4-tier, mutually exclusive, priority rule)
+======================================================================
+    9  P1 Memory-related defect (内存相关缺陷)
+   28  P2 Segfault / division-by-zero (段错误 / 除零错误)
+    5  P3 Runtime error (运行时错误)
+   33  P4 Incorrect result / ordinary crash (结果不一致 / 普通崩溃)
+----------------------------------------------------------------------
+Group totals:
+    9  Memory safety
+   28  Crash
+    5  Crash / exception
+   33  Correctness / other crash
+----------------------------------------------------------------------

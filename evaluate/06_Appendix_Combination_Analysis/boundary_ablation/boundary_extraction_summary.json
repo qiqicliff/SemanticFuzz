@@ -1,0 +1,77 @@
+{
+  "corpus_size": 643,
+  "boundary_types": {
+    "shape_mismatch": 164,
+    "negative_value": 138,
+    "assert_failure": 111,
+    "dtype_mismatch": 181,
+    "zero_value": 269,
+    "huge_value": 66,
+    "null_pointer": 415,
+    "nan_inf": 23,
+    "out_of_range": 11,
+    "division_by_zero": 1
+  },
+  "accepted_boundaries": 10,
+  "accepted": [
+    {
+      "type": "shape_mismatch",
+      "exemplar": "https://github.com/tensorflow/tensorflow/issues/505",
+      "title": "Momentum and Adagrad don't work with reshape and embeddings"
+    },
+    {
+      "type": "negative_value",
+      "exemplar": "https://github.com/tensorflow/tensorflow/issues/505",
+      "title": "Momentum and Adagrad don't work with reshape and embeddings"
+    },
+    {
+      "type": "assert_failure",
+      "exemplar": "https://github.com/tensorflow/tensorflow/issues/505",
+      "title": "Momentum and Adagrad don't work with reshape and embeddings"
+    },
+    {
+      "type": "dtype_mismatch",
+      "exemplar": "https://github.com/tensorflow/tensorflow/issues/686",
+      "title": "tf.Fill has no gradient.  (Was: \"ValueError: No inputs provided\" when creating o"
+    },
+    {
+      "type": "zero_value",
+      "exemplar": "https://github.com/tensorflow/tensorflow/issues/686",
+      "title": "tf.Fill has no gradient.  (Was: \"ValueError: No inputs provided\" when creating o"
+    },
+    {
+      "type": "huge_value",
+      "exemplar": "https://github.com/tensorflow/tensorflow/issues/1409",
+      "title": "Image ops do not all accept NumPy arrays as arguments"
+    },
+    {
+      "type": "null_pointer",
+      "exemplar": "https://github.com/tensorflow/tensorflow/issues/2066",
+      "title": "segmentation fault when stride > ksize in conv2d"
+    },
+    {
+      "type": "nan_inf",
+      "exemplar": "https://github.com/tensorflow/tensorflow/issues/2501",
+      "title": "nan values management in max_pool"
+    },
+    {
+      "type": "out_of_range",
+      "exemplar": "https://github.com/tensorflow/tensorflow/issues/2774",
+      "title": "Poor numerics in CPU tf.multinomial"
+    },
+    {
+      "type": "division_by_zero",
+      "exemplar": "https://github.com/pytorch/pytorch/issues/32699",
+      "title": "Division by zero crashes for fmod, remainder and addcdiv operators"
+    }
+  ],
+  "rejected": {
+    "duplicate": 1369,
+    "non_specific": 45
+  },
+  "acceptance_criteria": [
+    "A1 specificity",
+    "A2 actionability",
+    "A3 non-duplicate"
+  ]
+}

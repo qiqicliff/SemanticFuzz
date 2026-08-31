@@ -1,0 +1,1153 @@
+{
+ "torch.nn.functional.conv2d": {
+  "api_name": "torch.nn.functional.conv2d",
+  "param": {
+   "input": [
+    "Tensor"
+   ],
+   "weight": [
+    "Tensor"
+   ],
+   "bias": [
+    "Tensor"
+   ],
+   "stride": [
+    "int",
+    "tuple"
+   ],
+   "padding": [
+    "int",
+    "tuple",
+    "string"
+   ],
+   "dilation": [
+    "int",
+    "tuple"
+   ],
+   "groups": [
+    "int"
+   ]
+  },
+  "compatibility": {
+   "same_dtype": [
+    [
+     "input",
+     "weight",
+     "bias"
+    ]
+   ],
+   "incompatible_pairs": [
+    [
+     {
+      "param": "padding",
+      "value": "same"
+     },
+     {
+      "param": "stride",
+      "value": "int"
+     }
+    ]
+   ],
+   "dependencies": [],
+   "value_ranges": []
+  }
+ },
+ "torch.amin": {
+  "api_name": "torch.amin",
+  "param": {
+   "input": [
+    "Tensor"
+   ],
+   "dim": [
+    "int",
+    "tuple of ints"
+   ],
+   "keepdim": [
+    "bool"
+   ],
+   "out": [
+    "Tensor"
+   ]
+  },
+  "compatibility": {
+   "same_dtype": [],
+   "incompatible_pairs": [],
+   "dependencies": [],
+   "value_ranges": []
+  }
+ },
+ "torch.promote_types": {
+  "api_name": "torch.promote_types",
+  "param": {
+   "type1": [
+    "torch.dtype"
+   ],
+   "type2": [
+    "torch.dtype"
+   ]
+  },
+  "compatibility": {
+   "same_dtype": [],
+   "incompatible_pairs": [],
+   "dependencies": [],
+   "value_ranges": []
+  }
+ },
+ "torch.distributed.get_group_rank": {
+  "api_name": "torch.distributed.get_group_rank",
+  "param": {
+   "group": [
+    "torch.distributed.distributed_c10d.ProcessGroup"
+   ],
+   "global_rank": [
+    "int"
+   ]
+  },
+  "compatibility": {
+   "same_dtype": [],
+   "incompatible_pairs": [],
+   "dependencies": [],
+   "value_ranges": []
+  }
+ },
+ "torch.eye": {
+  "api_name": "torch.eye",
+  "param": {
+   "n": [
+    "int"
+   ],
+   "m": [
+    "int"
+   ],
+   "out": [
+    "Tensor"
+   ],
+   "dtype": [
+    "torch.dtype"
+   ],
+   "layout": [
+    "torch.layout"
+   ],
+   "device": [
+    "torch.device"
+   ],
+   "requires_grad": [
+    "bool"
+   ]
+  },
+  "compatibility": {
+   "same_dtype": [],
+   "incompatible_pairs": [],
+   "dependencies": [],
+   "value_ranges": []
+  }
+ },
+ "torch.nn.init.constant_": {
+  "api_name": "torch.nn.init.constant_",
+  "param": {
+   "tensor": [
+    "torch.Tensor"
+   ],
+   "val": [
+    "float"
+   ]
+  },
+  "compatibility": {
+   "same_dtype": [],
+   "incompatible_pairs": [],
+   "dependencies": [],
+   "value_ranges": []
+  }
+ },
+ "torch.movedim": {
+  "api_name": "torch.movedim",
+  "param": {
+   "input": [
+    "Tensor"
+   ],
+   "source": [
+    "int",
+    "tuple of ints"
+   ],
+   "destination": [
+    "int",
+    "tuple of ints"
+   ]
+  },
+  "compatibility": {
+   "same_dtype": [],
+   "incompatible_pairs": [],
+   "dependencies": [],
+   "value_ranges": []
+  }
+ },
+ "torch.cpu.synchronize": {
+  "api_name": "torch.cpu.synchronize",
+  "param": {
+   "device": [
+    "torch.device",
+    "str",
+    "int",
+    "NoneType"
+   ]
+  },
+  "compatibility": {
+   "same_dtype": [],
+   "incompatible_pairs": [],
+   "dependencies": [],
+   "value_ranges": []
+  }
+ },
+ "torch.special.logit": {
+  "api_name": "torch.special.logit",
+  "param": {
+   "input": [
+    "Tensor"
+   ],
+   "eps": [
+    "float"
+   ],
+   "out": [
+    "Tensor"
+   ]
+  },
+  "compatibility": {
+   "same_dtype": [],
+   "incompatible_pairs": [],
+   "dependencies": [],
+   "value_ranges": []
+  }
+ },
+ "torch.argmax": {
+  "api_name": "torch.argmax",
+  "param": {
+   "input": [
+    "Tensor"
+   ],
+   "dim": [
+    "int"
+   ],
+   "keepdim": [
+    "bool"
+   ]
+  },
+  "compatibility": {
+   "same_dtype": [],
+   "incompatible_pairs": [],
+   "dependencies": [],
+   "value_ranges": []
+  }
+ },
+ "tensorflow.keras.layers.SeparableConvolution2D": {
+  "api_name": "tensorflow.keras.layers.SeparableConvolution2D",
+  "param": {
+   "filters": [
+    "int"
+   ],
+   "kernel_size": [
+    "int"
+   ],
+   "strides": [
+    "int"
+   ],
+   "padding": [
+    "valid",
+    "same"
+   ],
+   "data_format": [
+    "channels_last",
+    "channels_first"
+   ],
+   "dilation_rate": [
+    "int"
+   ],
+   "depth_multiplier": [
+    "int"
+   ],
+   "activation": [
+    "None"
+   ],
+   "use_bias": [
+    "bool"
+   ],
+   "depthwise_initializer": [
+    "string"
+   ],
+   "pointwise_initializer": [
+    "string"
+   ],
+   "bias_initializer": [
+    "string"
+   ],
+   "depthwise_regularizer": [
+    "None"
+   ],
+   "pointwise_regularizer": [
+    "None"
+   ],
+   "bias_regularizer": [
+    "None"
+   ],
+   "activity_regularizer": [
+    "None"
+   ],
+   "depthwise_constraint": [
+    "None"
+   ],
+   "pointwise_constraint": [
+    "None"
+   ],
+   "bias_constraint": [
+    "None"
+   ]
+  },
+  "compatibility": {
+   "same_dtype": [],
+   "incompatible_pairs": [
+    [
+     {
+      "param": "strides",
+      "value": "int"
+     },
+     {
+      "param": "dilation_rate",
+      "value": "int"
+     }
+    ]
+   ],
+   "dependencies": [],
+   "value_ranges": []
+  }
+ },
+ "tensorflow.raw_ops.SelectV2": {
+  "api_name": "tensorflow.raw_ops.SelectV2",
+  "param": {
+   "condition": [
+    "bool"
+   ],
+   "t": [
+    "Tensor"
+   ],
+   "e": [
+    "Tensor"
+   ],
+   "name": [
+    "未标注类型"
+   ]
+  },
+  "compatibility": {
+   "same_dtype": [
+    [
+     "t",
+     "e"
+    ]
+   ],
+   "incompatible_pairs": [],
+   "dependencies": [],
+   "value_ranges": []
+  }
+ },
+ "tensorflow.keras.applications.efficientnet_v2.preprocess_input": {
+  "api_name": "tensorflow.keras.applications.efficientnet_v2.preprocess_input",
+  "param": {
+   "x": [
+    "numpy.array",
+    "tensor"
+   ],
+   "data_format": [
+    "None"
+   ]
+  },
+  "compatibility": {
+   "same_dtype": [],
+   "incompatible_pairs": [],
+   "dependencies": [],
+   "value_ranges": []
+  }
+ },
+ "tensorflow.queue.PriorityQueue": {
+  "api_name": "tensorflow.queue.PriorityQueue",
+  "param": {
+   "capacity": [
+    "integer"
+   ],
+   "types": [
+    "DType"
+   ],
+   "shapes": [
+    "TensorShape"
+   ],
+   "names": [
+    "string"
+   ],
+   "shared_name": [
+    "string"
+   ],
+   "name": [
+    "string"
+   ]
+  },
+  "compatibility": {
+   "same_dtype": [],
+   "incompatible_pairs": [],
+   "dependencies": [],
+   "value_ranges": []
+  }
+ },
+ "tensorflow.keras.utils.text_dataset_from_directory": {
+  "api_name": "tensorflow.keras.utils.text_dataset_from_directory",
+  "param": {
+   "directory": [
+    "str"
+   ],
+   "labels": [
+    "str",
+    "None",
+    "list",
+    "tuple"
+   ],
+   "label_mode": [
+    "str",
+    "None"
+   ],
+   "class_names": [
+    "list",
+    "tuple"
+   ],
+   "batch_size": [
+    "int"
+   ],
+   "max_length": [
+    "int"
+   ],
+   "shuffle": [
+    "bool"
+   ],
+   "seed": [
+    "int"
+   ],
+   "validation_split": [
+    "float"
+   ],
+   "subset": [
+    "str"
+   ],
+   "follow_links": [
+    "bool"
+   ],
+   "format": [
+    "str"
+   ],
+   "verbose": [
+    "bool"
+   ]
+  },
+  "compatibility": {
+   "same_dtype": [],
+   "incompatible_pairs": [],
+   "dependencies": [],
+   "value_ranges": []
+  }
+ },
+ "tensorflow.raw_ops.ApplyMomentum": {
+  "api_name": "tensorflow.raw_ops.ApplyMomentum",
+  "param": {
+   "var": [
+    "Tensor:float32",
+    "Tensor:float64",
+    "Tensor:int32",
+    "Tensor:uint8",
+    "Tensor:int16",
+    "Tensor:int8",
+    "Tensor:complex64",
+    "Tensor:int64",
+    "Tensor:qint8",
+    "Tensor:quint8",
+    "Tensor:qint32",
+    "Tensor:bfloat16",
+    "Tensor:qint16",
+    "Tensor:quint16",
+    "Tensor:uint16",
+    "Tensor:complex128",
+    "Tensor:half",
+    "Tensor:uint32",
+    "Tensor:uint64"
+   ],
+   "accum": [
+    "Tensor:float32",
+    "Tensor:float64",
+    "Tensor:int32",
+    "Tensor:uint8",
+    "Tensor:int16",
+    "Tensor:int8",
+    "Tensor:complex64",
+    "Tensor:int64",
+    "Tensor:qint8",
+    "Tensor:quint8",
+    "Tensor:qint32",
+    "Tensor:bfloat16",
+    "Tensor:qint16",
+    "Tensor:quint16",
+    "Tensor:uint16",
+    "Tensor:complex128",
+    "Tensor:half",
+    "Tensor:uint32",
+    "Tensor:uint64"
+   ],
+   "lr": [
+    "Tensor:float32",
+    "Tensor:float64",
+    "Tensor:int32",
+    "Tensor:uint8",
+    "Tensor:int16",
+    "Tensor:int8",
+    "Tensor:complex64",
+    "Tensor:int64",
+    "Tensor:qint8",
+    "Tensor:quint8",
+    "Tensor:qint32",
+    "Tensor:bfloat16",
+    "Tensor:qint16",
+    "Tensor:quint16",
+    "Tensor:uint16",
+    "Tensor:complex128",
+    "Tensor:half",
+    "Tensor:uint32",
+    "Tensor:uint64"
+   ],
+   "grad": [
+    "Tensor:float32",
+    "Tensor:float64",
+    "Tensor:int32",
+    "Tensor:uint8",
+    "Tensor:int16",
+    "Tensor:int8",
+    "Tensor:complex64",
+    "Tensor:int64",
+    "Tensor:qint8",
+    "Tensor:quint8",
+    "Tensor:qint32",
+    "Tensor:bfloat16",
+    "Tensor:qint16",
+    "Tensor:quint16",
+    "Tensor:uint16",
+    "Tensor:complex128",
+    "Tensor:half",
+    "Tensor:uint32",
+    "Tensor:uint64"
+   ],
+   "momentum": [
+    "Tensor:float32",
+    "Tensor:float64",
+    "Tensor:int32",
+    "Tensor:uint8",
+    "Tensor:int16",
+    "Tensor:int8",
+    "Tensor:complex64",
+    "Tensor:int64",
+    "Tensor:qint8",
+    "Tensor:quint8",
+    "Tensor:qint32",
+    "Tensor:bfloat16",
+    "Tensor:qint16",
+    "Tensor:quint16",
+    "Tensor:uint16",
+    "Tensor:complex128",
+    "Tensor:half",
+    "Tensor:uint32",
+    "Tensor:uint64"
+   ],
+   "use_locking": [
+    "bool"
+   ],
+   "use_nesterov": [
+    "bool"
+   ],
+   "name": [
+    "未标注类型"
+   ]
+  },
+  "compatibility": {
+   "same_dtype": [
+    [
+     "var",
+     "accum",
+     "lr",
+     "grad",
+     "momentum"
+    ]
+   ],
+   "incompatible_pairs": [],
+   "dependencies": [],
+   "value_ranges": []
+  }
+ },
+ "tensorflow.keras.callbacks.History": {
+  "api_name": "tensorflow.keras.callbacks.History",
+  "param": {
+   "epoch": [
+    "Integer"
+   ],
+   "logs": [
+    "Dict"
+   ]
+  },
+  "compatibility": {
+   "same_dtype": [],
+   "incompatible_pairs": [],
+   "dependencies": [],
+   "value_ranges": []
+  }
+ },
+ "tensorflow.experimental.numpy.argmax": {
+  "api_name": "tensorflow.experimental.numpy.argmax",
+  "param": {
+   "a": [
+    "Tensor"
+   ],
+   "axis": [
+    "int"
+   ]
+  },
+  "compatibility": {
+   "same_dtype": [],
+   "incompatible_pairs": [],
+   "dependencies": [],
+   "value_ranges": []
+  }
+ },
+ "tensorflow.linalg.LinearOperator": {
+  "api_name": "tensorflow.linalg.LinearOperator",
+  "param": {
+   "dtype": [
+    "oneflow.dtype"
+   ],
+   "graph_parents": [
+    "未标注类型"
+   ],
+   "is_non_singular": [
+    "未标注类型"
+   ],
+   "is_self_adjoint": [
+    "未标注类型"
+   ],
+   "is_positive_definite": [
+    "未标注类型"
+   ],
+   "is_square": [
+    "未标注类型"
+   ],
+   "name": [
+    "未标注类型"
+   ],
+   "parameters": [
+    "未标注类型"
+   ]
+  },
+  "compatibility": {
+   "same_dtype": [],
+   "incompatible_pairs": [],
+   "dependencies": [],
+   "value_ranges": []
+  }
+ },
+ "tensorflow.raw_ops.ScatterAdd": {
+  "api_name": "tensorflow.raw_ops.ScatterAdd",
+  "param": {
+   "ref": [
+    "Tensor:float32",
+    "Tensor:float64",
+    "Tensor:int32",
+    "Tensor:uint8",
+    "Tensor:int16",
+    "Tensor:int8",
+    "Tensor:complex64",
+    "Tensor:int64",
+    "Tensor:qint8",
+    "Tensor:quint8",
+    "Tensor:qint32",
+    "Tensor:bfloat16",
+    "Tensor:qint16",
+    "Tensor:quint16",
+    "Tensor:uint16",
+    "Tensor:complex128",
+    "Tensor:half",
+    "Tensor:uint32",
+    "Tensor:uint64"
+   ],
+   "indices": [
+    "Tensor:int32",
+    "Tensor:int64"
+   ],
+   "updates": [
+    "Tensor:float32",
+    "Tensor:float64",
+    "Tensor:int32",
+    "Tensor:uint8",
+    "Tensor:int16",
+    "Tensor:int8",
+    "Tensor:complex64",
+    "Tensor:int64",
+    "Tensor:qint8",
+    "Tensor:quint8",
+    "Tensor:qint32",
+    "Tensor:bfloat16",
+    "Tensor:qint16",
+    "Tensor:quint16",
+    "Tensor:uint16",
+    "Tensor:complex128",
+    "Tensor:half",
+    "Tensor:uint32",
+    "Tensor:uint64"
+   ],
+   "use_locking": [
+    "bool"
+   ],
+   "name": [
+    "str"
+   ]
+  },
+  "compatibility": {
+   "same_dtype": [
+    [
+     "ref",
+     "updates"
+    ]
+   ],
+   "incompatible_pairs": [],
+   "dependencies": [],
+   "value_ranges": []
+  }
+ },
+ "oneflow.var": {
+  "api_name": "oneflow.var",
+  "param": {
+   "input": [
+    "Tensor"
+   ],
+   "dim": [
+    "int or tuple of ints"
+   ],
+   "unbiased": [
+    "bool"
+   ],
+   "keepdim": [
+    "bool"
+   ]
+  },
+  "compatibility": {
+   "same_dtype": [],
+   "incompatible_pairs": [],
+   "dependencies": [],
+   "value_ranges": []
+  }
+ },
+ "oneflow.nansum": {
+  "api_name": "oneflow.nansum",
+  "param": {
+   "input": [
+    "oneflow.Tensor"
+   ],
+   "dim": [
+    "int"
+   ],
+   "keepdim": [
+    "bool"
+   ],
+   "dtype": [
+    "oneflow.dtype"
+   ]
+  },
+  "compatibility": {
+   "same_dtype": [],
+   "incompatible_pairs": [],
+   "dependencies": [],
+   "value_ranges": []
+  }
+ },
+ "oneflow.gelu": {
+  "api_name": "oneflow.gelu",
+  "param": {
+   "input": [
+    "oneflow.Tensor"
+   ],
+   "approximate": [
+    "none",
+    "tanh"
+   ]
+  },
+  "compatibility": {
+   "same_dtype": [],
+   "incompatible_pairs": [],
+   "dependencies": [],
+   "value_ranges": []
+  }
+ },
+ "oneflow.randn_like": {
+  "api_name": "oneflow.randn_like",
+  "param": {
+   "input": [
+    "oneflow.Tensor"
+   ],
+   "dtype": [
+    "flow.dtype"
+   ],
+   "generator": [
+    "flow.Generator"
+   ],
+   "device": [
+    "flow.device"
+   ],
+   "placement": [
+    "flow.placement"
+   ],
+   "sbp": [
+    "flow.sbp"
+   ],
+   "requires_grad": [
+    "bool"
+   ]
+  },
+  "compatibility": {
+   "same_dtype": [],
+   "incompatible_pairs": [],
+   "dependencies": [],
+   "value_ranges": []
+  }
+ },
+ "oneflow.logspace": {
+  "api_name": "oneflow.logspace",
+  "param": {
+   "start": [
+    "float"
+   ],
+   "end": [
+    "float"
+   ],
+   "steps": [
+    "int"
+   ],
+   "base": [
+    "float"
+   ],
+   "dtype": [
+    "oneflow._oneflow_internal.dtype"
+   ],
+   "device": [
+    "Union[str, oneflow._oneflow_internal.device]"
+   ],
+   "placement": [
+    "oneflow._oneflow_internal.placement"
+   ],
+   "sbp": [
+    "Union[oneflow._oneflow_internal.sbp.sbp, List[oneflow._oneflow_internal.sbp.sbp]]"
+   ],
+   "requires_grad": [
+    "bool"
+   ]
+  },
+  "compatibility": {
+   "same_dtype": [],
+   "incompatible_pairs": [],
+   "dependencies": [],
+   "value_ranges": []
+  }
+ },
+ "oneflow.mish": {
+  "api_name": "oneflow.mish",
+  "param": {
+   "x": [
+    "Tensor"
+   ]
+  },
+  "compatibility": {
+   "same_dtype": [],
+   "incompatible_pairs": [],
+   "dependencies": [],
+   "value_ranges": []
+  }
+ },
+ "oneflow.amin": {
+  "api_name": "oneflow.amin",
+  "param": {
+   "input": [
+    "oneflow.Tensor"
+   ],
+   "dim": [
+    "int",
+    "Tuple[int]"
+   ],
+   "keepdim": [
+    "bool"
+   ]
+  },
+  "compatibility": {
+   "same_dtype": [],
+   "incompatible_pairs": [],
+   "dependencies": [],
+   "value_ranges": []
+  }
+ },
+ "oneflow.softplus": {
+  "api_name": "oneflow.softplus",
+  "param": {
+   "x": [
+    "Tensor"
+   ],
+   "beta": [
+    "double"
+   ],
+   "threshold": [
+    "double"
+   ]
+  },
+  "compatibility": {
+   "same_dtype": [],
+   "incompatible_pairs": [],
+   "dependencies": [],
+   "value_ranges": []
+  }
+ },
+ "oneflow.set_printoptions": {
+  "api_name": "oneflow.set_printoptions",
+  "param": {
+   "precision": [
+    "int"
+   ],
+   "threshold": [
+    "int"
+   ],
+   "edgeitems": [
+    "int"
+   ],
+   "linewidth": [
+    "int"
+   ],
+   "profile": [
+    "default",
+    "short",
+    "full"
+   ],
+   "sci_mode": [
+    "bool"
+   ]
+  },
+  "compatibility": {
+   "same_dtype": [],
+   "incompatible_pairs": [],
+   "dependencies": [],
+   "value_ranges": []
+  }
+ },
+ "oneflow.sum": {
+  "api_name": "oneflow.sum",
+  "param": {
+   "input": [
+    "oneflow.Tensor"
+   ],
+   "dim": [
+    "int or tuple of ints"
+   ],
+   "keepdim": [
+    "bool"
+   ]
+  },
+  "compatibility": {
+   "same_dtype": [],
+   "incompatible_pairs": [],
+   "dependencies": [],
+   "value_ranges": []
+  }
+ },
+ "paddle.amp.is_bfloat16_supported": {
+  "api_name": "paddle.amp.is_bfloat16_supported",
+  "param": {
+   "device": [
+    "str"
+   ]
+  },
+  "compatibility": {
+   "same_dtype": [],
+   "incompatible_pairs": [],
+   "dependencies": [],
+   "value_ranges": []
+  }
+ },
+ "paddle.as_complex": {
+  "api_name": "paddle.as_complex",
+  "param": {
+   "x": [
+    "Tensor"
+   ],
+   "name": [
+    "str"
+   ]
+  },
+  "compatibility": {
+   "same_dtype": [],
+   "incompatible_pairs": [],
+   "dependencies": [],
+   "value_ranges": []
+  }
+ },
+ "paddle.Tensor.scale_": {
+  "api_name": "paddle.Tensor.scale_",
+  "param": {
+   "x": [
+    "Tensor"
+   ],
+   "scale": [
+    "float"
+   ],
+   "bias": [
+    "float"
+   ],
+   "bias_after_scale": [
+    "bool"
+   ],
+   "act": [
+    "str"
+   ],
+   "name": [
+    "str"
+   ]
+  },
+  "compatibility": {
+   "same_dtype": [],
+   "incompatible_pairs": [],
+   "dependencies": [],
+   "value_ranges": []
+  }
+ },
+ "paddle.audio.functional.fft_frequencies": {
+  "api_name": "paddle.audio.functional.fft_frequencies",
+  "param": {
+   "sr": [
+    "int"
+   ],
+   "n_fft": [
+    "int"
+   ],
+   "dtype": [
+    "str"
+   ]
+  },
+  "compatibility": {
+   "same_dtype": [],
+   "incompatible_pairs": [],
+   "dependencies": [],
+   "value_ranges": []
+  }
+ },
+ "paddle.Tensor.floor_": {
+  "api_name": "paddle.Tensor.floor_",
+  "param": {
+   "x": [
+    "Tensor"
+   ],
+   "name": [
+    "str"
+   ]
+  },
+  "compatibility": {
+   "same_dtype": [],
+   "incompatible_pairs": [],
+   "dependencies": [],
+   "value_ranges": []
+  }
+ },
+ "paddle.Tensor.to_sparse_coo": {
+  "api_name": "paddle.Tensor.to_sparse_coo",
+  "param": {
+   "sparse_dim": [
+    "int"
+   ]
+  },
+  "compatibility": {
+   "same_dtype": [],
+   "incompatible_pairs": [],
+   "dependencies": [],
+   "value_ranges": []
+  }
+ },
+ "paddle.amin": {
+  "api_name": "paddle.amin",
+  "param": {
+   "x": [
+    "Tensor"
+   ],
+   "axis": [
+    "int",
+    "list",
+    "tuple"
+   ],
+   "keepdim": [
+    "bool"
+   ],
+   "name": [
+    "str"
+   ]
+  },
+  "compatibility": {
+   "same_dtype": [],
+   "incompatible_pairs": [],
+   "dependencies": [],
+   "value_ranges": []
+  }
+ },
+ "paddle.Tensor.acosh_": {
+  "api_name": "paddle.Tensor.acosh_",
+  "param": {
+   "x": [
+    "Tensor"
+   ],
+   "name": [
+    "str"
+   ]
+  },
+  "compatibility": {
+   "same_dtype": [],
+   "incompatible_pairs": [],
+   "dependencies": [],
+   "value_ranges": []
+  }
+ },
+ "paddle.assign": {
+  "api_name": "paddle.assign",
+  "param": {
+   "x": [
+    "Tensor",
+    "np.ndarray",
+    "list",
+    "tuple",
+    "scalar"
+   ],
+   "output": [
+    "Tensor"
+   ]
+  },
+  "compatibility": {
+   "same_dtype": [],
+   "incompatible_pairs": [],
+   "dependencies": [],
+   "value_ranges": []
+  }
+ },
+ "paddle.acos_": {
+  "api_name": "paddle.acos_",
+  "param": {
+   "x": [
+    "Tensor"
+   ],
+   "name": [
+    "str"
+   ]
+  },
+  "compatibility": {
+   "same_dtype": [],
+   "incompatible_pairs": [],
+   "dependencies": [],
+   "value_ranges": []
+  }
+ }
+}
