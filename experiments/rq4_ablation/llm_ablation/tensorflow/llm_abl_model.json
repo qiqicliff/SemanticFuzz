@@ -1,0 +1,9 @@
+{
+  "backend": "glm",
+  "model": "glm-5.3-flash",
+  "endpoint": "https://open.bigmodel.cn/api/anthropic/v1/messages",
+  "mode": "non-thinking (deepseek 默认 reasoning=0 / glm 请求 thinking:disabled)",
+  "max_tokens": 3072,
+  "temperature": 0.0,
+  "note": "LLM_abl 消融臂：LLM 直生成替代分解重组+边界变异，只替换 LLM"
+}

@@ -1,0 +1,10 @@
+{"api_name": "tf.AggregationMethod"}
+{"api_name": "tf.Assert"}
+{"api_name": "tf.CriticalSection"}
+{"api_name": "tf.DType"}
+{"api_name": "tf.DeviceSpec"}
+{"api_name": "tf.GradientTape"}
+{"api_name": "tf.Graph"}
+{"api_name": "tf.IndexedSlices"}
+{"api_name": "tf.IndexedSlicesSpec"}
+{"api_name": "tf.Module"}

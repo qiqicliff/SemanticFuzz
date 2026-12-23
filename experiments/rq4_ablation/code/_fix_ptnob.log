@@ -1,0 +1,4 @@
+rebuilt n_cases: 25797
+per_cat: {'success': 10708, 'exception': 14956, 'runerror': 0, 'runcrash': 0, 'timeout': 133}
+apis_with_results: 2009 strict: 1373 loose: 2007
+result.json updated

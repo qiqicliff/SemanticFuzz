@@ -1,0 +1,36 @@
+{
+ "status": "partial",
+ "error": "OSError: [Errno 28] No space left on device",
+ "coverage_protocol": "见日志",
+ "method": "titanfuzz",
+ "label": "TitanFuzz",
+ "lib": "tensorflow",
+ "tag": "full",
+ "dir": "/path/to/work/2026/SF/r2/work/full/titanfuzz/tensorflow",
+ "started": "2026-10-30 01:52:00",
+ "started_ts": 1793296320.9725735,
+ "finished": "2026-10-30 03:40:17",
+ "seconds": 6496.0,
+ "apis_planned": 4403,
+ "env": {
+  "python": "/path/to/work/2025/DLF/cov0717/tf_e/.venv/bin/python",
+  "coverage_source": "/path/to/work/2025/DLF/cov0717/tf_e/.venv/lib/python3.10/site-packages/tensorflow"
+ },
+ "llm": {
+  "api_key": "sk-REDACTED",
+  "base_url": "http://127.0.0.1:30001/v1",
+  "model": "qwen3-next-80b-a3b-instruct",
+  "temperature": 0.0
+ },
+ "apis_attempted": 4403,
+ "programs": 24449,
+ "categories": {
+  "success": 18893
+ },
+ "coverage": {
+  "percent": 33.6
+ },
+ "notes": [
+  "2026-11-01: Titan TF 全量 attempts 完成（4403/4403，state 口径 done=1972+failed=2431）。覆盖率 33.6% 来自 2026-11-01 04:12 完成的最后一次全量回放（24449 程序/18893 成功）。其 programs/coverage 中间产物在 2026-11-01 磁盘清理中被误删，数字为当时实测记录，包含 Mirror 变异迁移前口径。"
+ ]
+}

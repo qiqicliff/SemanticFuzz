@@ -1,0 +1,27 @@
+{
+  "status": "terminated_partial",
+  "method": "sf",
+  "label": "sf",
+  "lib": "tensorflow",
+  "tag": "full-r1",
+  "dir": "full/sf/tensorflow",
+  "terminated_at": "2026-11-04T09:09+08:00",
+  "note": "第1轮 SF 变异执行至目录 23.8% 时按计划终止(策略切换:转向 Mirror 模式语义变异)。数据已备份 work/backup_sf_round1_20261104",
+  "coverage": {"covered_lines": 106923, "num_statements": 284717, "percent": 37.55, "files": 1833},
+  "programs": 390577,
+  "programs_generated": 390577,
+  "apis_attempted": 4403,
+  "api_strict": null,
+  "api_loose": 4401,
+  "tokens": {
+    "calls": 204651, "prompt": 129279418, "completion": 47692711,
+    "total": 176972129, "llm_cum_seconds": 1248507
+  },
+  "timing": {
+    "wall_total_hours": 101.1,
+    "stages": {"help": 6.9, "extract": 5771.5, "decompose": 4169.4, "combos": 25.2, "partition": 3521.6, "generate": 18394.8, "mutate_partial": "10-30 14:20 → 11-04 09:05"}
+  },
+  "categories": {"note": "见 fuzz_results/ 与 fused_results;exception 为主为预期行为"},
+  "coverage_protocol": "逐 case 增量覆盖(coverage 子进程 + incsave)",
+  "baseline_mirrorfuzz": {"percent": 40.7, "covered_lines": 115890, "programs": 15283, "tokens": 15940864, "wall_hours": 51.7}
+}

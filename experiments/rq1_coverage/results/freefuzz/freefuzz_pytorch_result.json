@@ -1,0 +1,26 @@
+{
+  "method": "freefuzz",
+  "label": "FreeFuzz",
+  "lib": "pytorch",
+  "tag": "full",
+  "dir": "/path/to/work/2026/SF/r2/work/full/freefuzz/pytorch",
+  "status": "partial",
+  "apis_attempted": 1988,
+  "apis_planned": 1992,
+  "programs": 1034,
+  "coverage": {
+    "covered_lines": 40883,
+    "num_statements": 274742,
+    "percent": 14.88,
+    "files": 1797
+  },
+  "categories": {
+    "success": 1034,
+    "exception": 954
+  },
+  "notes": [
+    "覆盖率回放完成（合并文件口径 14.88%）；原始片段存 references/completed/ff_orig/"
+  ],
+  "tokens": null,
+  "token_note": "FreeFuzz 无 LLM"
+}

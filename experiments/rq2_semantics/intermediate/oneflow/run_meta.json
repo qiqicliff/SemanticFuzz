@@ -1,0 +1,34 @@
+{
+  "lib": "oneflow",
+  "mode": "full",
+  "limit": 10,
+  "max_partitions": 8,
+  "dataset": "/path/to/work/2026/exp/datasets/oneflow_apis.jsonl",
+  "python": "/path/to/.conda/envs/FreeFuzz/bin/python",
+  "child_threads": 6,
+  "llm": "qwen3-next-80b-a3b-instruct",
+  "llm_base_url": "http://127.0.0.1:30001/v1",
+  "stages": {
+    "seed": {
+      "seconds": 0.0
+    },
+    "llm_probe": {
+      "seconds": 0.2
+    },
+    "help": {
+      "seconds": 0.6
+    },
+    "extract": {
+      "seconds": 8.6
+    },
+    "decompose": {
+      "seconds": 1.2
+    },
+    "combos": {
+      "seconds": 0.2
+    }
+  },
+  "t_start": 1792551968.41785,
+  "total_seconds": 10.8,
+  "llm_alive": true
+}

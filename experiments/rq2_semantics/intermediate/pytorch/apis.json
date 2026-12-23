@@ -1,0 +1,16 @@
+{
+  "lib": "pytorch",
+  "n": 10,
+  "apis": [
+    "torch.abs",
+    "torch.absolute",
+    "torch.distributions.transforms.AbsTransform",
+    "torch.acos",
+    "torch.acosh",
+    "torch.optim.Adadelta",
+    "torch.optim.Adagrad",
+    "torch.optim.Adam",
+    "torch.optim.Adamax",
+    "torch.optim.AdamW"
+  ]
+}

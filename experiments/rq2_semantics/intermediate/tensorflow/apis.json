@@ -1,0 +1,16 @@
+{
+  "lib": "tensorflow",
+  "n": 10,
+  "apis": [
+    "tf.AggregationMethod",
+    "tf.Assert",
+    "tf.CriticalSection",
+    "tf.DType",
+    "tf.DeviceSpec",
+    "tf.GradientTape",
+    "tf.Graph",
+    "tf.IndexedSlices",
+    "tf.IndexedSlicesSpec",
+    "tf.Module"
+  ]
+}

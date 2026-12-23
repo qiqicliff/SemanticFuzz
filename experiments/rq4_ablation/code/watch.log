@@ -1,0 +1,1824 @@
+---- 2026-11-18 10:33:24 ----
+  sf-direct/pytorch: phase=mutate mutate=857/1988 running
+  sf-no_boundary/pytorch: phase=mutate mutate=1985/1988 running
+  sf-direct/tensorflow: phase=direct_generate mutate=0/0 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=233/4401 running
+  sf/oneflow: phase=generate mutate=0/0 running
+---- 2026-11-18 10:43:32 ----
+  sf-direct/pytorch: phase=mutate mutate=1057/1988 running
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 running
+  sf-direct/tensorflow: phase=mutate mutate=44/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=314/4401 running
+  sf/oneflow: phase=generate mutate=0/0 running
+---- 2026-11-18 10:53:45 ----
+  sf-direct/pytorch: phase=mutate mutate=1122/1988 running
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 running
+  sf-direct/tensorflow: phase=mutate mutate=142/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=389/4401 running
+  sf/oneflow: phase=generate mutate=0/0 running
+---- 2026-11-18 11:03:58 ----
+  sf-direct/pytorch: phase=mutate mutate=1145/1988 running
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 running
+  sf-direct/tensorflow: phase=mutate mutate=244/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=457/4401 running
+  sf/oneflow: phase=generate mutate=0/0 running
+---- 2026-11-18 11:14:10 ----
+  sf-direct/pytorch: phase=mutate mutate=1148/1988 running
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 running
+  sf-direct/tensorflow: phase=mutate mutate=332/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=505/4401 running
+  sf/oneflow: phase=mutate mutate=272/5189 running
+---- 2026-11-18 11:24:28 ----
+  sf-direct/pytorch: phase=mutate mutate=1150/1988 running
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 running
+  sf-direct/tensorflow: phase=mutate mutate=440/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=563/4401 running
+  sf/oneflow: phase=mutate mutate=636/5189 running
+---- 2026-11-18 11:34:46 ----
+  sf-direct/pytorch: phase=mutate mutate=1167/1988 running
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 running
+  sf-direct/tensorflow: phase=mutate mutate=530/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=621/4401 running
+  sf/oneflow: phase=mutate mutate=786/5189 running
+---- 2026-11-18 11:45:19 ----
+  sf-direct/pytorch: phase=mutate mutate=1183/1988 running
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=623/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=646/4401 running
+  sf/oneflow: phase=mutate mutate=806/5189 running
+---- 2026-11-18 11:55:49 ----
+  sf-direct/pytorch: phase=mutate mutate=1193/1988 running
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=703/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=672/4401 running
+  sf/oneflow: phase=mutate mutate=811/5189 running
+---- 2026-11-18 12:06:08 ----
+  sf-direct/pytorch: phase=mutate mutate=1196/1988 running
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=784/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=705/4401 running
+  sf/oneflow: phase=mutate mutate=811/5189 running
+---- 2026-11-18 12:16:27 ----
+  sf-direct/pytorch: phase=mutate mutate=1199/1988 running
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=869/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=733/4401 running
+  sf/oneflow: phase=mutate mutate=811/5189 running
+---- 2026-11-18 12:26:45 ----
+  sf-direct/pytorch: phase=mutate mutate=1199/1988 running
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=944/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=769/4401 running
+  sf/oneflow: phase=mutate mutate=811/5189 running
+---- 2026-11-18 12:37:03 ----
+  sf-direct/pytorch: phase=mutate mutate=1199/1988 running
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1026/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=794/4401 running
+  sf/oneflow: phase=mutate mutate=811/5189 running
+---- 2026-11-18 12:47:22 ----
+  sf-direct/pytorch: phase=mutate mutate=1199/1988 running
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1103/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=819/4401 running
+  sf/oneflow: phase=mutate mutate=811/5189 running
+---- 2026-11-18 12:57:39 ----
+  sf-direct/pytorch: phase=mutate mutate=1957/1988 running
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1192/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=857/4401 running
+  sf/oneflow: phase=mutate mutate=811/5189 running
+---- 2026-11-18 13:07:57 ----
+  sf-direct/pytorch: phase=mutate mutate=1975/1988 running
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1289/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=953/4401 running
+  sf/oneflow: phase=mutate mutate=811/5189 running
+---- 2026-11-18 13:18:15 ----
+  sf-direct/pytorch: phase=mutate mutate=1979/1988 running
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1414/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=1026/4401 running
+  sf/oneflow: phase=mutate mutate=811/5189 running
+---- 2026-11-18 13:28:31 ----
+  sf-direct/pytorch: phase=mutate mutate=1986/1988 running
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1524/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=1093/4401 running
+  sf/oneflow: phase=mutate mutate=811/5189 running
+---- 2026-11-18 13:38:48 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 running
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1624/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=1142/4401 running
+  sf/oneflow: phase=mutate mutate=811/5189 running
+---- 2026-11-18 13:49:05 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 running
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1637/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=1144/4401 RESULT
+  sf/oneflow: phase=mutate mutate=811/5189 running
+---- 2026-11-18 13:59:25 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 running
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1637/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=1144/4401 RESULT
+  sf/oneflow: phase=mutate mutate=811/5189 running
+---- 2026-11-18 14:09:46 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1645/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=1144/4401 RESULT
+  sf/oneflow: phase=mutate mutate=811/5189 running
+---- 2026-11-18 14:20:05 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1645/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=1144/4401 RESULT
+  sf/oneflow: phase=mutate mutate=811/5189 running
+---- 2026-11-18 14:30:23 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1655/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=1144/4401 RESULT
+  sf/oneflow: phase=mutate mutate=811/5189 running
+---- 2026-11-18 14:40:42 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1671/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=1144/4401 RESULT
+  sf/oneflow: phase=mutate mutate=811/5189 running
+---- 2026-11-18 14:50:59 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1684/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=1144/4401 RESULT
+  sf/oneflow: phase=mutate mutate=811/5189 running
+---- 2026-11-18 15:01:17 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1690/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=1176/4401 RESULT
+  sf/oneflow: phase=mutate mutate=811/5189 running
+---- 2026-11-18 15:11:34 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1696/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=1197/4401 RESULT
+  sf/oneflow: phase=mutate mutate=811/5189 running
+---- 2026-11-18 15:21:51 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1700/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=1210/4401 RESULT
+  sf/oneflow: phase=mutate mutate=811/5189 running
+---- 2026-11-18 15:32:10 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1705/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=1230/4401 RESULT
+  sf/oneflow: phase=mutate mutate=811/5189 running
+---- 2026-11-18 15:42:28 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1707/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=1245/4401 RESULT
+  sf/oneflow: phase=mutate mutate=811/5189 running
+---- 2026-11-18 15:52:47 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1707/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=1245/4401 RESULT
+  sf/oneflow: phase=mutate mutate=811/5189 running
+---- 2026-11-18 16:03:07 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1707/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=1245/4401 RESULT
+  sf/oneflow: phase=mutate mutate=811/5189 running
+---- 2026-11-18 16:13:26 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1707/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=1245/4401 running
+  sf/oneflow: phase=mutate mutate=811/5189 running
+---- 2026-11-18 16:23:46 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1707/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=1278/4401 running
+  sf/oneflow: phase=mutate mutate=811/5189 running
+---- 2026-11-18 16:34:04 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1707/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=1306/4401 running
+  sf/oneflow: phase=mutate mutate=811/5189 running
+---- 2026-11-18 16:44:21 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1707/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=1321/4401 running
+  sf/oneflow: phase=mutate mutate=811/5189 running
+---- 2026-11-18 16:54:38 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1707/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=1334/4401 running
+  sf/oneflow: phase=mutate mutate=811/5189 running
+---- 2026-11-18 17:04:55 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1708/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=1354/4401 running
+  sf/oneflow: phase=mutate mutate=811/5189 running
+---- 2026-11-18 17:15:11 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1709/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=1370/4401 running
+  sf/oneflow: phase=mutate mutate=811/5189 running
+---- 2026-11-18 17:25:28 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1710/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=1389/4401 running
+  sf/oneflow: phase=mutate mutate=811/5189 running
+---- 2026-11-18 17:35:46 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1710/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=1413/4401 running
+  sf/oneflow: phase=mutate mutate=811/5189 running
+---- 2026-11-18 17:46:03 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1711/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=1432/4401 running
+  sf/oneflow: phase=mutate mutate=811/5189 running
+---- 2026-11-18 17:56:21 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1711/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=1445/4401 running
+  sf/oneflow: phase=mutate mutate=1910/5189 running
+---- 2026-11-18 18:06:38 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1712/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=1470/4401 running
+  sf/oneflow: phase=mutate mutate=4587/5189 running
+---- 2026-11-18 18:16:57 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1712/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=1490/4401 running
+  sf/oneflow: phase=mutate mutate=5189/5189 running
+---- 2026-11-18 18:27:27 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=sf_worker mutate=1712/4403 RESULT
+  sf-no_boundary/tensorflow: phase=sf_worker mutate=1507/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 running
+---- 2026-11-18 18:37:50 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=sf_worker mutate=1712/4403 RESULT
+  sf-no_boundary/tensorflow: phase=sf_worker mutate=1507/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 running
+---- 2026-11-18 18:48:09 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=sf_worker mutate=1712/4403 RESULT
+  sf-no_boundary/tensorflow: phase=sf_worker mutate=1507/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 running
+---- 2026-11-18 18:58:28 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=sf_worker mutate=1712/4403 RESULT
+  sf-no_boundary/tensorflow: phase=sf_worker mutate=1507/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 running
+---- 2026-11-18 19:08:47 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=sf_worker mutate=1712/4403 RESULT
+  sf-no_boundary/tensorflow: phase=sf_worker mutate=1507/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 running
+---- 2026-11-18 19:19:07 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=sf_worker mutate=1712/4403 RESULT
+  sf-no_boundary/tensorflow: phase=sf_worker mutate=1507/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 running
+---- 2026-11-18 19:29:27 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=sf_worker mutate=1712/4403 RESULT
+  sf-no_boundary/tensorflow: phase=sf_worker mutate=1507/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 running
+---- 2026-11-18 19:39:46 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=sf_worker mutate=1712/4403 RESULT
+  sf-no_boundary/tensorflow: phase=sf_worker mutate=1507/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 running
+---- 2026-11-18 19:50:05 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=sf_worker mutate=1712/4403 RESULT
+  sf-no_boundary/tensorflow: phase=sf_worker mutate=1507/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 running
+---- 2026-11-18 20:00:24 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=sf_worker mutate=1712/4403 RESULT
+  sf-no_boundary/tensorflow: phase=sf_worker mutate=1507/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 running
+---- 2026-11-18 20:10:43 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=sf_worker mutate=1712/4403 RESULT
+  sf-no_boundary/tensorflow: phase=sf_worker mutate=1507/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 running
+---- 2026-11-18 20:21:03 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=sf_worker mutate=1712/4403 RESULT
+  sf-no_boundary/tensorflow: phase=sf_worker mutate=1507/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-18 20:31:22 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=sf_worker mutate=1712/4403 RESULT
+  sf-no_boundary/tensorflow: phase=sf_worker mutate=1507/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-18 20:41:42 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=sf_worker mutate=1712/4403 RESULT
+  sf-no_boundary/tensorflow: phase=sf_worker mutate=1507/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-18 20:52:01 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=sf_worker mutate=1712/4403 RESULT
+  sf-no_boundary/tensorflow: phase=sf_worker mutate=1507/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-18 21:02:21 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=sf_worker mutate=1712/4403 RESULT
+  sf-no_boundary/tensorflow: phase=sf_worker mutate=1507/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-18 21:12:38 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=sf_worker mutate=1712/4403 RESULT
+  sf-no_boundary/tensorflow: phase=sf_worker mutate=1507/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-18 21:22:57 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=sf_worker mutate=1712/4403 RESULT
+  sf-no_boundary/tensorflow: phase=sf_worker mutate=1507/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-18 21:33:17 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=sf_worker mutate=1712/4403 RESULT
+  sf-no_boundary/tensorflow: phase=sf_worker mutate=1507/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-18 21:43:34 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=sf_worker mutate=1712/4403 RESULT
+  sf-no_boundary/tensorflow: phase=sf_worker mutate=1507/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-18 21:53:53 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=sf_worker mutate=1712/4403 RESULT
+  sf-no_boundary/tensorflow: phase=sf_worker mutate=1507/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-18 22:04:13 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=sf_worker mutate=1712/4403 RESULT
+  sf-no_boundary/tensorflow: phase=sf_worker mutate=1507/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-18 22:14:33 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=sf_worker mutate=1712/4403 RESULT
+  sf-no_boundary/tensorflow: phase=sf_worker mutate=1507/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-18 22:24:52 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=sf_worker mutate=1712/4403 RESULT
+  sf-no_boundary/tensorflow: phase=sf_worker mutate=1507/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-18 22:35:12 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=sf_worker mutate=1712/4403 RESULT
+  sf-no_boundary/tensorflow: phase=sf_worker mutate=1507/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-18 22:45:32 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=sf_worker mutate=1712/4403 RESULT
+  sf-no_boundary/tensorflow: phase=sf_worker mutate=1507/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-18 22:55:51 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=sf_worker mutate=1712/4403 RESULT
+  sf-no_boundary/tensorflow: phase=sf_worker mutate=1507/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-18 23:06:11 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=sf_worker mutate=1712/4403 RESULT
+  sf-no_boundary/tensorflow: phase=sf_worker mutate=1507/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-18 23:16:30 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=sf_worker mutate=1712/4403 RESULT
+  sf-no_boundary/tensorflow: phase=sf_worker mutate=1507/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-18 23:26:50 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=sf_worker mutate=1712/4403 RESULT
+  sf-no_boundary/tensorflow: phase=sf_worker mutate=1507/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-18 23:37:09 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=sf_worker mutate=1712/4403 RESULT
+  sf-no_boundary/tensorflow: phase=sf_worker mutate=1507/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-18 23:47:29 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=sf_worker mutate=1712/4403 RESULT
+  sf-no_boundary/tensorflow: phase=sf_worker mutate=1507/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-18 23:57:48 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=sf_worker mutate=1712/4403 RESULT
+  sf-no_boundary/tensorflow: phase=sf_worker mutate=1507/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 00:08:07 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=sf_worker mutate=1712/4403 RESULT
+  sf-no_boundary/tensorflow: phase=sf_worker mutate=1507/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 00:18:27 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1712/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=1541/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 00:28:44 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1712/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=1575/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 00:39:02 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1712/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=1617/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 00:49:20 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1712/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=1653/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 00:59:38 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1712/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=1693/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 01:09:56 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1712/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=1717/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 01:20:13 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1712/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=1756/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 01:30:32 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1712/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=1796/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 01:40:49 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1712/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=1834/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 01:51:07 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1713/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=1928/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 02:01:24 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1713/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=1973/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 02:11:41 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1722/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=2014/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 02:21:59 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1756/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=2040/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 02:32:16 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1756/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=2070/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 02:42:33 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1781/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=2107/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 02:52:50 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1797/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=2133/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 03:03:06 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1797/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=2160/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 03:13:24 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1834/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=2181/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 03:23:42 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1839/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=2196/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 03:34:00 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1853/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=2223/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 03:44:17 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1883/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=2236/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 03:54:34 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1885/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=2249/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 04:04:50 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1911/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=2270/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 04:15:07 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1930/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=2290/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 04:25:24 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1939/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=2302/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 04:35:41 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1968/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=2315/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 04:45:58 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1978/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=2331/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 04:56:15 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1988/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=2346/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 05:06:32 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=2013/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=2359/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 05:16:49 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=2018/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=2384/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 05:27:05 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=2042/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=2405/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 05:37:22 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=2057/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=2415/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 05:47:39 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=2066/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=2433/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 05:57:56 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=2095/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=2450/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 06:08:14 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=2108/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=2464/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 06:18:30 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=2120/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=2483/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 06:28:46 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=2144/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=2499/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 06:39:03 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=2152/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=2512/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 06:49:19 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=2179/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=2526/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 06:59:37 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=sf_worker mutate=2192/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=2539/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 07:10:10 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=2192/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=2616/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 07:21:51 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=2192/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=2651/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 07:32:59 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=2192/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=2675/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 07:43:56 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=2192/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=2693/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 07:54:41 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=2192/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=2716/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 08:05:19 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=2193/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=2732/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 08:15:42 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=2194/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=2748/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 08:26:21 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=2194/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=2764/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 08:37:03 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=2240/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=2777/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 08:48:01 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=2257/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=2797/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 08:58:19 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=2264/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=3008/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 09:08:36 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=2515/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=3121/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 09:18:54 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=2623/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=3196/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 09:29:11 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=5/5 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=3296/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 09:39:24 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=5/5 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=3448/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 09:49:37 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=5/5 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=3550/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 09:59:50 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=5/5 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=3670/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 10:10:02 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=5/5 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=3846/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 10:20:16 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=5/5 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=3999/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 10:30:29 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=5/5 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4189/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 10:40:42 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=extract mutate=0/0 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=4265/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 10:51:02 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=extract mutate=0/0 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=4310/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 11:01:16 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=extract mutate=0/0 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=4330/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 11:11:29 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=extract mutate=0/0 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=4362/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 11:21:43 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=extract mutate=0/0 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=4377/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 11:31:56 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=extract mutate=0/0 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=4392/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 11:42:10 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=decompose mutate=0/0 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=4399/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 11:52:25 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=direct_generate mutate=0/0 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 12:02:40 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=direct_generate mutate=0/0 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 12:12:55 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=34/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 12:23:14 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=448/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 12:33:33 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=980/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 12:43:52 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=1397/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 12:54:11 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=2011/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 13:04:29 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=2582/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 13:14:46 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=3037/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 13:25:02 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=3415/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 13:35:19 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=3450/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 13:45:36 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=3504/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 13:55:53 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=3587/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 14:06:10 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=3670/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 14:16:26 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=3680/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 14:26:43 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=3680/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 14:37:00 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=3680/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 14:47:17 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 14:57:34 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 running
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 15:07:51 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 15:18:11 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 15:28:31 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 15:38:51 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 15:49:10 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 15:59:30 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 16:09:50 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 16:20:10 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 16:30:29 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 16:40:49 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 16:51:09 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 17:01:29 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 17:11:48 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 17:22:08 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 17:32:27 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 17:42:46 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 17:53:05 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 18:03:25 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 18:13:44 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 18:24:03 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 18:34:21 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 18:44:40 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 18:54:59 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 19:05:18 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 19:15:36 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 19:25:55 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 19:36:14 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 19:46:33 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 19:56:52 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 20:07:11 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 20:17:30 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 20:27:49 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 20:38:08 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 20:48:27 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 20:58:45 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 21:09:04 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 21:19:24 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 21:29:43 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 21:40:01 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 21:50:19 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 22:00:38 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 22:10:56 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 22:21:15 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 22:31:34 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 22:41:53 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 22:52:13 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 23:02:32 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 23:12:51 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 23:23:10 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 23:33:29 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 23:43:48 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-19 23:54:08 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 00:04:25 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 00:14:43 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 00:25:01 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 00:35:20 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 00:45:37 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 00:55:54 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 01:06:10 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 01:16:27 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 01:26:43 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 01:37:00 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 01:47:16 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 01:57:33 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 02:07:50 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 02:18:07 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 02:28:25 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 02:49:09 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 02:59:25 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 03:09:41 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 03:19:58 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 03:30:14 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 03:40:30 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 03:50:47 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 04:01:04 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 04:11:21 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 04:21:38 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 04:31:54 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 04:42:09 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 04:52:26 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 05:50:52 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 06:01:11 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 06:11:30 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 06:21:50 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 06:32:09 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 06:42:29 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 06:52:48 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 07:36:17 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 07:46:37 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 07:56:55 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 08:07:14 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 08:17:33 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 08:27:51 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 09:07:03 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 09:17:22 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 09:27:41 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 09:38:01 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 09:48:26 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 09:58:45 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 10:51:25 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 11:01:42 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 11:12:01 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 11:22:21 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 11:32:39 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 11:42:57 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 11:53:15 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 12:15:47 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 12:26:04 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 12:56:29 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 13:06:48 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 13:17:06 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 13:27:26 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 13:37:42 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 13:47:58 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 13:58:18 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 14:08:40 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 14:18:57 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 14:29:49 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 14:46:34 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 14:57:00 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 15:19:34 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 15:29:53 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 15:46:37 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 15:57:45 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 16:17:16 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 16:33:02 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 16:53:13 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 17:04:39 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 17:20:50 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 17:31:07 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 17:41:25 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 17:51:44 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 18:02:03 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 18:12:23 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 18:22:42 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 18:33:01 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 18:43:20 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT
+---- 2026-11-20 18:53:38 ----
+  sf-direct/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-no_boundary/pytorch: phase=mutate mutate=1988/1988 RESULT
+  sf-direct/tensorflow: phase=mutate mutate=4403/4403 RESULT
+  sf-no_boundary/tensorflow: phase=mutate mutate=4401/4401 RESULT
+  sf/oneflow: phase=mutate mutate=5189/5189 RESULT

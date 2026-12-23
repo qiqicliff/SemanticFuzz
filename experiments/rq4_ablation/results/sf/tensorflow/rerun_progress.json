@@ -1,0 +1,46 @@
+{
+  "method": "sf",
+  "lib": "tensorflow",
+  "phase": "mutate",
+  "apis_planned": 4403,
+  "apis_done": null,
+  "samples_done": 0,
+  "stages": {
+    "help": {
+      "done": 4403,
+      "failed": 0
+    },
+    "extract": {
+      "done": 4402,
+      "failed": 1
+    },
+    "decompose": {
+      "done": 4402,
+      "failed": 1
+    },
+    "combos": {
+      "done": 4403,
+      "failed": 0
+    },
+    "partition": {
+      "done": 4402,
+      "failed": 1
+    },
+    "generate": {
+      "done": 2809,
+      "failed": 1594
+    }
+  },
+  "globals": {
+    "llm_probe": "done",
+    "help": "done",
+    "extract": "done",
+    "decompose": "done",
+    "combos": "done",
+    "partition": "done",
+    "generate": "done"
+  },
+  "counters": {},
+  "updated_at": "2026-11-20 17:14:23",
+  "pid": 167355
+}

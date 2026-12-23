@@ -1,0 +1,46 @@
+{
+  "lib": "tensorflow",
+  "mode": "full",
+  "limit": 10,
+  "max_partitions": 8,
+  "dataset": "/path/to/work/2026/exp/datasets/tensorflow_apis.jsonl",
+  "python": "/path/to/work/2025/DLF/cov0717/tf_e/.venv/bin/python",
+  "child_threads": 4,
+  "llm": "qwen3-next-80b-a3b-instruct",
+  "llm_base_url": "http://127.0.0.1:30001/v1",
+  "stages": {
+    "seed": {
+      "seconds": 0.0
+    },
+    "llm_probe": {
+      "seconds": 0.3
+    },
+    "help": {
+      "seconds": 0.1
+    },
+    "extract": {
+      "seconds": 23.4
+    },
+    "decompose": {
+      "seconds": 0.2
+    },
+    "combos": {
+      "seconds": 0.6
+    },
+    "partition": {
+      "seconds": 0.5
+    },
+    "generate": {
+      "seconds": 0.8
+    }
+  },
+  "t_start": 1792847080.8178482,
+  "total_seconds": 26.1,
+  "llm_alive": true,
+  "combos": {
+    "records": 4403,
+    "full_sum": 113171,
+    "valid_sum": 53885
+  },
+  "partitions": 13784
+}

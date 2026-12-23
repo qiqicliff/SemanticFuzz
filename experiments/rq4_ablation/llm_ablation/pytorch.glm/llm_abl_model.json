@@ -1,0 +1,8 @@
+{
+  "model": "glm-5.3-flash",
+  "endpoint": "https://open.bigmodel.cn/api/anthropic/v1/messages",
+  "mode": "non-thinking requested (thinking:{type:disabled}); 该端点当前忽略此参数，模型会轻量思考，输出 token 含 thinking 占用",
+  "max_tokens": 4096,
+  "temperature": 0.0,
+  "note": "LLM_abl 消融臂（2026-11-19，替代挂死的 DeepSeek-v4-flash）"
+}

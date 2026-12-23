@@ -1,0 +1,21 @@
+{
+  "apis": 904,
+  "full_sum": 3419,
+  "valid_sum": 2422,
+  "full_dist": {
+    "min": 0,
+    "p25": 1,
+    "median": 1,
+    "p75": 3,
+    "max": 360
+  },
+  "valid_dist": {
+    "min": 0,
+    "p25": 1,
+    "median": 1,
+    "p75": 3,
+    "max": 72
+  },
+  "mean_full": 3.78,
+  "mean_valid": 2.68
+}

@@ -1,0 +1,60 @@
+{
+  "lib": "pytorch",
+  "mode": "full",
+  "limit": 10,
+  "max_partitions": 8,
+  "dataset": "/path/to/work/2026/exp/datasets/pytorch_apis.jsonl",
+  "python": "/path/to/work/2025/DLF/cov0717/torch240/.venv/bin/python",
+  "child_threads": 4,
+  "llm": "qwen3-next-80b-a3b-instruct",
+  "llm_base_url": "http://127.0.0.1:30001/v1",
+  "stages": {
+    "seed": {
+      "seconds": 0.1
+    },
+    "llm_probe": {
+      "seconds": 1.0
+    },
+    "help": {
+      "seconds": 0.5
+    },
+    "extract": {
+      "seconds": 0.3
+    },
+    "decompose": {
+      "seconds": 0.1
+    },
+    "combos": {
+      "seconds": 0.8
+    },
+    "partition": {
+      "seconds": 0.5
+    },
+    "generate": {
+      "seconds": 5.7
+    },
+    "mutation": {
+      "seconds": 6161.9
+    }
+  },
+  "t_start": 1792773550.9160295,
+  "total_seconds": 6230.2,
+  "llm_alive": true,
+  "combos": {
+    "records": 1988,
+    "full_sum": 13117,
+    "valid_sum": 7399
+  },
+  "partitions": 5452,
+  "seed_files": 5452,
+  "mutation": {
+    "mutants": 76915,
+    "results": {
+      "success": 15635,
+      "runerror": 6463,
+      "runcrash": 0,
+      "timeout": 678
+    },
+    "seconds": 6161.9
+  }
+}

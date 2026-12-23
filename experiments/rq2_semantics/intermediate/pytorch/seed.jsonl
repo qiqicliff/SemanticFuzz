@@ -1,0 +1,10 @@
+{"api_name": "torch.abs"}
+{"api_name": "torch.absolute"}
+{"api_name": "torch.distributions.transforms.AbsTransform"}
+{"api_name": "torch.acos"}
+{"api_name": "torch.acosh"}
+{"api_name": "torch.optim.Adadelta"}
+{"api_name": "torch.optim.Adagrad"}
+{"api_name": "torch.optim.Adam"}
+{"api_name": "torch.optim.Adamax"}
+{"api_name": "torch.optim.AdamW"}

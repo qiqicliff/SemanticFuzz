@@ -1,0 +1,10 @@
+{"api_name": "oneflow.BoolTensor"}
+{"api_name": "oneflow.ByteTensor"}
+{"api_name": "oneflow.CharTensor"}
+{"api_name": "oneflow.DoubleTensor"}
+{"api_name": "oneflow.FloatTensor"}
+{"api_name": "oneflow.HalfTensor"}
+{"api_name": "oneflow.IntTensor"}
+{"api_name": "oneflow.LongTensor"}
+{"api_name": "oneflow.is_tensor"}
+{"api_name": "oneflow.is_floating_point"}

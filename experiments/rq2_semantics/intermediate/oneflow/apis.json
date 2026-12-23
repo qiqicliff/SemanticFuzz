@@ -1,0 +1,16 @@
+{
+  "lib": "oneflow",
+  "n": 10,
+  "apis": [
+    "oneflow.BoolTensor",
+    "oneflow.ByteTensor",
+    "oneflow.CharTensor",
+    "oneflow.DoubleTensor",
+    "oneflow.FloatTensor",
+    "oneflow.HalfTensor",
+    "oneflow.IntTensor",
+    "oneflow.LongTensor",
+    "oneflow.is_tensor",
+    "oneflow.is_floating_point"
+  ]
+}

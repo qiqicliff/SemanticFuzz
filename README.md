@@ -1,21 +1,158 @@
-# SemanticFuzz
+# SemanticFuzz — Supplementary Material
 
-# Install uv (if not installed)pip install uv
+This package accompanies the submission *Semantics-Guided Fuzzing: Enhancing
+Deep Learning Library Testing with Large Language Models*. It contains the
+SemanticFuzz implementation, the scripts used to run every experiment, and the
+intermediate and final data behind each table and figure in the evaluation.
 
-# Create and activate virtual environment uv venv --python 3.10
-uv activate
+The package is self-contained except for the DL-library virtual environments
+and the LLM endpoint (see **Reproduction**).
 
-# Install PyTorch GPU version (CUDA 13.1)# uv pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu131
-uv pip install torch==2.4.0 torchvision==0.19.0 torchaudio==2.4.0  -i https://pypi.tuna.tsinghua.edu.cn/simple
+## Contents
 
-# Verify installationpython -c "import torch; print('PyTorch版本:', torch.__version__); print('CUDA:', torch.cuda.is_available())"
-cd target directorysource .venv/bin/activate
+```
+code/
+  semanticfuzz/       SemanticFuzz + baseline pipeline (latest version)
+    r2.py             experiment driver (help, extract, decompose, combos,
+                      partition, generate, mutate, execute, coverage, report)
+    r2core/           configuration, dataset loading, coverage runner,
+                      process/LLM plumbing, reporting
+    r2methods/        method implementations: sf.py, sf_worker.py, freefuzz.py,
+                      titanfuzz.py, dfuzz.py, mirrorfuzz.py
+    datasets/         API lists used in the experiments (JSONL)
+    scripts/          experiment orchestrators and collectors
+  core_modules/       SF semantic/mutation engine called by the pipeline
+                      (semantic_extractor, func_mutator, fctx_mutator,
+                      mirror_mutator, fused_fuzz, partition, recombine,
+                      step1_help, step2_extract, step3_decompose, step5_combos)
 
-python -c "import torch; print('PyTorch:', torch.__version__); print('CUDA:', torch.cuda.is_available())"
-PyTorch: 2.4.1+cu124
-CUDA: True
+experiments/
+  rq1_coverage/       RQ1 — comparison with prior fuzzers (Table 3, Figure 6)
+  rq2_semantics/      RQ2 — semantic units and combinations (Tables 4-5, Figure 5)
+  rq3_bugs/           RQ3 — detected bugs and per-bug audit (Table 6, Figure 7)
+  rq4_ablation/       RQ4 — component ablations and direct-LLM comparison
+                      (Table 7)
+```
 
+## Code
 
-  uv venv --python 3.10
-source .venv/bin/activate
-uv pip install tensorflow[and-cuda]==2.17.0 -i https://pypi.tuna.tsinghua.edu.cn/simple
+`code/semanticfuzz` is the exact tree used to produce the results reported in
+the paper (snapshot of 2026-11-18). `code/core_modules` holds the SF engine it
+imports. Both trees are plain Python; prompts and JSON schemas live inline in
+the corresponding modules (`semantic_extractor.py`, `sf.py`, `sf_worker.py`,
+`func_mutator.py`, `fctx_mutator.py`).
+
+Pipeline stages: help -> extract -> decompose -> combos -> partition ->
+generate -> mutate -> execute -> coverage -> report. A leg is resumed from
+`work/<tag>/<method>/<lib>/state.json`; every stage writes its own JSONL/JSON
+artifact in the same directory.
+
+Two knobs implement the RQ4 ablations:
+
+| Variant | Setting |
+|---|---|
+| SF (full) | default |
+| SF w/o Recomposition | `mode=no_recombine` (raw extracted units instead of recomposed combinations; mutation unchanged) |
+| SF w/o Boundary Mutation | `mode=no_boundary` (recomposition seeds executed as-is, no AST boundary mutation, no LLM) |
+| Direct LLM | `method` with `mode=llm_direct` (one LLM generation per API, no decomposition/mutation) |
+
+## Experiment artifacts
+
+### RQ1 — comparison with prior work (Table 3, Figure 6)
+
+`experiments/rq1_coverage/results/<library>/<method>.result.json` and
+`.coverage_series.csv` hold the per-leg coverage totals and the time series
+used for the coverage curve. `results/freefuzz/` holds the archived legacy
+result files. `summary_comparison.md` is the batch-level report.
+`figures/make_fig_rq1_curve.py` regenerates the coverage-over-time figure from
+the stored curves; `figures/make_figs.py` contains the final per-method
+totals used to render the comparison.
+
+Coverage is Python statement coverage of the installed library package,
+measured with `coverage.py` (7.x) over the same 1,988 PyTorch and 4,403
+TensorFlow APIs for every method. Time budgets: 12.5 h PyTorch, 15 h
+TensorFlow.
+
+### RQ2 — semantic space (Tables 4-5, Figure 5)
+
+`experiments/rq2_semantics/stats/<library>/combos_stats.json` gives the
+aggregate full/valid combination counts. The per-API records are in
+`intermediate/<library>/combos.jsonl` (`full_count`, `valid_count`), and the
+upstream extraction artifacts are `extract.jsonl`, `decompose.jsonl`,
+`partition.jsonl`, and `seed.jsonl` (help texts are not bundled because of
+size; they are regenerated by the `help` stage). Sums reproduce the paper
+exactly: PyTorch 13,117 / 7,399; TensorFlow 113,171 / 53,885; OneFlow
+3,542 / 2,427. `figures/make_figs.py` regenerates the per-API distribution
+plot from `combos.jsonl`.
+
+### RQ3 — bugs (Table 6, Figures 7-8)
+
+`experiments/rq3_bugs/bug_audit_77_new.csv` is the per-bug audit: issue,
+repository, library/version, API, category/status, input validity, defect
+type, fix kind, whether the finding is SF-unique or previously reported,
+trigger condition, maintainer response, linked patch, reproduction evidence on
+the reported and latest versions, and issue URL. `bug.pdf` is the defect-type
+distribution figure. The CSV is the per-bug breakdown referenced in the paper.
+
+### RQ4 — ablation (Table 7)
+
+`experiments/rq4_ablation/results/`
+- `sf/{pytorch,tensorflow,oneflow}/` — full SemanticFuzz baseline legs.
+- `sf-direct/<library>/` — SF w/o recomposition.
+- `sf-no_boundary/<library>/` — SF w/o boundary mutation.
+
+Each `result.json` records the run configuration, covered lines/statements,
+program counts, per-stage timings, and LLM token usage; `coverage_series.csv`
+is the coverage trajectory.
+
+`experiments/rq4_ablation/llm_ablation/` holds the direct-LLM comparison legs
+(GLM-5.3-flash backend), with `llm_abl_model.json` recording the exact model
+and generation settings.
+
+`experiments/rq4_ablation/code/` contains the orchestrator
+(`run_sf_ablation_full.py`) and collectors (`collect_ablation.py`,
+`collect_rq4.py`) plus the archived run logs.
+
+The three ablation arms reuse the same API lists and the same upstream
+semantic artifacts (help, extract, decompose, combos, partition, seeds) as
+the baseline; only the ablated component differs. This is enforced by the
+orchestrator, which pre-populates each arm from the baseline leg.
+
+## Reproduction
+
+Environment used for all experiments:
+
+- Ubuntu 22.04, Python 3.10 (pipeline) and Python 3.9 virtualenvs for the
+  PyTorch 2.4.0 / TensorFlow 2.17.0 coverage runs;
+- CPU AMD EPYC 7282, 128 GB RAM, one NVIDIA A800 (50 GB);
+- coverage.py 7.x; random seed 42; LLM temperature 0;
+- LLM: Qwen3-80B served through an OpenAI-compatible endpoint (the paper also
+  evaluates DeepSeek-v4-flash and GLM-5.3-flash; endpoint URLs, keys and
+  machine-specific paths in the scripts are placeholders and must be set
+  locally).
+
+Typical invocation (paths in `r2core/config.py` and in the scripts point to
+the original machine and must be adjusted):
+
+```
+python r2.py run  --method sf --lib pytorch --tag full
+python r2.py leg  --method dfuzz --lib tensorflow --tag full
+python r2.py all  --methods sf,freefuzz,titanfuzz,dfuzz,mirrorfuzz --lib pytorch
+python scripts/run_sf_ablation_full.py --dry-run        # RQ4 orchestration
+python scripts/collect_rq4.py                           # RQ4 summary tables
+```
+
+Aggregate coverage with `coverage.py` exactly as in `r2core/covrunner.py`;
+the reported percentage is covered statements over the library package's
+total statements (274,742 for PyTorch 2.4.0 and 284,790 for TensorFlow
+2.17.0).
+
+## Notes
+
+- RQ1 per-method totals used in the camera-ready table are recorded in
+  `experiments/rq1_coverage/figures/make_figs.py`.
+- OneFlow APIs are 904 in the RQ2 table (842 with complete extraction
+  records); the RQ4 OneFlow legs plan 907 APIs (the extraction-filtered set).
+- API keys and machine-specific absolute paths have been redacted or replaced
+  with placeholders. All experiments are CPU/GPU-deterministic at temperature
+  0 except where noted in the paper.
