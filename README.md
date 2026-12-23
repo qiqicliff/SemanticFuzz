@@ -1,7 +1,6 @@
 # SemanticFuzz — Supplementary Material
 
-This package accompanies the submission *Semantics-Guided Fuzzing: Enhancing
-Deep Learning Library Testing with Large Language Models*. It contains the
+It contains the
 SemanticFuzz implementation, the scripts used to run every experiment, and the
 intermediate and final data behind each table and figure in the evaluation.
 
