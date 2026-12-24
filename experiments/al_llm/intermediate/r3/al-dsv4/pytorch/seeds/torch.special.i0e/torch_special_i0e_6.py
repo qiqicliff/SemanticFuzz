@@ -1,0 +1,11 @@
+import torch
+input_float32 = torch.tensor([0.0, 0.5, 1.0, 2.0], dtype=torch.float32)
+input_float64 = input_float32.double()
+result32 = torch.special.i0e(input_float32)
+result64 = torch.special.i0e(input_float64)
+print("Float32:", result32)
+print("Float64:", result64)
+print("Dtypes:", result32.dtype, result64.dtype)
+print("Close:", torch.allclose(result32.double(), result64, rtol=1e-6))
+print("Max abs diff:", torch.max(torch.abs(result32.double() - result64)))
+print("Input dtype:", input_float32.dtype, input_float64.dtype)

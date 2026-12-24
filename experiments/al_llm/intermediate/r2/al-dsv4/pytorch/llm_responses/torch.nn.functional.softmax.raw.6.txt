@@ -1,0 +1,47 @@
+import torch
+import torch.nn.functional as F
+x = torch.tensor([[1.0, 2.0, 3.0], [2.0, 3.0, 4.0]])
+dim = 1
+y = F.softmax(x, dim=dim)
+print("input:")
+print(x)
+print("output:")
+print(y)
+print("sums:", y.sum(dim=dim))
+print("shape:", y.shape)
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.functional as F
+x = torch.tensor([[[1.0, 2.0], [3.0, 4.0]], [[5.0, 6.0], [7.0, 8.0]]])
+dim = 2
+y = F.softmax(x, dim=dim)
+print("input:")
+print(x)
+print("output:")
+print(y)
+print("sums:", y.sum(dim=dim))
+print("shape:", y.shape)
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.functional as F
+x = torch.tensor([[1.0, 2.0, 3.0], [2.0, 3.0, 4.0]])
+dim = 0
+y = F.softmax(x, dim=dim)
+print("input:")
+print(x)
+print("output:")
+print(y)
+print("column sums:", y.sum(dim=dim))
+print("shape:", y.shape)
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.functional as F
+x = torch.tensor([[1, 2, 3], [2, 3, 4]])
+dtype = torch.float64
+y = F.softmax(x, dim=1, dtype=dtype)
+print("input:")
+print(x)
+print("output:")
+print(y)
+print("dtype:", y.dtype)
+print("sums:", y.sum(dim=1))

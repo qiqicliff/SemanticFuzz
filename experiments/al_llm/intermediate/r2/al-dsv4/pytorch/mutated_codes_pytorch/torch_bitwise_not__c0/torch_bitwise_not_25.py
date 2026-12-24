@@ -1,0 +1,16 @@
+import torch
+input_tensor = torch.tensor([[0, 1], [-1, 2]], dtype=torch.int64)
+print("Input shape:", input_tensor.shape)
+print("Input dtype:", input_tensor.dtype)
+result = torch.bitwise_not(input_tensor)
+print("Result:")
+print(result)
+print("Result dtype:", result.dtype)
+expected = ~input_tensor
+print("Expected (using ~):")
+print(expected)
+print("Matches:", torch.equal(result, expected))
+print("Bitwise not of zeros:", torch.bitwise_not(torch.zeros(2, dtype=torch.int64)))
+print("Bitwise not of ones:", torch.bitwise_not(torch.ones(2, dtype=torch.int64)))
+print("Test completed.")
+print("All good")

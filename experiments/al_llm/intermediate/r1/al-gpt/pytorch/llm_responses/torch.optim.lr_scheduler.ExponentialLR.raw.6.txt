@@ -1,0 +1,68 @@
+import torch
+import torch.optim as optim
+model = torch.nn.Linear(2, 1)
+optimizer = optim.SGD(model.parameters(), lr=0.1)
+scheduler = torch.optim.lr_scheduler.ExponentialLR(optimizer, gamma=0.9, verbose=False, last_epoch=-1)
+initial_lr = optimizer.param_groups[0]["lr"]
+assert abs(initial_lr - 0.1) < 1e-12
+assert abs(optimizer.param_groups[0]["initial_lr"] - 0.1) < 1e-12
+optimizer.zero_grad()
+loss = model(torch.ones(1, 2)).sum()
+loss.backward()
+optimizer.step()
+scheduler.step()
+assert abs(optimizer.param_groups[0]["lr"] - 0.09) < 1e-12
+assert abs(scheduler.base_lrs[0] - 0.1) < 1e-12
+print("initial learning rate and exponential decay verified")
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.optim as optim
+model = torch.nn.Linear(2, 1)
+optimizer = optim.SGD([{"params": [model.weight], "lr": 0.2}, {"params": [model.bias], "lr": 0.05}], lr=0.1)
+scheduler = torch.optim.lr_scheduler.ExponentialLR(optimizer, gamma=0.5, verbose=False, last_epoch=-1)
+rates = [group["lr"] for group in optimizer.param_groups]
+assert rates == [0.2, 0.05]
+assert scheduler.base_lrs == [0.2, 0.05]
+optimizer.zero_grad()
+model(torch.ones(1, 2)).sum().backward()
+optimizer.step()
+scheduler.step()
+rates = [group["lr"] for group in optimizer.param_groups]
+assert all(abs(actual - expected) < 1e-12 for actual, expected in zip(rates, [0.1, 0.025]))
+assert scheduler.gamma == 0.5
+print("multiple parameter-group rates verified")
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.optim as optim
+model = torch.nn.Sequential(torch.nn.Linear(2, 4), torch.nn.ReLU(), torch.nn.Linear(4, 1))
+optimizer = optim.Adam(model.parameters(), lr=0.03)
+scheduler = torch.optim.lr_scheduler.ExponentialLR(optimizer, gamma=0.8, verbose=False, last_epoch=-1)
+initial_lr = optimizer.param_groups[0]["lr"]
+assert abs(initial_lr - 0.03) < 1e-12
+assert abs(optimizer.param_groups[0]["initial_lr"] - 0.03) < 1e-12
+inputs = torch.ones(3, 2)
+optimizer.zero_grad()
+model(inputs).square().mean().backward()
+optimizer.step()
+scheduler.step()
+assert abs(optimizer.param_groups[0]["lr"] - 0.024) < 1e-12
+assert scheduler.gamma == 0.8
+print("Adam scheduler initialization and decay verified")
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.optim as optim
+model = torch.nn.Linear(3, 1)
+optimizer = optim.SGD(model.parameters(), lr=0.04, momentum=0.9)
+scheduler = torch.optim.lr_scheduler.ExponentialLR(optimizer, gamma=0.95, verbose=False, last_epoch=-1)
+assert abs(optimizer.param_groups[0]["lr"] - 0.04) < 1e-12
+assert abs(scheduler.base_lrs[0] - 0.04) < 1e-12
+optimizer.zero_grad()
+inputs = torch.tensor([[1.0, 2.0, 3.0], [2.0, 1.0, 0.0]])
+targets = torch.tensor([[1.0], [0.0]])
+loss = torch.nn.functional.mse_loss(model(inputs), targets)
+loss.backward()
+optimizer.step()
+scheduler.step()
+assert abs(optimizer.param_groups[0]["lr"] - 0.038) < 1e-12
+assert scheduler.gamma == 0.95
+print("momentum SGD scheduler behavior verified")

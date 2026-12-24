@@ -1,0 +1,15 @@
+timestamp,elapsed_s,tested_samples,apis_done,phase,covered_lines,num_statements,coverage_pct,coverage_source,tokens_total,final
+2026-12-23 21:40:52,0.7,0,,sf_worker,0,,,none,0,False
+2026-12-23 21:41:22,31.0,8,8,extract,0,,,none,33011,False
+2026-12-23 21:41:52,61.2,0,,mutate,0,,,none,83882,False
+2026-12-23 21:42:23,91.6,0,,mutate,35761,,,quick,93845,False
+2026-12-23 21:42:53,122.4,0,,mutate,35815,,,quick,93845,False
+2026-12-23 21:43:24,153.3,0,,mutate,35857,,,quick,119104,False
+2026-12-23 21:43:55,184.0,0,,mutate,36177,,,quick,119104,False
+2026-12-23 21:44:26,215.1,0,,mutate,36183,,,quick,119104,False
+2026-12-23 21:44:57,245.8,0,,mutate,36207,,,quick,119104,False
+2026-12-23 21:45:28,276.7,0,,mutate,82765,,,quick,119104,False
+2026-12-23 21:45:59,308.2,0,,mutate,82765,,,quick,119104,False
+2026-12-23 21:46:30,338.9,0,,mutate,82765,,,quick,119104,False
+2026-12-23 21:47:00,369.1,269,,mutate,82765,,,quick,119104,False
+2026-12-23 21:47:28,397.3,269,,mutate,51782,274742,18.85,exact,119104,True

@@ -1,0 +1,16 @@
+import torch
+input_tensor = torch.tensor([[1, 2], [3, 4]], dtype=torch.int64)
+expected = torch.tensor([[-2, -3], [-4, -5]], dtype=torch.int64)
+result = torch.empty_like(input_tensor)
+torch.bitwise_not(input_tensor, out=result)
+print("input:", input_tensor)
+print("expected:", expected)
+print("result:", result)
+print("dtype:", result.dtype)
+assert result.dtype == torch.int64
+assert torch.equal(result, expected)
+assert torch.equal(torch.bitwise_not(input_tensor, out=result), expected)
+print("out parameter test passed")
+result_again = torch.bitwise_not(input_tensor)
+assert torch.equal(result_again, expected)
+print("done")

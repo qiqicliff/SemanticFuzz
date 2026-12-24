@@ -1,0 +1,125 @@
+import torch
+
+x = torch.randn(3, 3, requires_grad=True)
+y = x ** 2
+z = y.sum()
+torch.autograd.grad_mode.set_multithreading_enabled(True)
+z.backward()
+assert x.grad is not None
+assert x.grad.shape == x.shape
+assert torch.allclose(x.grad, 2 * x.detach())
+torch.autograd.grad_mode.set_multithreading_enabled(False)
+x.grad = None
+(x ** 3).sum().backward()
+assert x.grad is not None
+assert torch.allclose(x.grad, 3 * x.detach() ** 2)
+assert torch.isfinite(x.grad).all()
+print("multithreaded and single-threaded backward passed")
+torch.autograd.grad_mode.set_multithreading_enabled(True)
+assert x.grad is not None
+print(x.grad.norm().item())
+torch.autograd.grad_mode.set_multithreading_enabled(False)
+assert x.grad.shape == (3, 3)
+assert z.ndim == 0
+print("gradient shape:", tuple(x.grad.shape))
+print("gradient norm:", x.grad.norm().item())
+assert z.item() >= 0
+print("scalar output:", z.item())
+torch.autograd.grad_mode.set_multithreading_enabled(True)
+print("backward modes exercised")
+
+=====PROGRAM-BOUNDARY=====
+import torch
+
+torch.manual_seed(7)
+x = torch.randn(4, 2, requires_grad=True)
+weights = torch.arange(1, 9, dtype=torch.float32).reshape(4, 2)
+output = (x.sin() * weights).sum()
+torch.autograd.grad_mode.set_multithreading_enabled(False)
+output.backward()
+expected = weights * x.detach().cos()
+assert torch.allclose(x.grad, expected)
+assert torch.isfinite(x.grad).all()
+torch.autograd.grad_mode.set_multithreading_enabled(True)
+x.grad = None
+output = (x.exp() / 3).sum()
+output.backward()
+expected = x.detach().exp() / 3
+assert torch.allclose(x.grad, expected)
+assert x.grad.shape == x.shape
+torch.autograd.grad_mode.set_multithreading_enabled(False)
+assert output.ndim == 0
+print("weighted sine gradient verified")
+print("exponential gradient verified")
+print("gradient sum:", x.grad.sum().item())
+print("gradient mean:", x.grad.mean().item())
+torch.autograd.grad_mode.set_multithreading_enabled(True)
+assert torch.isfinite(x.grad).all()
+print("threading mode toggled successfully")
+print("input shape:", tuple(x.shape))
+print("output:", output.item())
+print("checks complete")
+
+=====PROGRAM-BOUNDARY=====
+import torch
+
+torch.manual_seed(11)
+a = torch.randn(3, 3, requires_grad=True)
+b = torch.randn(3, 3, requires_grad=True)
+torch.autograd.grad_mode.set_multithreading_enabled(True)
+loss = (a @ b).square().mean()
+grad_a, grad_b = torch.autograd.grad(loss, (a, b))
+assert grad_a.shape == a.shape
+assert grad_b.shape == b.shape
+assert torch.isfinite(grad_a).all()
+assert torch.isfinite(grad_b).all()
+torch.autograd.grad_mode.set_multithreading_enabled(False)
+combined = (a @ b).sum()
+combined.backward()
+assert a.grad is not None
+assert b.grad is not None
+assert a.grad.shape == a.shape
+assert b.grad.shape == b.shape
+print("autograd.grad outputs:", grad_a.norm().item(), grad_b.norm().item())
+print("backward gradients:", a.grad.norm().item(), b.grad.norm().item())
+assert loss.ndim == 0
+assert combined.ndim == 0
+torch.autograd.grad_mode.set_multithreading_enabled(True)
+assert torch.isfinite(a.grad).all()
+assert torch.isfinite(b.grad).all()
+print("matrix product gradients verified")
+print("loss:", loss.item())
+print("combined:", combined.item())
+
+=====PROGRAM-BOUNDARY=====
+import torch
+
+torch.manual_seed(23)
+x = torch.randn(5, requires_grad=True)
+torch.autograd.grad_mode.set_multithreading_enabled(False)
+with torch.autograd.grad_mode.set_multithreading_enabled(True):
+    first = (x ** 2).sum()
+    first.backward()
+assert torch.allclose(x.grad, 2 * x.detach())
+assert torch.isfinite(x.grad).all()
+x.grad = None
+torch.autograd.grad_mode.set_multithreading_enabled(False)
+second = torch.relu(x).sum()
+second.backward()
+expected = (x.detach() > 0).to(x.dtype)
+assert torch.allclose(x.grad, expected)
+assert second.ndim == 0
+torch.autograd.grad_mode.set_multithreading_enabled(True)
+assert x.grad.shape == x.shape
+print("squared gradient:", x.grad.tolist())
+x.grad = None
+third = (x.tanh() * 2).sum()
+third.backward()
+expected = 2 * (1 - x.detach().tanh() ** 2)
+assert torch.allclose(x.grad, expected)
+print("tanh gradient:", x.grad.tolist())
+assert torch.isfinite(x.grad).all()
+print("context and direct toggles verified")
+print("final output:", third.item())
+torch.autograd.grad_mode.set_multithreading_enabled(False)
+print("all gradient checks passed")

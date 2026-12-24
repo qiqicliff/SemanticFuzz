@@ -1,0 +1,95 @@
+import torch
+
+x = torch.tensor([1.0, 2.0, 3.0])
+y = torch.tensor([2.0, 3.0, 4.0])
+result = torch.logaddexp(x, y)
+print("result:", result)
+expected = torch.log(torch.exp(x) + torch.exp(y))
+print("matches:", torch.allclose(result, expected))
+print("shape:", result.shape)
+
+small_x = torch.tensor([-50.0, -60.0])
+small_y = torch.tensor([-50.0, -60.0])
+small_result = torch.logaddexp(small_x, small_y)
+print("small:", small_result)
+manual_small = torch.log(torch.exp(small_x) + torch.exp(small_y))
+print("small matches:", torch.allclose(small_result, manual_small))
+
+a = torch.tensor([[1.0, 2.0], [3.0, 4.0]])
+b = torch.tensor([1.0, 2.0])
+broadcast_result = torch.logaddexp(a, b)
+print("broadcast:", broadcast_result)
+print("broadcast shape:", broadcast_result.shape)
+assert result.shape == (3,)
+=====PROGRAM-BOUNDARY=====
+import torch
+
+x = torch.tensor([0.0, 0.5, 1.0])
+y = torch.tensor([0.0, -0.5, -1.0])
+out = torch.empty(3)
+torch.logaddexp(x, y, out=out)
+print(out)
+expected = torch.logaddexp(x, y)
+print(torch.equal(out, expected))
+print(out.dtype)
+
+z = torch.tensor(2.0)
+w = torch.tensor(3.0)
+scalar_result = torch.logaddexp(z, w)
+print(scalar_result)
+print(scalar_result.shape)
+
+m = torch.tensor([[1.0, 2.0], [3.0, 4.0]])
+n = torch.tensor([[0.0, 0.0], [0.0, 0.0]])
+result2 = torch.logaddexp(m, n)
+print(result2)
+assert result2.shape == (2, 2)
+print("done")
+=====PROGRAM-BOUNDARY=====
+import torch
+
+log_p = torch.tensor([-float('inf'), -1.0, -0.5])
+log_q = torch.tensor([-2.0, -float('inf'), -0.5])
+result = torch.logaddexp(log_p, log_q)
+print(result)
+expected = torch.log(torch.exp(log_p) + torch.exp(log_q))
+print(torch.allclose(result, expected, equal_nan=True))
+
+log_a = torch.tensor([-1000.0, -1000.0])
+log_b = torch.tensor([-1000.0, -1000.0])
+sum_log = torch.logaddexp(log_a, log_b)
+print(sum_log)
+print(sum_log.dtype)
+
+x1 = torch.randn(4, dtype=torch.float64)
+y1 = torch.randn(4, dtype=torch.float64)
+r1 = torch.logaddexp(x1, y1)
+r2 = torch.log(torch.exp(x1) + torch.exp(y1))
+print(torch.max(torch.abs(r1 - r2)))
+
+assert r1.shape == (4,)
+print("all good")
+=====PROGRAM-BOUNDARY=====
+import torch
+
+x = torch.tensor([[1.0, 2.0], [3.0, 4.0]], requires_grad=True)
+y = torch.tensor([0.5, 1.5])
+result = torch.logaddexp(x, y)
+print(result)
+loss = result.sum()
+loss.backward()
+print(x.grad)
+print(y.grad)
+
+out = torch.empty(2, 2)
+torch.logaddexp(x.detach(), y.detach(), out=out)
+print(out)
+print(torch.allclose(out, result.detach()))
+
+a = torch.tensor([-float('inf'), 0.0])
+b = torch.tensor([0.0, -float('inf')])
+r = torch.logaddexp(a, b)
+print(r)
+assert torch.equal(r, torch.tensor([0.0, 0.0]))
+
+print("backward ok")

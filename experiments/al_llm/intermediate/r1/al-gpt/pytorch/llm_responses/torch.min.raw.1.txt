@@ -1,0 +1,59 @@
+import torch
+x = torch.tensor([3.0, 1.0, 4.0, 2.0], requires_grad=True)
+result = torch.min(x)
+assert result.shape == torch.Size([])
+assert result.item() == 1.0
+result.backward()
+expected = torch.tensor([0.0, 1.0, 0.0, 0.0])
+assert torch.equal(x.grad, expected)
+matrix = torch.tensor([[5.0, 2.0], [7.0, 3.0]])
+assert torch.min(matrix).item() == 2.0
+values = torch.min(matrix, dim=1, keepdim=True).values
+assert values.shape == (2, 1)
+assert torch.equal(values.flatten(), torch.tensor([2.0, 3.0]))
+print(result.item(), values.tolist())
+=====PROGRAM-BOUNDARY=====
+import torch
+x = torch.tensor([2.0, -1.0, -1.0, 4.0], requires_grad=True)
+minimum = torch.min(x)
+assert minimum.item() == -1.0
+minimum.backward(torch.tensor(2.0))
+expected = torch.tensor([0.0, 1.0, 1.0, 0.0])
+assert torch.allclose(x.grad, expected)
+assert torch.isclose(x.grad.sum(), torch.tensor(2.0))
+assert torch.count_nonzero(x.grad).item() == 2
+y = torch.min(torch.tensor([0.0, -3.0, 8.0]))
+assert y.shape == torch.Size([])
+assert y.item() == -3.0
+print(minimum.item(), x.grad.tolist())
+print(y.item())
+=====PROGRAM-BOUNDARY=====
+import torch
+x = torch.tensor([[6.0, 2.0, 5.0], [4.0, 7.0, 1.0]], requires_grad=True)
+result = torch.min(x)
+assert result.item() == 1.0
+assert result.ndim == 0
+result.backward()
+expected = torch.tensor([[0.0, 0.0, 0.0], [0.0, 0.0, 1.0]])
+assert torch.equal(x.grad, expected)
+transposed = torch.tensor([[6.0, 2.0, 5.0], [4.0, 7.0, 1.0]]).t()
+assert not transposed.is_contiguous()
+assert torch.min(transposed).item() == 1.0
+row_min = torch.min(transposed, dim=0, keepdim=True).values
+assert row_min.shape == (1, 2)
+print(result.item(), row_min.tolist())
+=====PROGRAM-BOUNDARY=====
+import torch
+x = torch.tensor([4.0, -2.0, 9.0, -2.0, 5.0], dtype=torch.float64, requires_grad=True)
+result = torch.min(x)
+assert result.dtype == torch.float64
+assert result.item() == -2.0
+result.backward()
+expected = torch.tensor([0.0, 0.5, 0.0, 0.5, 0.0], dtype=torch.float64)
+assert torch.equal(x.grad, expected)
+batched = torch.tensor([[8.0, 3.0, 6.0], [2.0, 7.0, 4.0]])
+flattened_min = torch.min(batched.reshape(-1))
+assert flattened_min.item() == 2.0
+assert torch.min(batched).item() == 2.0
+assert torch.min(batched, dim=1).values.tolist() == [3.0, 2.0]
+print(result.item(), x.grad.tolist())

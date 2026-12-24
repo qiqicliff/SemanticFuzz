@@ -1,0 +1,18 @@
+{
+  "apis": [
+    "torch.bitwise_not",
+    "torch.nn.utils.clip_grad_value_",
+    "torch.distributions.transforms.ExpTransform",
+    "torch.fake_quantize_per_channel_affine",
+    "torch.ao.quantization.observer.get_observer_state_dict",
+    "torch.nanmean",
+    "torch.autograd.grad_mode.set_multithreading_enabled",
+    "torch.nn.functional.softmax",
+    "torch.var",
+    "torch.var_mean"
+  ],
+  "n": 1992,
+  "lib": "pytorch",
+  "path": "/home/zhourongkui/work/2026/SF/sf3/r2/datasets/pytorch_apis.jsonl",
+  "sha256": "cbbbaa2764660f9cef1b1b0b57b52488b21e86329e22e8a96e4c28dd0f292bc9"
+}

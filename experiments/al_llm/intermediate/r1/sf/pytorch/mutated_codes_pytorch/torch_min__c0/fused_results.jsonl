@@ -1,0 +1,85 @@
+{"case": 0, "status": "success", "elapsed": 7.97, "detail": ""}
+{"case": 1, "status": "success", "elapsed": 0.824, "detail": ""}
+{"case": 2, "status": "success", "elapsed": 0.869, "detail": ""}
+{"case": 3, "status": "success", "elapsed": 1.472, "detail": ""}
+{"case": 4, "status": "success", "elapsed": 0.906, "detail": ""}
+{"case": 5, "status": "success", "elapsed": 0.845, "detail": ""}
+{"case": 6, "status": "success", "elapsed": 4.29, "detail": ""}
+{"case": 7, "status": "exception", "elapsed": 0.646, "detail": "AssertionError: "}
+{"case": 8, "status": "exception", "elapsed": 0.663, "detail": "AssertionError: "}
+{"case": 9, "status": "success", "elapsed": 0.843, "detail": ""}
+{"case": 10, "status": "success", "elapsed": 1.214, "detail": ""}
+{"case": 11, "status": "exception", "elapsed": 0.636, "detail": "RuntimeError: element 0 of tensors does not require grad and does not have a grad_fn"}
+{"case": 12, "status": "success", "elapsed": 0.841, "detail": ""}
+{"case": 13, "status": "success", "elapsed": 0.876, "detail": ""}
+{"case": 14, "status": "success", "elapsed": 1.982, "detail": ""}
+{"case": 15, "status": "success", "elapsed": 0.848, "detail": ""}
+{"case": 16, "status": "success", "elapsed": 0.675, "detail": ""}
+{"case": 17, "status": "success", "elapsed": 0.828, "detail": ""}
+{"case": 18, "status": "success", "elapsed": 0.738, "detail": ""}
+{"case": 19, "status": "success", "elapsed": 0.651, "detail": ""}
+{"case": 20, "status": "success", "elapsed": 0.787, "detail": ""}
+{"case": 4, "status": "success", "elapsed": 0.806, "detail": ""}
+{"case": 5, "status": "success", "elapsed": 0.861, "detail": ""}
+{"case": 6, "status": "success", "elapsed": 4.259, "detail": ""}
+{"case": 7, "status": "exception", "elapsed": 0.649, "detail": "AssertionError: "}
+{"case": 8, "status": "exception", "elapsed": 0.66, "detail": "AssertionError: "}
+{"case": 9, "status": "success", "elapsed": 0.845, "detail": ""}
+{"case": 10, "status": "success", "elapsed": 0.832, "detail": ""}
+{"case": 11, "status": "exception", "elapsed": 0.67, "detail": "RuntimeError: element 0 of tensors does not require grad and does not have a grad_fn"}
+{"case": 12, "status": "success", "elapsed": 0.878, "detail": ""}
+{"case": 13, "status": "success", "elapsed": 0.876, "detail": ""}
+{"case": 21, "status": "exception", "elapsed": 0.668, "detail": "RuntimeError: Only Tensors of floating point and complex dtype can require gradients"}
+{"case": 22, "status": "exception", "elapsed": 0.626, "detail": "RuntimeError: Only Tensors of floating point and complex dtype can require gradients"}
+{"case": 23, "status": "exception", "elapsed": 0.647, "detail": "RuntimeError: element 0 of tensors does not require grad and does not have a grad_fn"}
+{"case": 24, "status": "exception", "elapsed": 0.642, "detail": "IndexError: Dimension out of range (expected to be in range of [-1, 0], but got 1024)"}
+{"case": 4, "status": "success", "elapsed": 0.841, "detail": ""}
+{"case": 5, "status": "success", "elapsed": 0.284, "detail": ""}
+{"case": 6, "status": "success", "elapsed": 4.129, "detail": ""}
+{"case": 7, "status": "exception", "elapsed": 0.289, "detail": "AssertionError: "}
+{"case": 8, "status": "exception", "elapsed": 0.289, "detail": "AssertionError: "}
+{"case": 9, "status": "success", "elapsed": 0.296, "detail": ""}
+{"case": 10, "status": "exception", "elapsed": 0.291, "detail": "AssertionError: "}
+{"case": 11, "status": "exception", "elapsed": 0.292, "detail": "AssertionError: "}
+{"case": 12, "status": "exception", "elapsed": 0.288, "detail": "AssertionError: "}
+{"case": 13, "status": "exception", "elapsed": 0.284, "detail": "AssertionError: "}
+{"case": 14, "status": "exception", "elapsed": 0.96, "detail": "AssertionError: "}
+{"case": 15, "status": "exception", "elapsed": 0.291, "detail": "AssertionError: "}
+{"case": 16, "status": "exception", "elapsed": 0.38, "detail": "AssertionError: "}
+{"case": 17, "status": "exception", "elapsed": 0.293, "detail": "AssertionError: "}
+{"case": 18, "status": "exception", "elapsed": 0.29, "detail": "AssertionError: "}
+{"case": 19, "status": "success", "elapsed": 0.294, "detail": ""}
+{"case": 20, "status": "exception", "elapsed": 0.289, "detail": "AssertionError: "}
+{"case": 0, "status": "exception", "elapsed": 0.286, "detail": "AssertionError: "}
+{"case": 1, "status": "exception", "elapsed": 0.282, "detail": "AssertionError: "}
+{"case": 2, "status": "exception", "elapsed": 0.285, "detail": "AssertionError: "}
+{"case": 3, "status": "success", "elapsed": 0.289, "detail": ""}
+{"case": 21, "status": "exception", "elapsed": 0.286, "detail": "RuntimeError: Only Tensors of floating point and complex dtype can require gradients"}
+{"case": 22, "status": "exception", "elapsed": 0.295, "detail": "RuntimeError: Only Tensors of floating point and complex dtype can require gradients"}
+{"case": 23, "status": "exception", "elapsed": 0.287, "detail": "AssertionError: "}
+{"case": 24, "status": "exception", "elapsed": 0.288, "detail": "IndexError: Dimension out of range (expected to be in range of [-1, 0], but got 1024)"}
+{"case": 4, "status": "success", "elapsed": 1.669, "detail": ""}
+{"case": 5, "status": "success", "elapsed": 0.286, "detail": ""}
+{"case": 6, "status": "success", "elapsed": 4.241, "detail": ""}
+{"case": 7, "status": "exception", "elapsed": 0.285, "detail": "AssertionError: "}
+{"case": 8, "status": "exception", "elapsed": 0.283, "detail": "AssertionError: "}
+{"case": 9, "status": "success", "elapsed": 0.288, "detail": ""}
+{"case": 10, "status": "exception", "elapsed": 0.283, "detail": "AssertionError: "}
+{"case": 11, "status": "exception", "elapsed": 0.334, "detail": "AssertionError: "}
+{"case": 12, "status": "exception", "elapsed": 0.284, "detail": "AssertionError: "}
+{"case": 13, "status": "exception", "elapsed": 0.286, "detail": "AssertionError: "}
+{"case": 14, "status": "exception", "elapsed": 0.864, "detail": "AssertionError: "}
+{"case": 15, "status": "exception", "elapsed": 0.286, "detail": "AssertionError: "}
+{"case": 16, "status": "exception", "elapsed": 0.687, "detail": "AssertionError: "}
+{"case": 17, "status": "exception", "elapsed": 0.284, "detail": "AssertionError: "}
+{"case": 18, "status": "exception", "elapsed": 0.303, "detail": "AssertionError: "}
+{"case": 19, "status": "success", "elapsed": 0.285, "detail": ""}
+{"case": 20, "status": "exception", "elapsed": 0.287, "detail": "AssertionError: "}
+{"case": 0, "status": "exception", "elapsed": 0.312, "detail": "AssertionError: "}
+{"case": 1, "status": "exception", "elapsed": 0.285, "detail": "AssertionError: "}
+{"case": 2, "status": "exception", "elapsed": 0.282, "detail": "AssertionError: "}
+{"case": 3, "status": "success", "elapsed": 0.281, "detail": ""}
+{"case": 21, "status": "exception", "elapsed": 0.33, "detail": "RuntimeError: Only Tensors of floating point and complex dtype can require gradients"}
+{"case": 22, "status": "exception", "elapsed": 0.283, "detail": "RuntimeError: Only Tensors of floating point and complex dtype can require gradients"}
+{"case": 23, "status": "exception", "elapsed": 0.285, "detail": "AssertionError: "}
+{"case": 24, "status": "exception", "elapsed": 0.812, "detail": "IndexError: Dimension out of range (expected to be in range of [-1, 0], but got 1024)"}

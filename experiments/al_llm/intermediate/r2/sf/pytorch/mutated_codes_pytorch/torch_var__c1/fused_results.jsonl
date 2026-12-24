@@ -1,0 +1,10 @@
+{"case": 0, "status": "success", "elapsed": 0.671, "detail": ""}
+{"case": 1, "status": "exception", "elapsed": 0.655, "detail": "RuntimeError: std and var only support floating point and complex dtypes"}
+{"case": 2, "status": "exception", "elapsed": 0.611, "detail": "RuntimeError: std and var only support floating point and complex dtypes"}
+{"case": 3, "status": "exception", "elapsed": 0.67, "detail": "AssertionError: "}
+{"case": 4, "status": "exception", "elapsed": 0.641, "detail": "AssertionError: "}
+{"case": 0, "status": "success", "elapsed": 0.894, "detail": ""}
+{"case": 1, "status": "exception", "elapsed": 0.395, "detail": "RuntimeError: std and var only support floating point and complex dtypes"}
+{"case": 2, "status": "exception", "elapsed": 0.282, "detail": "RuntimeError: std and var only support floating point and complex dtypes"}
+{"case": 3, "status": "exception", "elapsed": 0.285, "detail": "AssertionError: "}
+{"case": 4, "status": "exception", "elapsed": 0.284, "detail": "AssertionError: "}

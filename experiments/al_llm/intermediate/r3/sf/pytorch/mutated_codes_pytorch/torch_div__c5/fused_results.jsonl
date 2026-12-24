@@ -1,0 +1,10 @@
+{"case": 0, "status": "success", "elapsed": 0.674, "detail": ""}
+{"case": 1, "status": "exception", "elapsed": 0.642, "detail": "AssertionError: "}
+{"case": 2, "status": "exception", "elapsed": 0.644, "detail": "AssertionError: "}
+{"case": 3, "status": "exception", "elapsed": 0.643, "detail": "AssertionError: "}
+{"case": 4, "status": "exception", "elapsed": 0.642, "detail": "RuntimeError: ZeroDivisionError"}
+{"case": 0, "status": "success", "elapsed": 0.611, "detail": ""}
+{"case": 1, "status": "exception", "elapsed": 0.324, "detail": "AssertionError: "}
+{"case": 2, "status": "exception", "elapsed": 0.286, "detail": "AssertionError: "}
+{"case": 3, "status": "exception", "elapsed": 0.285, "detail": "AssertionError: "}
+{"case": 4, "status": "exception", "elapsed": 0.312, "detail": "RuntimeError: ZeroDivisionError"}

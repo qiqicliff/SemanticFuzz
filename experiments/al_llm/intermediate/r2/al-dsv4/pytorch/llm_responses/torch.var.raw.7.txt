@@ -1,0 +1,86 @@
+import torch
+
+input_data = torch.tensor([[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]])
+print("Input shape:", input_data.shape)
+
+result = torch.var(input_data, dim=0, correction=1, keepdim=False)
+print("Variance dim=0 correction=1 keepdim=False:")
+print(result)
+
+keepdim_result = torch.var(input_data, dim=1, correction=1, keepdim=True)
+print("Variance dim=1 keepdim=True:")
+print(keepdim_result)
+print("Keepdim result shape:", keepdim_result.shape)
+
+correction_result = torch.var(input_data, dim=0, correction=0, keepdim=False)
+print("Variance correction=0:")
+print(correction_result)
+
+out_tensor = torch.empty(2)
+torch.var(input_data, dim=1, correction=1, keepdim=False, out=out_tensor)
+print("Out tensor result:")
+print(out_tensor)
+=====PROGRAM-BOUNDARY=====
+import torch
+
+a = torch.tensor([[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]])
+b = torch.tensor([[0.5, 1.5, 2.5], [3.5, 4.5, 5.5]])
+
+for dim in (0, 1):
+    for keepdim in (False, True):
+        res = torch.var(a, dim=dim, correction=1, keepdim=keepdim)
+        print("a dim", dim, "keepdim", keepdim, "shape", res.shape)
+        print(res)
+
+res0 = torch.var(b, dim=0, correction=0, keepdim=False)
+print("b correction=0 dim=0:")
+print(res0)
+
+out = torch.empty(3)
+torch.var(b, dim=0, correction=1, keepdim=False, out=out)
+print("out:", out)
+=====PROGRAM-BOUNDARY=====
+import torch
+
+x = torch.tensor([[1.0, 2.0, 3.0], [4.0, 5.0, 6.0], [7.0, 8.0, 9.0]])
+print("Input:")
+print(x)
+
+for correction in (0, 1):
+    result = torch.var(x, dim=0, correction=correction, keepdim=False)
+    print("correction", correction, "dim 0:")
+    print(result)
+
+keepdim_result = torch.var(x, dim=1, correction=1, keepdim=True)
+print("keepdim True dim 1:")
+print(keepdim_result)
+print("Shape:", keepdim_result.shape)
+
+out = torch.empty(3)
+torch.var(x, dim=0, correction=1, keepdim=False, out=out)
+print("out result:")
+print(out)
+=====PROGRAM-BOUNDARY=====
+import torch
+
+input_data = torch.tensor([[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]])
+print("Original tensor:")
+print(input_data)
+
+def compute_variance(t, dim, correction, keepdim):
+    return torch.var(t, dim=dim, correction=correction, keepdim=keepdim)
+
+result1 = compute_variance(input_data, 0, 1, False)
+print("Result 1:")
+print(result1)
+
+result2 = compute_variance(input_data, 1, 0, True)
+print("Result 2:")
+print(result2)
+
+out = torch.empty(2)
+torch.var(input_data, dim=1, correction=1, keepdim=False, out=out)
+print("Out result:")
+print(out)
+
+print("Done")

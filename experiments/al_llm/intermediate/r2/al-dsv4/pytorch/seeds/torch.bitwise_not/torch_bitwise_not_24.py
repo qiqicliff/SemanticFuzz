@@ -1,0 +1,16 @@
+import torch
+input_tensor = torch.tensor([1, -2, 3, 0], dtype=torch.int32)
+print("Input:")
+print(input_tensor)
+out = torch.empty_like(input_tensor)
+result = torch.bitwise_not(input_tensor, out=out)
+print("Result:")
+print(result)
+print("Out tensor:")
+print(out)
+print("Same object:", result is out)
+expected = -input_tensor - 1
+print("Expected:", expected)
+print("Equal:", torch.equal(out, expected))
+print("Test passed.")
+print("All checks done")

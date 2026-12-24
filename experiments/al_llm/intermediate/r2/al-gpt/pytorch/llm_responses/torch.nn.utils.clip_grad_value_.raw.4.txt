@@ -1,0 +1,58 @@
+import torch
+param = torch.nn.Parameter(torch.zeros(3, 3))
+param.grad = torch.tensor([[2.0, -2.0, 0.5], [0.0, 1.5, -0.5], [-3.0, 0.25, 1.0]])
+grad_ref = param.grad
+result = torch.nn.utils.clip_grad_value_([param], 1.0)
+assert result is None
+assert param.grad is grad_ref
+assert torch.all(param.grad.abs() <= 1.0)
+assert param.grad[0, 0].item() == 1.0
+assert param.grad[0, 1].item() == -1.0
+assert param.grad[1, 0].item() == 0.0
+assert param.grad[2, 1].item() == 0.25
+assert param.grad[2, 2].item() == 1.0
+print("single tensor clipping passed")
+=====PROGRAM-BOUNDARY=====
+import torch
+p1 = torch.nn.Parameter(torch.zeros(2))
+p2 = torch.nn.Parameter(torch.zeros(2))
+p1.grad = torch.tensor([-2.0, 0.25])
+p2.grad = torch.tensor([0.75, 3.0])
+refs = (p1.grad, p2.grad)
+torch.nn.utils.clip_grad_value_([p1, p2], clip_value=0.5, foreach=False)
+assert p1.grad is refs[0]
+assert p2.grad is refs[1]
+assert torch.allclose(p1.grad, torch.tensor([-0.5, 0.25]))
+assert torch.allclose(p2.grad, torch.tensor([0.5, 0.5]))
+assert p1.grad.min().item() >= -0.5
+assert p2.grad.max().item() <= 0.5
+print("multiple tensor clipping passed")
+=====PROGRAM-BOUNDARY=====
+import torch
+param = torch.nn.Parameter(torch.zeros(4))
+param.grad = torch.tensor([-0.4, 0.0, 0.3, 0.8])
+original = param.grad.clone()
+grad_object = param.grad
+torch.nn.utils.clip_grad_value_([param], 1.0, foreach=True)
+assert param.grad is grad_object
+assert torch.equal(param.grad, original)
+assert param.grad.min().item() >= -1.0
+assert param.grad.max().item() <= 1.0
+assert param.grad[0].item() == -0.4
+assert param.grad[3].item() == 0.8
+print("in-range gradients unchanged")
+=====PROGRAM-BOUNDARY=====
+import torch
+p1 = torch.nn.Parameter(torch.zeros(3))
+p2 = torch.nn.Parameter(torch.zeros(3))
+p1.grad = torch.tensor([-5.0, 1.5, 0.0])
+p2.grad = None
+grad_ref = p1.grad
+torch.nn.utils.clip_grad_value_([p1, p2], clip_value=2.0)
+assert p1.grad is grad_ref
+assert p2.grad is None
+assert torch.equal(p1.grad, torch.tensor([-2.0, 1.5, 0.0]))
+assert p1.grad[0].item() == -2.0
+assert p1.grad[1].item() == 1.5
+assert p1.grad[2].item() == 0.0
+print("missing gradient handled")

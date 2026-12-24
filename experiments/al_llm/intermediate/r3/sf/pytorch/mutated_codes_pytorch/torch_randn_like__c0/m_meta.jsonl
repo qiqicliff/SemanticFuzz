@@ -1,0 +1,2 @@
+{"file": "m_boundary.py", "api": "torch.randn_like", "strategy": "boundary", "desc": "Mirror boundary 变异"}
+{"file": "m_type.py", "api": "torch.randn_like", "strategy": "type", "desc": "Mirror type 变异"}

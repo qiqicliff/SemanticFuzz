@@ -1,0 +1,90 @@
+import torch
+input_data = torch.tensor([
+    [1.0, float("nan"), 3.0],
+    [4.0, 5.0, float("nan")]
+])
+dim = 1
+keepdim = False
+dtype = torch.float32
+result = torch.nanmean(
+    input_data,
+    dim=dim,
+    keepdim=keepdim,
+    dtype=dtype
+)
+print("input:", input_data)
+print("dim:", dim)
+print("keepdim:", keepdim)
+print("dtype:", dtype)
+print("result:", result)
+print("shape:", result.shape)
+print("nan count:", torch.isnan(result).sum().item())
+=====PROGRAM-BOUNDARY=====
+import torch
+input_data = torch.tensor([
+    [1.0, float("nan"), 3.0],
+    [4.0, 5.0, float("nan")]
+])
+dim = 1
+keepdim = True
+dtype = torch.float64
+result = torch.nanmean(
+    input_data,
+    dim=dim,
+    keepdim=keepdim,
+    dtype=dtype
+)
+print("input:", input_data)
+print("dim:", dim)
+print("keepdim:", keepdim)
+print("dtype:", dtype)
+print("result:", result)
+print("shape:", result.shape)
+print("expected rank:", input_data.dim())
+=====PROGRAM-BOUNDARY=====
+import torch
+input_data = torch.tensor([
+    [[1.0, float("nan")], [3.0, 5.0]],
+    [[float("nan"), 7.0], [9.0, 11.0]]
+])
+dim = (1, 2)
+keepdim = True
+output = torch.empty((2, 1, 1), dtype=torch.float32)
+result = torch.nanmean(
+    input_data,
+    dim=dim,
+    keepdim=keepdim,
+    dtype=torch.float32,
+    out=output
+)
+print("input:", input_data)
+print("dim:", dim)
+print("keepdim:", keepdim)
+print("output:", output)
+print("result is output:", result.data_ptr() == output.data_ptr())
+print("shape:", result.shape)
+print("values:", result.flatten().tolist())
+=====PROGRAM-BOUNDARY=====
+import torch
+input_data = torch.tensor([
+    [float("nan"), float("nan")],
+    [2.0, 6.0],
+    [8.0, float("nan")]
+])
+dim = 0
+keepdim = False
+dtype = torch.float32
+result = torch.nanmean(
+    input_data,
+    dim=dim,
+    keepdim=keepdim,
+    dtype=dtype
+)
+print("input:", input_data)
+print("dim:", dim)
+print("keepdim:", keepdim)
+print("dtype:", dtype)
+print("result:", result)
+print("shape:", result.shape)
+print("first value is nan:", torch.isnan(result[0]).item())
+print("second value:", result[1].item())

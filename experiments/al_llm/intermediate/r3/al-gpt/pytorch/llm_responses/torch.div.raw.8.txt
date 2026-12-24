@@ -1,0 +1,90 @@
+import torch
+a = torch.tensor([4.0, 6.0, 8.0], dtype=torch.float32)
+b = torch.tensor([2.0, 3.0, 4.0], dtype=torch.float32)
+result = torch.div(a, b)
+expected = torch.tensor([2.0, 2.0, 2.0], dtype=torch.float32)
+assert torch.equal(result, expected)
+assert result.dtype == torch.float32
+assert result.shape == a.shape
+assert result.device == a.device
+assert result.data_ptr() != a.data_ptr()
+assert result.data_ptr() != b.data_ptr()
+assert torch.isfinite(result).all()
+assert torch.allclose(result, expected)
+scalar = torch.tensor(2.0, dtype=torch.float32)
+scalar_result = torch.div(torch.tensor(9.0), scalar)
+assert torch.allclose(scalar_result, torch.tensor(4.5))
+assert scalar_result.ndim == 0
+zero = torch.tensor([0.0, 1.0], dtype=torch.float32)
+nonzero = torch.tensor([2.0, 2.0], dtype=torch.float32)
+assert torch.equal(torch.div(zero, nonzero), torch.tensor([0.0, 0.5]))
+assert torch.div(a, b).requires_grad is False
+
+=====
+import torch
+numerator = torch.tensor([[1.5], [-3.0]], dtype=torch.float64)
+denominator = torch.tensor([0.5, 2.0, -1.0], dtype=torch.float64)
+result = torch.div(numerator, denominator)
+expected = torch.tensor([[3.0, 0.75, -1.5], [-6.0, -1.5, 3.0]], dtype=torch.float64)
+assert torch.allclose(result, expected)
+assert result.shape == (2, 3)
+assert result.dtype == torch.float64
+assert torch.isfinite(result).all()
+assert torch.equal(result[0], torch.tensor([3.0, 0.75, -1.5], dtype=torch.float64))
+assert torch.equal(result[1], torch.tensor([-6.0, -1.5, 3.0], dtype=torch.float64))
+assert torch.allclose(torch.div(numerator, 2), numerator / 2)
+assert torch.allclose(torch.div(12.0, torch.tensor([3.0, 4.0])), torch.tensor([4.0, 3.0]))
+negative = torch.tensor([-5.0, 5.0], dtype=torch.float64)
+positive = torch.tensor([2.0, -2.0], dtype=torch.float64)
+quotient = torch.div(negative, positive)
+assert torch.allclose(quotient, torch.tensor([-2.5, -2.5], dtype=torch.float64))
+assert quotient.shape == negative.shape
+assert quotient.dtype == negative.dtype
+assert torch.allclose(torch.div(negative, positive), quotient)
+
+=====
+import torch
+a = torch.tensor([-7.0, 7.0, -7.0, 7.0])
+b = torch.tensor([3.0, 3.0, -3.0, -3.0])
+truncated = torch.div(a, b, rounding_mode="trunc")
+floored = torch.div(a, b, rounding_mode="floor")
+expected_trunc = torch.tensor([-2.0, 2.0, 2.0, -2.0])
+expected_floor = torch.tensor([-3.0, 2.0, 2.0, -3.0])
+assert torch.equal(truncated, expected_trunc)
+assert torch.equal(floored, expected_floor)
+assert truncated.shape == a.shape
+assert floored.shape == a.shape
+assert truncated.dtype == a.dtype
+assert floored.dtype == a.dtype
+assert torch.equal(torch.div(a, b, rounding_mode="trunc"), truncated)
+assert torch.equal(torch.div(a, b, rounding_mode="floor"), floored)
+assert not torch.equal(truncated, floored)
+positive = torch.tensor([8.0, 9.0])
+divisor = torch.tensor([3.0, 2.0])
+assert torch.equal(torch.div(positive, divisor, rounding_mode="trunc"), torch.tensor([2.0, 4.0]))
+assert torch.equal(torch.div(positive, divisor, rounding_mode="floor"), torch.tensor([2.0, 4.0]))
+assert torch.allclose(torch.div(positive, divisor), torch.tensor([8.0 / 3.0, 4.5]))
+assert torch.isfinite(truncated).all() and torch.isfinite(floored).all()
+
+=====
+import torch
+a = torch.tensor([[10.0, -10.0, 7.0], [8.0, 5.0, -5.0]])
+b = torch.tensor([3.0, 3.0, -2.0])
+out = torch.empty((2, 3), dtype=torch.float32)
+returned = torch.div(a, b, out=out)
+assert returned is out
+assert torch.equal(out, torch.tensor([[3.0, -3.0, -3.0], [2.0, 1.0, 2.0]]))
+assert out.shape == (2, 3)
+assert out.dtype == torch.float32
+assert torch.allclose(torch.div(a, b), torch.tensor([[10.0 / 3.0, -10.0 / 3.0, -3.5], [8.0 / 3.0, 5.0 / 3.0, 2.5]]))
+floor_out = torch.empty_like(a)
+floor_returned = torch.div(a, b, rounding_mode="floor", out=floor_out)
+assert floor_returned is floor_out
+assert torch.equal(floor_out, torch.tensor([[3.0, -4.0, -4.0], [2.0, 1.0, 2.0]]))
+trunc_out = torch.empty_like(a)
+torch.div(a, b, rounding_mode="trunc", out=trunc_out)
+assert torch.equal(trunc_out, torch.tensor([[3.0, -3.0, -3.0], [2.0, 1.0, 2.0]]))
+assert torch.isfinite(out).all()
+assert torch.isfinite(floor_out).all()
+assert torch.isfinite(trunc_out).all()
+assert torch.equal(torch.div(a, b, rounding_mode="floor"), floor_out)

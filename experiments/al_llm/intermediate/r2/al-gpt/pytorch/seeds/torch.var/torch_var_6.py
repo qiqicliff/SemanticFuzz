@@ -1,0 +1,17 @@
+import torch
+
+input_data = torch.tensor([[1.0, 3.0, 5.0, 7.0]])
+result = torch.var(input_data, dim=1, correction=0, keepdim=False)
+expected = torch.tensor([5.0])
+assert torch.allclose(result, expected)
+assert result.shape == (1,)
+assert torch.isfinite(result).all()
+assert torch.all(result >= 0)
+assert torch.var(input_data, dim=1, correction=1).equal(torch.tensor([6.6667]))
+assert torch.allclose(torch.var(input_data, dim=1, correction=1), torch.tensor([6.6666667]))
+assert torch.var(input_data, dim=0, correction=0).shape == (4,)
+assert torch.allclose(torch.var(input_data, dim=0, correction=0), torch.zeros(4))
+assert torch.var(input_data + 100, dim=1, correction=0).equal(result)
+assert torch.var(input_data * 2, dim=1, correction=0).equal(result * 4)
+assert torch.var(input_data, dim=1, correction=0, keepdim=True).shape == (1, 1)
+assert torch.var(input_data, dim=1, correction=2).equal(torch.tensor([10.0]))

@@ -1,0 +1,75 @@
+import torch
+import torch.optim as optim
+
+params = [torch.tensor(1.0, requires_grad=True)]
+optimizer = optim.SGD(params, lr=0.1)
+lr_lambda = lambda epoch: 0.95 ** epoch
+scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lr_lambda=lr_lambda, last_epoch=-1, verbose=False)
+assert optimizer.param_groups[0]["lr"] == 0.1
+params[0].grad = torch.tensor(1.0)
+optimizer.step()
+scheduler.step()
+assert abs(optimizer.param_groups[0]["lr"] - 0.095) < 1e-8
+assert scheduler.last_epoch == 1
+assert len(optimizer.param_groups) == 1
+assert scheduler.get_last_lr()[0] == optimizer.param_groups[0]["lr"]
+assert optimizer.param_groups[0]["initial_lr"] == 0.1
+assert scheduler.lr_lambdas[0](2) == 0.95 ** 2
+
+=====
+import torch
+import torch.optim as optim
+
+params = [torch.tensor(2.0, requires_grad=True)]
+optimizer = optim.SGD(params, lr=0.2)
+lr_lambda = lambda epoch: 0.5 ** epoch
+scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lr_lambda=lr_lambda, last_epoch=-1, verbose=False)
+assert optimizer.param_groups[0]["lr"] == 0.2
+params[0].grad = torch.tensor(0.0)
+optimizer.step()
+scheduler.step()
+assert abs(optimizer.param_groups[0]["lr"] - 0.1) < 1e-8
+optimizer.step()
+scheduler.step()
+assert abs(optimizer.param_groups[0]["lr"] - 0.05) < 1e-8
+assert scheduler.last_epoch == 2
+assert len(scheduler.get_last_lr()) == 1
+assert scheduler.lr_lambdas[0](3) == 0.125
+
+=====
+import torch
+import torch.optim as optim
+
+params = [torch.tensor(1.0, requires_grad=True), torch.tensor(3.0, requires_grad=True)]
+optimizer = optim.SGD(params, lr=0.3)
+lr_lambda = [lambda epoch: 0.9 ** epoch]
+scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lr_lambda=lr_lambda, last_epoch=-1, verbose=False)
+assert len(optimizer.param_groups) == 1
+assert optimizer.param_groups[0]["lr"] == 0.3
+params[0].grad = torch.tensor(1.0)
+params[1].grad = torch.tensor(1.0)
+optimizer.step()
+scheduler.step()
+assert abs(optimizer.param_groups[0]["lr"] - 0.27) < 1e-8
+assert scheduler.last_epoch == 1
+assert scheduler.lr_lambdas[0](2) == 0.81
+assert scheduler.get_last_lr()[0] == optimizer.param_groups[0]["lr"]
+
+=====
+import torch
+import torch.optim as optim
+
+params = [torch.tensor(4.0, requires_grad=True)]
+optimizer = optim.SGD(params, lr=0.05)
+lr_lambda = lambda epoch: 1.0 + 0.1 * epoch
+scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lr_lambda=lr_lambda, last_epoch=-1, verbose=False)
+assert optimizer.param_groups[0]["lr"] == 0.05
+params[0].grad = torch.tensor(1.0)
+optimizer.step()
+scheduler.step()
+assert abs(optimizer.param_groups[0]["lr"] - 0.055) < 1e-8
+optimizer.step()
+scheduler.step()
+assert abs(optimizer.param_groups[0]["lr"] - 0.06) < 1e-8
+assert scheduler.last_epoch == 2
+assert scheduler.lr_lambdas[0](4) == 1.4

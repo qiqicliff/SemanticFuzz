@@ -1,0 +1,304 @@
+{
+ "created": "2026-12-23 22:46:11",
+ "rows": [
+  {
+   "round": 1,
+   "method": "sf",
+   "label": "SF (Qwen80b, 功能变异优先)",
+   "status": "completed",
+   "coverage_percent": 31.8317,
+   "covered_lines": 87455,
+   "num_statements": 274742,
+   "coverage_inline": 18.98,
+   "programs": 232,
+   "valid_programs": 232,
+   "tokens_total": 122811,
+   "tokens_prompt": 89936,
+   "tokens_completion": 32875,
+   "seconds": 704.4,
+   "categories": {
+    "success": 100,
+    "exception": 132,
+    "runerror": 0,
+    "runcrash": 0,
+    "timeout": 0
+   }
+  },
+  {
+   "round": 1,
+   "method": "al-dsv4",
+   "label": "Direct dsv4",
+   "status": "completed",
+   "coverage_percent": 19.1623,
+   "covered_lines": 52647,
+   "num_statements": 274742,
+   "coverage_inline": 12.76,
+   "programs": 232,
+   "valid_programs": 232,
+   "tokens_total": 528467,
+   "tokens_prompt": 28764,
+   "tokens_completion": 499703,
+   "seconds": 1820.8,
+   "categories": {
+    "success": 176,
+    "exception": 56,
+    "runerror": 0,
+    "runcrash": 0,
+    "timeout": 0
+   }
+  },
+  {
+   "round": 1,
+   "method": "al-gpt",
+   "label": "Direct GPT-6-sol",
+   "status": "completed",
+   "coverage_percent": 19.3287,
+   "covered_lines": 53104,
+   "num_statements": 274742,
+   "coverage_inline": 8.59,
+   "programs": 232,
+   "valid_programs": 232,
+   "tokens_total": 167089,
+   "tokens_prompt": 18226,
+   "tokens_completion": 148863,
+   "seconds": 1493.5,
+   "categories": {
+    "success": 193,
+    "exception": 39,
+    "runerror": 0,
+    "runcrash": 0,
+    "timeout": 0
+   }
+  },
+  {
+   "round": 2,
+   "method": "sf",
+   "label": "SF (Qwen80b, 功能变异优先)",
+   "status": "completed",
+   "coverage_percent": 31.6428,
+   "covered_lines": 86936,
+   "num_statements": 274742,
+   "coverage_inline": 18.85,
+   "programs": 269,
+   "valid_programs": 269,
+   "tokens_total": 119104,
+   "tokens_prompt": 87084,
+   "tokens_completion": 32020,
+   "seconds": 396.7,
+   "categories": {
+    "success": 145,
+    "exception": 124,
+    "runerror": 0,
+    "runcrash": 0,
+    "timeout": 0
+   }
+  },
+  {
+   "round": 2,
+   "method": "al-dsv4",
+   "label": "Direct dsv4",
+   "status": "completed",
+   "coverage_percent": 18.9924,
+   "covered_lines": 52180,
+   "num_statements": 274742,
+   "coverage_inline": 8.58,
+   "programs": 269,
+   "valid_programs": 269,
+   "tokens_total": 534188,
+   "tokens_prompt": 27951,
+   "tokens_completion": 506237,
+   "seconds": 3368.4,
+   "categories": {
+    "success": 247,
+    "exception": 22,
+    "runerror": 0,
+    "runcrash": 0,
+    "timeout": 0
+   }
+  },
+  {
+   "round": 2,
+   "method": "al-gpt",
+   "label": "Direct GPT-6-sol",
+   "status": "completed",
+   "coverage_percent": 14.0758,
+   "covered_lines": 38672,
+   "num_statements": 274742,
+   "coverage_inline": 8.58,
+   "programs": 269,
+   "valid_programs": 269,
+   "tokens_total": 975975,
+   "tokens_prompt": 862161,
+   "tokens_completion": 113814,
+   "seconds": 1109.1,
+   "categories": {
+    "success": 239,
+    "exception": 30,
+    "runerror": 0,
+    "runcrash": 0,
+    "timeout": 0
+   }
+  },
+  {
+   "round": 3,
+   "method": "sf",
+   "label": "SF (Qwen80b, 功能变异优先)",
+   "status": "completed",
+   "coverage_percent": 34.3049,
+   "covered_lines": 94250,
+   "num_statements": 274742,
+   "coverage_inline": 13.06,
+   "programs": 271,
+   "valid_programs": 271,
+   "tokens_total": 120485,
+   "tokens_prompt": 86696,
+   "tokens_completion": 33789,
+   "seconds": 421.3,
+   "categories": {
+    "success": 174,
+    "exception": 97,
+    "runerror": 0,
+    "runcrash": 0,
+    "timeout": 0
+   }
+  },
+  {
+   "round": 3,
+   "method": "al-dsv4",
+   "label": "Direct dsv4",
+   "status": "completed",
+   "coverage_percent": 20.0282,
+   "covered_lines": 55026,
+   "num_statements": 274742,
+   "coverage_inline": 13.12,
+   "programs": 271,
+   "valid_programs": 271,
+   "tokens_total": 538676,
+   "tokens_prompt": 30598,
+   "tokens_completion": 508078,
+   "seconds": 3042.5,
+   "categories": {
+    "success": 232,
+    "exception": 39,
+    "runerror": 0,
+    "runcrash": 0,
+    "timeout": 0
+   }
+  },
+  {
+   "round": 3,
+   "method": "al-gpt",
+   "label": "Direct GPT-6-sol",
+   "status": "completed",
+   "coverage_percent": 20.0239,
+   "covered_lines": 55014,
+   "num_statements": 274742,
+   "coverage_inline": 12.59,
+   "programs": 271,
+   "valid_programs": 271,
+   "tokens_total": 918457,
+   "tokens_prompt": 796270,
+   "tokens_completion": 122187,
+   "seconds": 1104.7,
+   "categories": {
+    "success": 237,
+    "exception": 34,
+    "runerror": 0,
+    "runcrash": 0,
+    "timeout": 0
+   }
+  }
+ ],
+ "agg": {
+  "sf": {
+   "label": "SF (Qwen80b, 功能变异优先)",
+   "n": 3,
+   "coverage_percent_mean": 32.5931,
+   "coverage_percent_rounds": [
+    31.8317,
+    31.6428,
+    34.3049
+   ],
+   "covered_lines_mean": 89547.0,
+   "tokens_mean": 120800.0,
+   "tokens_rounds": [
+    122811,
+    119104,
+    120485
+   ],
+   "seconds_mean": 507.5,
+   "seconds_rounds": [
+    704.4,
+    396.7,
+    421.3
+   ],
+   "programs_mean": 257.3,
+   "valid_programs_mean": 257.3,
+   "programs_rounds": [
+    232,
+    269,
+    271
+   ]
+  },
+  "al-dsv4": {
+   "label": "Direct dsv4",
+   "n": 3,
+   "coverage_percent_mean": 19.3943,
+   "coverage_percent_rounds": [
+    19.1623,
+    18.9924,
+    20.0282
+   ],
+   "covered_lines_mean": 53284.3,
+   "tokens_mean": 533777.0,
+   "tokens_rounds": [
+    528467,
+    534188,
+    538676
+   ],
+   "seconds_mean": 2743.9,
+   "seconds_rounds": [
+    1820.8,
+    3368.4,
+    3042.5
+   ],
+   "programs_mean": 257.3,
+   "valid_programs_mean": 257.3,
+   "programs_rounds": [
+    232,
+    269,
+    271
+   ]
+  },
+  "al-gpt": {
+   "label": "Direct GPT-6-sol",
+   "n": 3,
+   "coverage_percent_mean": 17.8095,
+   "coverage_percent_rounds": [
+    19.3287,
+    14.0758,
+    20.0239
+   ],
+   "covered_lines_mean": 48930.0,
+   "tokens_mean": 687173.7,
+   "tokens_rounds": [
+    167089,
+    975975,
+    918457
+   ],
+   "seconds_mean": 1235.8,
+   "seconds_rounds": [
+    1493.5,
+    1109.1,
+    1104.7
+   ],
+   "programs_mean": 257.3,
+   "valid_programs_mean": 257.3,
+   "programs_rounds": [
+    232,
+    269,
+    271
+   ]
+  }
+ }
+}

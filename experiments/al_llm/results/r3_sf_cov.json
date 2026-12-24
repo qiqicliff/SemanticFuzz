@@ -1,0 +1,11 @@
+{
+ "lib": "pytorch",
+ "legs": [
+  "/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch"
+ ],
+ "n_dirs": 24,
+ "n_dirs_ok": 24,
+ "covered_lines": 94250,
+ "num_statements": 274742,
+ "percent": 34.3049
+}

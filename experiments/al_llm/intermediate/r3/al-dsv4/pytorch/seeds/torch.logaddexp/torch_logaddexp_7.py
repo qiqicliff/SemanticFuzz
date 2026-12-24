@@ -1,0 +1,23 @@
+import torch
+x = torch.randn(4, 5, requires_grad=True)
+y = torch.randn(4, 5, requires_grad=True)
+z = torch.logaddexp(x, y)
+loss = z.sum()
+loss.backward()
+assert x.grad is not None
+assert y.grad is not None
+print("x:", x)
+print("y:", y)
+print("z:", z)
+print("loss:", loss.item())
+print("x.grad:", x.grad)
+print("y.grad:", y.grad)
+print("grad shape:", x.grad.shape)
+expected_grad = torch.exp(x) / (torch.exp(x) + torch.exp(y))
+assert torch.allclose(x.grad, expected_grad)
+print("expected_grad:", expected_grad)
+print("allclose grad:", torch.allclose(x.grad, expected_grad))
+print("z shape:", z.shape)
+print("z dtype:", z.dtype)
+print("z max:", z.max())
+print("z min:", z.min())

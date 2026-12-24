@@ -1,0 +1,44 @@
+import torch
+torch.manual_seed(0)
+input = torch.randn(2, 3, 4, 5, dtype=torch.float32)
+scale = torch.tensor([0.1, 0.2, 0.3], dtype=torch.float32)
+zero_point = torch.tensor([0, 1, 2], dtype=torch.int32)
+result = torch.fake_quantize_per_channel_affine(input, scale, zero_point, 1, -128, 127)
+assert result.shape == input.shape
+assert torch.isfinite(result).all()
+print(result)
+print(result.dtype)
+=====PROGRAM-BOUNDARY=====
+import torch
+torch.manual_seed(1)
+input = torch.tensor([[-1.5, -0.25, 0.75], [1.2, 2.6, -3.1]], dtype=torch.float32)
+scale = torch.tensor([0.5, 1.0], dtype=torch.float32)
+zero_point = torch.tensor([2, -1], dtype=torch.int32)
+result = torch.fake_quantize_per_channel_affine(input, scale, zero_point, 0, -4, 3)
+assert result.shape == input.shape
+assert torch.isfinite(result).all()
+print(result)
+print(result.flatten().tolist())
+=====PROGRAM-BOUNDARY=====
+import torch
+torch.manual_seed(2)
+input = torch.randn(2, 2, 3, dtype=torch.float32)
+scale = torch.tensor([0.2, 0.4, 0.8], dtype=torch.float32)
+zero_point = torch.tensor([0, 5, 10], dtype=torch.int32)
+result = torch.fake_quantize_per_channel_affine(input, scale, zero_point, 2, 0, 15)
+assert result.shape == input.shape
+assert torch.all(result >= 0)
+assert torch.all(result <= 12)
+print(input)
+print(result)
+=====PROGRAM-BOUNDARY=====
+import torch
+torch.manual_seed(3)
+input = torch.tensor([[-100.0, -1.0, 0.0], [1.0, 100.0, 1000.0]], dtype=torch.float32)
+scale = torch.tensor([0.01, 10.0], dtype=torch.float32)
+zero_point = torch.tensor([128, 64], dtype=torch.int32)
+result = torch.fake_quantize_per_channel_affine(input, scale, zero_point, 0, 0, 255)
+assert result.shape == input.shape
+assert torch.isfinite(result).all()
+print(result)
+print(result.min().item(), result.max().item())

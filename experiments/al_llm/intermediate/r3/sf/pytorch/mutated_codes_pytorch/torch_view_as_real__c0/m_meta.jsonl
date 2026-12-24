@@ -1,0 +1,3 @@
+{"file": "m_boundary.py", "api": "torch.view_as_real", "strategy": "boundary", "desc": "Mirror boundary 变异"}
+{"file": "m_type.py", "api": "torch.view_as_real", "strategy": "type", "desc": "Mirror type 变异"}
+{"file": "m_shape.py", "api": "torch.view_as_real", "strategy": "shape", "desc": "Mirror shape 变异"}

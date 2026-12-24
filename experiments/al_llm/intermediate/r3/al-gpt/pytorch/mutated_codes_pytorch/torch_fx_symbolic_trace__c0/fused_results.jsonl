@@ -1,0 +1,42 @@
+{"case": 0, "status": "success", "elapsed": 0.742, "detail": ""}
+{"case": 1, "status": "exception", "elapsed": 0.741, "detail": "AssertionError: scale has been specialized to have value 2 but got another value"}
+{"case": 2, "status": "exception", "elapsed": 0.686, "detail": "AssertionError: training has been specialized to have value False but got another value"}
+{"case": 3, "status": "success", "elapsed": 0.716, "detail": ""}
+{"case": 4, "status": "success", "elapsed": 0.711, "detail": ""}
+{"case": 5, "status": "exception", "elapsed": 0.701, "detail": "AssertionError: scale has been specialized to have value 2.0 but got another value"}
+{"case": 6, "status": "success", "elapsed": 0.707, "detail": ""}
+{"case": 7, "status": "exception", "elapsed": 0.722, "detail": "AssertionError: training has been specialized to have value False but got another value"}
+{"case": 8, "status": "exception", "elapsed": 0.733, "detail": "AssertionError: scale has been specialized to have value 2.0 but got another value"}
+{"case": 9, "status": "exception", "elapsed": 0.706, "detail": "AssertionError: bias has been specialized to have value 1.5 but got another value"}
+{"case": 10, "status": "exception", "elapsed": 0.727, "detail": "AssertionError: factor has been specialized to have value 3.0 but got another value"}
+{"case": 11, "status": "exception", "elapsed": 0.683, "detail": "AssertionError: shift has been specialized to have value 4.0 but got another value"}
+{"case": 12, "status": "exception", "elapsed": 0.721, "detail": "AssertionError: bias has been specialized to have value 3 but got another value"}
+{"case": 13, "status": "success", "elapsed": 0.746, "detail": ""}
+{"case": 14, "status": "success", "elapsed": 0.708, "detail": ""}
+{"case": 15, "status": "success", "elapsed": 0.719, "detail": ""}
+{"case": 16, "status": "success", "elapsed": 0.741, "detail": ""}
+{"case": 17, "status": "success", "elapsed": 0.733, "detail": ""}
+{"case": 18, "status": "success", "elapsed": 0.71, "detail": ""}
+{"case": 19, "status": "success", "elapsed": 0.732, "detail": ""}
+{"case": 20, "status": "success", "elapsed": 0.69, "detail": ""}
+{"case": 0, "status": "success", "elapsed": 0.677, "detail": ""}
+{"case": 1, "status": "exception", "elapsed": 0.291, "detail": "AssertionError: scale has been specialized to have value 2 but got another value"}
+{"case": 2, "status": "exception", "elapsed": 0.289, "detail": "AssertionError: training has been specialized to have value False but got another value"}
+{"case": 3, "status": "success", "elapsed": 0.292, "detail": ""}
+{"case": 4, "status": "success", "elapsed": 0.285, "detail": ""}
+{"case": 5, "status": "exception", "elapsed": 0.29, "detail": "AssertionError: scale has been specialized to have value 2.0 but got another value"}
+{"case": 6, "status": "success", "elapsed": 0.293, "detail": ""}
+{"case": 7, "status": "exception", "elapsed": 0.288, "detail": "AssertionError: training has been specialized to have value False but got another value"}
+{"case": 8, "status": "exception", "elapsed": 0.288, "detail": "AssertionError: scale has been specialized to have value 2.0 but got another value"}
+{"case": 9, "status": "exception", "elapsed": 0.292, "detail": "AssertionError: bias has been specialized to have value 1.5 but got another value"}
+{"case": 10, "status": "exception", "elapsed": 0.291, "detail": "AssertionError: factor has been specialized to have value 3.0 but got another value"}
+{"case": 11, "status": "exception", "elapsed": 0.285, "detail": "AssertionError: shift has been specialized to have value 4.0 but got another value"}
+{"case": 12, "status": "exception", "elapsed": 0.29, "detail": "AssertionError: bias has been specialized to have value 3 but got another value"}
+{"case": 13, "status": "success", "elapsed": 0.287, "detail": ""}
+{"case": 14, "status": "success", "elapsed": 0.287, "detail": ""}
+{"case": 15, "status": "success", "elapsed": 0.291, "detail": ""}
+{"case": 16, "status": "success", "elapsed": 0.3, "detail": ""}
+{"case": 17, "status": "success", "elapsed": 0.297, "detail": ""}
+{"case": 18, "status": "success", "elapsed": 0.29, "detail": ""}
+{"case": 19, "status": "success", "elapsed": 0.296, "detail": ""}
+{"case": 20, "status": "success", "elapsed": 0.299, "detail": ""}

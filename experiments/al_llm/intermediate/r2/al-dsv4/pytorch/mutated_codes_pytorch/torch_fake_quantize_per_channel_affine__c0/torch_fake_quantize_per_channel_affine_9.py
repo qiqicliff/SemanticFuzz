@@ -1,0 +1,10 @@
+import torch
+input = torch.randn(2, 3, 4, 5, dtype=torch.float32)
+scale = torch.tensor([0.5, 0.25, 0.125, 0.0625], dtype=torch.float32)
+zero_point = torch.tensor([0, 10, 20, 30], dtype=torch.int32)
+result = torch.fake_quantize_per_channel_affine(input, scale, zero_point, 2, 0, 255)
+print(result.shape)
+print(result.dtype)
+print(result.min())
+print(result.max())
+print(result.mean())

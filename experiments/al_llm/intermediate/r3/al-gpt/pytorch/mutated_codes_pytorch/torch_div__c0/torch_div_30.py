@@ -1,0 +1,20 @@
+import torch
+numerators = torch.tensor([-11, -10, -9, 9, 10, 11], dtype=torch.int64)
+denominators = torch.tensor([4, 4, 4, 4, 4, 4], dtype=torch.int64)
+floor_result = torch.div(numerators, denominators, rounding_mode="floor")
+trunc_result = torch.div(numerators, denominators, rounding_mode="trunc")
+expected_floor = torch.tensor([-3, -3, -3, 2, 2, 2], dtype=torch.int64)
+expected_trunc = torch.tensor([-2, -2, -2, 2, 2, 2], dtype=torch.int64)
+assert torch.equal(floor_result, expected_floor)
+assert torch.equal(trunc_result, expected_trunc)
+assert floor_result[0].item() < trunc_result[0].item()
+assert floor_result[1].item() < trunc_result[1].item()
+assert floor_result[2].item() < trunc_result[2].item()
+assert torch.equal(floor_result[3:], trunc_result[3:])
+for index in range(3):
+    assert trunc_result[index].item() == int(numerators[index].item() / denominators[index].item())
+for index in range(3, 6):
+    assert trunc_result[index].item() == numerators[index].item() // denominators[index].item()
+print(floor_result)
+print(trunc_result)
+print("floor and trunc comparison verified")

@@ -1,0 +1,12 @@
+以下是一个 API 的语义模板信息：
+API：torch.randn_like
+初始代码：
+import torch
+
+input_tensor = torch.randn(3, 4, 5, dtype=torch.float32, device="cpu")
+result = torch.randn_like(input_tensor, dtype=torch.float32, layout=torch.strided, device="cpu", requires_grad=False)
+参数类型：{"device": "torch.device", "memory_format": "torch.memory_format", "requires_grad": "bool", "layout": "torch.layout", "input": "Tensor", "dtype": "torch.dtype"}
+功能交互：等价于使用输入的形状、数据类型、布局和设备创建随机张量（文档原文：``torch.randn_like(input)`` is equivalent to ``torch.randn(input.size(), dtype=input.dtype, layout=input.layout, device=input.device)``.）
+语法约束：
+
+请生成 3 个调用该 API 的 Python 测试程序；每个程序的总行数须在 9–15 行之间（目标 12 行）；相邻程序之间用单独一行 =====PROGRAM-BOUNDARY===== 分隔；只输出可执行 Python 代码，不要解释、注释或 markdown 标记。

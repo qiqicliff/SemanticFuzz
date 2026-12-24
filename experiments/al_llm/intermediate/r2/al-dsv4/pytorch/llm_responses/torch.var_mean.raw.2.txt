@@ -1,0 +1,82 @@
+import torch
+torch.manual_seed(0)
+input_data = torch.randn(3, 4, 5, dtype=torch.float32)
+var, mean = torch.var_mean(input_data, dim=None, correction=1, keepdim=False)
+print("var:", var)
+print("mean:", mean)
+print("var shape:", var.shape)
+print("mean shape:", mean.shape)
+assert var.shape == ()
+assert mean.shape == ()
+expected_var = input_data.var(correction=1)
+expected_mean = input_data.mean()
+print("expected_var:", expected_var)
+print("expected_mean:", expected_mean)
+assert torch.allclose(var, expected_var)
+assert torch.allclose(mean, expected_mean)
+print("test passed")
+print("dim=None works")
+print("finished")
+=====PROGRAM-BOUNDARY=====
+import torch
+torch.manual_seed(1)
+input_data = torch.randn(3, 4, 5, dtype=torch.float32)
+dim = 1
+correction = 1
+keepdim = True
+var, mean = torch.var_mean(input_data, dim=dim, correction=correction, keepdim=keepdim)
+print("var shape:", var.shape)
+print("mean shape:", mean.shape)
+assert var.shape == (3, 1, 5)
+assert mean.shape == (3, 1, 5)
+expected_var = input_data.var(dim=dim, correction=correction, keepdim=keepdim)
+expected_mean = input_data.mean(dim=dim, keepdim=keepdim)
+print("expected_var shape:", expected_var.shape)
+print("expected_mean shape:", expected_mean.shape)
+assert torch.allclose(var, expected_var)
+assert torch.allclose(mean, expected_mean)
+print("test passed")
+print("keepdim=True works")
+print("finished")
+=====PROGRAM-BOUNDARY=====
+import torch
+torch.manual_seed(2)
+input_data = torch.randn(3, 4, 5, dtype=torch.float32)
+dim = 2
+correction = 0
+keepdim = False
+var, mean = torch.var_mean(input_data, dim=dim, correction=correction, keepdim=keepdim)
+print("var shape:", var.shape)
+print("mean shape:", mean.shape)
+assert var.shape == (3, 4)
+assert mean.shape == (3, 4)
+expected_var = input_data.var(dim=dim, correction=correction)
+expected_mean = input_data.mean(dim=dim)
+print("expected_var:", expected_var)
+print("expected_mean:", expected_mean)
+assert torch.allclose(var, expected_var)
+assert torch.allclose(mean, expected_mean)
+print("test passed")
+print("correction=0 works")
+print("finished")
+=====PROGRAM-BOUNDARY=====
+import torch
+torch.manual_seed(3)
+input_data = torch.randn(3, 4, 5, dtype=torch.float32)
+dim = 0
+correction = 2
+keepdim = True
+var, mean = torch.var_mean(input_data, dim=dim, correction=correction, keepdim=keepdim)
+print("var shape:", var.shape)
+print("mean shape:", mean.shape)
+assert var.shape == (1, 4, 5)
+assert mean.shape == (1, 4, 5)
+expected_var = input_data.var(dim=dim, correction=correction, keepdim=keepdim)
+expected_mean = input_data.mean(dim=dim, keepdim=keepdim)
+print("expected_var shape:", expected_var.shape)
+print("expected_mean shape:", expected_mean.shape)
+assert torch.allclose(var, expected_var)
+assert torch.allclose(mean, expected_mean)
+print("test passed")
+print("correction=2 works")
+print("finished")

@@ -1,0 +1,90 @@
+import torch
+import torch.nn.attention as attention
+
+torch.manual_seed(0)
+batch, heads, length, dim = 2, 4, 16, 32
+q = torch.randn(batch, heads, length, dim)
+k = torch.randn(batch, heads, length, dim)
+v = torch.randn(batch, heads, length, dim)
+
+with attention.sdpa_kernel([attention._SDPBackend.MATH]):
+    actual = torch.nn.functional.scaled_dot_product_attention(q, k, v)
+
+scores = q @ k.transpose(-2, -1) / (dim ** 0.5)
+expected = torch.softmax(scores, dim=-1) @ v
+assert actual.shape == (batch, heads, length, dim)
+assert torch.isfinite(actual).all()
+assert torch.allclose(actual, expected, atol=1e-5, rtol=1e-5)
+q_short = q[:, :, :8]
+with attention.sdpa_kernel([attention._SDPBackend.MATH]):
+    short_output = torch.nn.functional.scaled_dot_product_attention(q_short, k, v)
+assert short_output.shape == (batch, heads, 8, dim)
+assert torch.isfinite(short_output).all()
+print(actual.shape)
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.attention as attention
+
+torch.manual_seed(1)
+q = torch.randn(2, 3, 5, 8)
+k = torch.randn(2, 3, 5, 8)
+v = torch.randn(2, 3, 5, 8)
+mask = torch.triu(torch.ones(5, 5, dtype=torch.bool), diagonal=1)
+
+with attention.sdpa_kernel([attention._SDPBackend.MATH]):
+    output = torch.nn.functional.scaled_dot_product_attention(q, k, v, is_causal=True)
+
+scores = q @ k.transpose(-2, -1) / (q.size(-1) ** 0.5)
+scores = scores.masked_fill(mask, float("-inf"))
+expected = torch.softmax(scores, dim=-1) @ v
+assert output.shape == q.shape
+assert torch.isfinite(output).all()
+assert torch.allclose(output, expected, atol=1e-6, rtol=1e-5)
+assert torch.allclose(output[..., 0, :], v[..., 0, :], atol=1e-6)
+assert not output.requires_grad
+print(output.shape)
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.attention as attention
+
+torch.manual_seed(2)
+q = torch.randn(2, 2, 4, 8)
+k = torch.randn(2, 2, 6, 8)
+v = torch.randn(2, 2, 6, 8)
+mask = torch.ones(4, 6, dtype=torch.bool)
+mask[:, -1] = False
+
+with attention.sdpa_kernel([attention._SDPBackend.MATH]):
+    output = torch.nn.functional.scaled_dot_product_attention(q, k, v, attn_mask=mask)
+
+scores = q @ k.transpose(-2, -1) / (q.size(-1) ** 0.5)
+scores = scores.masked_fill(~mask, float("-inf"))
+expected = torch.softmax(scores, dim=-1) @ v
+assert output.shape == (2, 2, 4, 8)
+assert torch.isfinite(output).all()
+assert torch.allclose(output, expected, atol=1e-6, rtol=1e-5)
+assert torch.allclose(mask[:, -1], torch.zeros(4, dtype=torch.bool))
+assert output.dtype == q.dtype
+print(output.shape)
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.attention as attention
+
+torch.manual_seed(3)
+q = torch.randn(2, 3, 5, 8, requires_grad=True)
+k = torch.randn(2, 3, 5, 8, requires_grad=True)
+v = torch.randn(2, 3, 5, 8, requires_grad=True)
+
+with attention.sdpa_kernel([attention._SDPBackend.MATH]):
+    output = torch.nn.functional.scaled_dot_product_attention(q, k, v)
+
+loss = output.square().mean()
+loss.backward()
+assert output.shape == q.shape
+assert loss.item() > 0
+assert q.grad is not None
+assert k.grad is not None
+assert v.grad is not None
+assert torch.isfinite(q.grad).all() and torch.isfinite(k.grad).all()
+assert torch.isfinite(v.grad).all()
+print(float(loss))

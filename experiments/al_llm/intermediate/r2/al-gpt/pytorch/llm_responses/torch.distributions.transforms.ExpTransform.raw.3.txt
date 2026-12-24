@@ -1,0 +1,50 @@
+import torch
+from torch.distributions.transforms import ExpTransform
+x = torch.tensor([1.0, 2.0, -1.0], dtype=torch.float32)
+transform = ExpTransform(cache_size=1)
+y = transform(x)
+assert y.shape == x.shape
+assert torch.allclose(y, torch.exp(x))
+assert torch.all(y > 0)
+shape = transform.forward_shape(x.shape)
+assert shape == x.shape
+z = torch.tensor([0.0, 3.0], dtype=torch.float32)
+assert transform.forward_shape(z.shape) == z.shape
+=====PROGRAM-BOUNDARY=====
+import torch
+from torch.distributions.transforms import ExpTransform
+x = torch.tensor([[0.0, 1.0], [-1.0, 2.0]], dtype=torch.float32)
+transform = ExpTransform(cache_size=0)
+y = transform(x)
+assert y.shape == x.shape
+assert torch.allclose(y, torch.exp(x))
+input_shape = torch.Size([2, 2])
+output_shape = transform.forward_shape(input_shape)
+assert output_shape == input_shape
+assert y.ndim == 2
+assert y.numel() == 4
+=====PROGRAM-BOUNDARY=====
+import torch
+from torch.distributions.transforms import ExpTransform
+x = torch.tensor([], dtype=torch.float32)
+transform = ExpTransform(cache_size=1)
+y = transform(x)
+assert y.shape == x.shape
+assert y.numel() == 0
+shape = transform.forward_shape(torch.Size([0]))
+assert shape == torch.Size([0])
+a = torch.tensor([0.5], dtype=torch.float32)
+assert transform.forward_shape(a.shape) == a.shape
+assert torch.allclose(transform(a), torch.exp(a))
+=====PROGRAM-BOUNDARY=====
+import torch
+from torch.distributions.transforms import ExpTransform
+x = torch.tensor([[-2.0, 0.0, 2.0]], dtype=torch.float64)
+transform = ExpTransform(cache_size=1)
+y = transform(x)
+assert y.shape == x.shape
+assert y.dtype == x.dtype
+assert torch.allclose(y, torch.exp(x))
+assert transform.forward_shape(x.shape) == x.shape
+assert torch.all(y > 0)
+assert torch.isfinite(y).all()

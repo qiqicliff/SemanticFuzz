@@ -1,0 +1,63 @@
+import torch
+
+x = torch.randn(3, 3, requires_grad=True)
+y = x ** 2
+z = y.sum()
+
+with torch.autograd.grad_mode.set_multithreading_enabled(True):
+    grad = torch.autograd.grad(z, x)[0]
+
+assert grad.shape == x.shape
+assert torch.allclose(grad, 2 * x)
+
+x = torch.randn(2, 4, requires_grad=True)
+y = (x.sin() * x).sum()
+
+with torch.autograd.grad_mode.set_multithreading_enabled(False):
+    grad = torch.autograd.grad(y, x)[0]
+
+expected = x.sin() + x * x.cos()
+assert torch.allclose(grad, expected)
+
+=====PROGRAM-BOUNDARY=====
+import torch
+
+x = torch.randn(5, requires_grad=True)
+y = (x ** 3).sum()
+
+for mode in (True, False):
+    with torch.autograd.grad_mode.set_multithreading_enabled(mode):
+        grad = torch.autograd.grad(y, x, retain_graph=True)[0]
+    assert grad.shape == x.shape
+    assert torch.allclose(grad, 3 * x ** 2)
+
+=====PROGRAM-BOUNDARY=====
+import torch
+
+a = torch.randn(3, 2, requires_grad=True)
+b = torch.randn(3, 2, requires_grad=True)
+loss = (a * b + a ** 2).sum()
+
+with torch.autograd.grad_mode.set_multithreading_enabled(True):
+    grad_a, grad_b = torch.autograd.grad(loss, (a, b))
+
+assert torch.allclose(grad_a, b + 2 * a)
+assert torch.allclose(grad_b, a)
+
+=====PROGRAM-BOUNDARY=====
+import torch
+
+x = torch.randn(4, 4, requires_grad=True)
+intermediate = x @ x.T
+loss = intermediate.square().mean()
+
+with torch.autograd.grad_mode.set_multithreading_enabled(False):
+    grad = torch.autograd.grad(loss, x)[0]
+
+assert grad.shape == x.shape
+assert torch.isfinite(grad).all()
+
+x = torch.randn(2, requires_grad=True)
+with torch.autograd.grad_mode.set_multithreading_enabled(True):
+    scalar_grad = torch.autograd.grad((x ** 2).sum(), x)[0]
+assert torch.allclose(scalar_grad, 2 * x)

@@ -1,0 +1,62 @@
+{"case": 0, "status": "success", "elapsed": 0.624, "detail": ""}
+{"case": 1, "status": "exception", "elapsed": 0.615, "detail": "AssertionError: "}
+{"case": 2, "status": "success", "elapsed": 0.615, "detail": ""}
+{"case": 3, "status": "success", "elapsed": 0.597, "detail": ""}
+{"case": 4, "status": "success", "elapsed": 0.794, "detail": ""}
+{"case": 5, "status": "success", "elapsed": 0.605, "detail": ""}
+{"case": 6, "status": "success", "elapsed": 4.174, "detail": ""}
+{"case": 7, "status": "exception", "elapsed": 0.754, "detail": "RuntimeError: Float did not match Half"}
+{"case": 8, "status": "exception", "elapsed": 0.68, "detail": "RuntimeError: Float did not match Double"}
+{"case": 9, "status": "success", "elapsed": 0.648, "detail": ""}
+{"case": 10, "status": "success", "elapsed": 0.679, "detail": ""}
+{"case": 11, "status": "success", "elapsed": 0.654, "detail": ""}
+{"case": 12, "status": "success", "elapsed": 0.691, "detail": ""}
+{"case": 13, "status": "success", "elapsed": 0.644, "detail": ""}
+{"case": 4, "status": "success", "elapsed": 0.836, "detail": ""}
+{"case": 5, "status": "success", "elapsed": 0.691, "detail": ""}
+{"case": 6, "status": "success", "elapsed": 4.427, "detail": ""}
+{"case": 7, "status": "exception", "elapsed": 0.653, "detail": "RuntimeError: Float did not match Half"}
+{"case": 8, "status": "exception", "elapsed": 0.685, "detail": "RuntimeError: Float did not match Double"}
+{"case": 9, "status": "success", "elapsed": 0.682, "detail": ""}
+{"case": 10, "status": "success", "elapsed": 0.652, "detail": ""}
+{"case": 11, "status": "success", "elapsed": 0.669, "detail": ""}
+{"case": 12, "status": "success", "elapsed": 0.642, "detail": ""}
+{"case": 13, "status": "success", "elapsed": 0.666, "detail": ""}
+{"case": 14, "status": "success", "elapsed": 2.249, "detail": ""}
+{"case": 15, "status": "success", "elapsed": 0.836, "detail": ""}
+{"case": 16, "status": "success", "elapsed": 0.657, "detail": ""}
+{"case": 17, "status": "success", "elapsed": 0.841, "detail": ""}
+{"case": 18, "status": "success", "elapsed": 0.678, "detail": ""}
+{"case": 19, "status": "success", "elapsed": 0.653, "detail": ""}
+{"case": 20, "status": "success", "elapsed": 0.659, "detail": ""}
+{"case": 21, "status": "success", "elapsed": 0.65, "detail": ""}
+{"case": 22, "status": "exception", "elapsed": 0.64, "detail": "IndexError: Dimension out of range (expected to be in range of [-1, 0], but got 1)"}
+{"case": 23, "status": "exception", "elapsed": 0.651, "detail": "IndexError: Dimension out of range (expected to be in range of [-1, 0], but got 1)"}
+{"case": 24, "status": "exception", "elapsed": 0.602, "detail": "AttributeError: 'str' object has no attribute 'softmax'"}
+{"case": 25, "status": "exception", "elapsed": 0.619, "detail": "AttributeError: 'str' object has no attribute 'softmax'"}
+{"case": 4, "status": "success", "elapsed": 0.87, "detail": ""}
+{"case": 5, "status": "success", "elapsed": 0.294, "detail": ""}
+{"case": 6, "status": "success", "elapsed": 4.109, "detail": ""}
+{"case": 7, "status": "exception", "elapsed": 0.286, "detail": "RuntimeError: Float did not match Half"}
+{"case": 8, "status": "exception", "elapsed": 0.285, "detail": "RuntimeError: Float did not match Double"}
+{"case": 9, "status": "success", "elapsed": 0.289, "detail": ""}
+{"case": 10, "status": "exception", "elapsed": 0.285, "detail": "RuntimeError: Float did not match Double"}
+{"case": 11, "status": "exception", "elapsed": 0.285, "detail": "RuntimeError: Float did not match Double"}
+{"case": 12, "status": "exception", "elapsed": 0.288, "detail": "RuntimeError: Float did not match Double"}
+{"case": 13, "status": "exception", "elapsed": 0.331, "detail": "RuntimeError: Float did not match Double"}
+{"case": 14, "status": "success", "elapsed": 0.336, "detail": ""}
+{"case": 15, "status": "success", "elapsed": 0.289, "detail": ""}
+{"case": 16, "status": "success", "elapsed": 0.413, "detail": ""}
+{"case": 17, "status": "success", "elapsed": 0.286, "detail": ""}
+{"case": 18, "status": "success", "elapsed": 0.286, "detail": ""}
+{"case": 19, "status": "success", "elapsed": 0.285, "detail": ""}
+{"case": 20, "status": "success", "elapsed": 0.286, "detail": ""}
+{"case": 21, "status": "success", "elapsed": 0.313, "detail": ""}
+{"case": 0, "status": "exception", "elapsed": 0.296, "detail": "RuntimeError: Float did not match Double"}
+{"case": 1, "status": "exception", "elapsed": 0.286, "detail": "AssertionError: "}
+{"case": 2, "status": "exception", "elapsed": 0.286, "detail": "RuntimeError: Float did not match Double"}
+{"case": 3, "status": "success", "elapsed": 0.284, "detail": ""}
+{"case": 22, "status": "exception", "elapsed": 0.286, "detail": "IndexError: Dimension out of range (expected to be in range of [-1, 0], but got 1)"}
+{"case": 23, "status": "exception", "elapsed": 0.285, "detail": "IndexError: Dimension out of range (expected to be in range of [-1, 0], but got 1)"}
+{"case": 24, "status": "exception", "elapsed": 0.284, "detail": "AttributeError: 'str' object has no attribute 'softmax'"}
+{"case": 25, "status": "exception", "elapsed": 0.283, "detail": "AttributeError: 'str' object has no attribute 'softmax'"}

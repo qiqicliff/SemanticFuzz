@@ -1,0 +1,56 @@
+import torch
+x = torch.tensor([3.0, 1.0, 4.0, 2.0], requires_grad=True)
+result = torch.min(x)
+assert result.shape == torch.Size([])
+assert result.item() == 1.0
+result.backward()
+expected = torch.tensor([0.0, 1.0, 0.0, 0.0])
+assert torch.equal(x.grad, expected)
+assert x.grad.sum().item() == 1.0
+values = torch.tensor([-3.0, 2.0, 5.0])
+assert torch.min(values).item() == -3.0
+values = torch.tensor([7.0, 0.0, 4.0])
+assert torch.min(values).item() == 0.0
+print("unique minimum test passed")
+=====PROGRAM-BOUNDARY=====
+import torch
+x = torch.tensor([2.0, 1.0, 1.0, 3.0], requires_grad=True)
+result = torch.min(x)
+assert result.item() == 1.0
+assert result.ndim == 0
+result.backward()
+expected = torch.tensor([0.0, 0.5, 0.5, 0.0])
+assert torch.allclose(x.grad, expected)
+assert torch.isclose(x.grad.sum(), torch.tensor(1.0))
+again = torch.min(x.detach())
+assert again.item() == result.item()
+assert x.grad[1].item() == x.grad[2].item()
+assert x.grad[0].item() == 0.0
+print("tied minimum gradient test passed")
+=====PROGRAM-BOUNDARY=====
+import torch
+x = torch.tensor([[2.0, -1.0, 4.0], [3.0, 5.0, -1.0]], requires_grad=True)
+result = torch.min(x)
+assert result.item() == -1.0
+assert result.shape == torch.Size([])
+result.backward()
+expected = torch.tensor([[0.0, 0.5, 0.0], [0.0, 0.0, 0.5]])
+assert torch.allclose(x.grad, expected)
+assert torch.isclose(x.grad.sum(), torch.tensor(1.0))
+assert torch.count_nonzero(x.grad).item() == 2
+assert torch.min(x.detach()).item() == -1.0
+print("matrix tie gradient test passed")
+=====PROGRAM-BOUNDARY=====
+import torch
+base = torch.tensor([5.0, 1.0, 4.0, 2.0], requires_grad=True)
+view = base[::2]
+result = torch.min(torch.cat((view, base[1:2])))
+assert result.item() == 1.0
+result.backward()
+expected = torch.tensor([0.0, 1.0, 0.0, 0.0])
+assert torch.equal(base.grad, expected)
+assert base.grad.shape == base.shape
+x = torch.tensor([[8.0, 6.0], [3.0, 9.0]])
+assert torch.min(x).item() == 3.0
+assert torch.min(x.flatten()).item() == 3.0
+print("view and flatten minimum test passed")

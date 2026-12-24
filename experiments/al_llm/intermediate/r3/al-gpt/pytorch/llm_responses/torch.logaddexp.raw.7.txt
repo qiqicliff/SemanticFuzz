@@ -1,0 +1,85 @@
+import torch
+
+x = torch.tensor([1.0, 2.0, 3.0])
+y = torch.tensor([2.0, 3.0, 4.0])
+result = torch.logaddexp(x, y)
+
+expected = torch.log(torch.exp(x) + torch.exp(y))
+assert torch.allclose(result, expected)
+assert result.shape == x.shape
+assert torch.isfinite(result).all()
+assert torch.all(result > x)
+assert torch.all(result > y)
+assert torch.allclose(result, torch.logaddexp(y, x))
+assert result.dtype == x.dtype
+assert result.device == x.device
+assert result.numel() == 3
+assert result[0] < result[1] < result[2]
+assert torch.allclose(result - y, torch.log1p(torch.exp(x - y)))
+print(result)
+
+=====PROGRAM-BOUNDARY=====
+import torch
+
+x = torch.tensor([-3.0, 0.0, 5.0])
+y = torch.tensor([2.0, 0.0, -1.0])
+out = torch.empty_like(x)
+returned = torch.logaddexp(x, y, out=out)
+
+expected = torch.logaddexp(x, y)
+assert returned is out
+assert torch.allclose(out, expected)
+assert out.shape == x.shape
+assert out.dtype == x.dtype
+assert torch.isfinite(out).all()
+assert torch.all(out >= torch.maximum(x, y))
+assert torch.allclose(torch.logaddexp(y, x), out)
+assert torch.allclose(out[1], torch.tensor(torch.log(torch.tensor(2.0))))
+assert out[0] > y[0]
+assert out[2] > x[2]
+assert out.numel() == 3
+print(out)
+
+=====PROGRAM-BOUNDARY=====
+import torch
+
+x = torch.tensor([[1.0], [2.0], [3.0]])
+y = torch.tensor([[0.0, 1.0, 2.0, 3.0]])
+result = torch.logaddexp(x, y)
+
+expected = torch.log(torch.exp(x) + torch.exp(y))
+assert result.shape == (3, 4)
+assert torch.allclose(result, expected)
+assert torch.isfinite(result).all()
+assert torch.all(result >= x)
+assert torch.all(result >= y)
+assert torch.allclose(result[:, 0], torch.logaddexp(x[:, 0], y[0, 0]))
+assert torch.allclose(result[0, :], torch.logaddexp(x[0, 0], y[0, :]))
+assert torch.all(result[1:, :] > result[:-1, :])
+assert torch.all(result[:, 1:] > result[:, :-1])
+assert result.dtype == torch.float32
+assert result.device == x.device
+assert result.numel() == 12
+print(result)
+
+=====PROGRAM-BOUNDARY=====
+import torch
+
+x = torch.tensor([-1000.0, 1000.0, 0.0, -20.0])
+y = torch.tensor([-1001.0, 999.0, 0.0, 20.0])
+result = torch.logaddexp(x, y)
+
+assert result.shape == x.shape
+assert torch.isfinite(result).all()
+assert torch.allclose(result[:2], torch.tensor([-999.6867, 1000.3133]), atol=1e-3)
+assert torch.allclose(result[2], torch.tensor(0.6931472), atol=1e-6)
+assert torch.allclose(result[3], torch.tensor(20.0), atol=1e-6)
+assert torch.all(result >= torch.maximum(x, y))
+assert torch.allclose(torch.logaddexp(y, x), result)
+assert result.dtype == torch.float32
+assert result.numel() == 4
+assert result[0] > x[0]
+assert result[1] > x[1]
+assert result[2] > x[2]
+assert result[3] > y[3] - 1e-6
+print(result)

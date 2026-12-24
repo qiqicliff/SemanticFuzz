@@ -1,0 +1,106 @@
+{
+ "leg": "work/r2/sf/pytorch",
+ "apis": {
+  "torch.bitwise_not": {
+   "valid": 31,
+   "success": 26,
+   "exception": 5,
+   "timeout": 0,
+   "runcrash": 0,
+   "runerror": 0,
+   "bad_stages": [],
+   "unusable_reasons": []
+  },
+  "torch.nn.utils.clip_grad_value_": {
+   "valid": 25,
+   "success": 23,
+   "exception": 2,
+   "timeout": 0,
+   "runcrash": 0,
+   "runerror": 0,
+   "bad_stages": [],
+   "unusable_reasons": []
+  },
+  "torch.distributions.transforms.ExpTransform": {
+   "valid": 35,
+   "success": 17,
+   "exception": 18,
+   "timeout": 0,
+   "runcrash": 0,
+   "runerror": 0,
+   "bad_stages": [],
+   "unusable_reasons": []
+  },
+  "torch.fake_quantize_per_channel_affine": {
+   "valid": 15,
+   "success": 6,
+   "exception": 9,
+   "timeout": 0,
+   "runcrash": 0,
+   "runerror": 0,
+   "bad_stages": [],
+   "unusable_reasons": []
+  },
+  "torch.ao.quantization.observer.get_observer_state_dict": {
+   "valid": 2,
+   "success": 0,
+   "exception": 2,
+   "timeout": 0,
+   "runcrash": 0,
+   "runerror": 0,
+   "bad_stages": [],
+   "unusable_reasons": []
+  },
+  "torch.nanmean": {
+   "valid": 50,
+   "success": 23,
+   "exception": 27,
+   "timeout": 0,
+   "runcrash": 0,
+   "runerror": 0,
+   "bad_stages": [],
+   "unusable_reasons": []
+  },
+  "torch.autograd.grad_mode.set_multithreading_enabled": {
+   "valid": 23,
+   "success": 8,
+   "exception": 15,
+   "timeout": 0,
+   "runcrash": 0,
+   "runerror": 0,
+   "bad_stages": [],
+   "unusable_reasons": []
+  },
+  "torch.nn.functional.softmax": {
+   "valid": 26,
+   "success": 19,
+   "exception": 7,
+   "timeout": 0,
+   "runcrash": 0,
+   "runerror": 0,
+   "bad_stages": [],
+   "unusable_reasons": []
+  },
+  "torch.var": {
+   "valid": 37,
+   "success": 14,
+   "exception": 23,
+   "timeout": 0,
+   "runcrash": 0,
+   "runerror": 0,
+   "bad_stages": [],
+   "unusable_reasons": []
+  },
+  "torch.var_mean": {
+   "valid": 25,
+   "success": 9,
+   "exception": 16,
+   "timeout": 0,
+   "runcrash": 0,
+   "runerror": 0,
+   "bad_stages": [],
+   "unusable_reasons": []
+  }
+ },
+ "flagged": []
+}

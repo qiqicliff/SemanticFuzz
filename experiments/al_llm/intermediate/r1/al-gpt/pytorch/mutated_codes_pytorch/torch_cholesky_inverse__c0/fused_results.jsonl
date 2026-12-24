@@ -1,0 +1,86 @@
+{"case": 0, "status": "success", "elapsed": 3.763, "detail": ""}
+{"case": 1, "status": "success", "elapsed": 1.183, "detail": ""}
+{"case": 2, "status": "success", "elapsed": 1.912, "detail": ""}
+{"case": 3, "status": "success", "elapsed": 0.71, "detail": ""}
+{"case": 4, "status": "success", "elapsed": 2.495, "detail": ""}
+{"case": 5, "status": "success", "elapsed": 0.905, "detail": ""}
+{"case": 6, "status": "success", "elapsed": 2.361, "detail": ""}
+{"case": 7, "status": "success", "elapsed": 0.784, "detail": ""}
+{"case": 8, "status": "success", "elapsed": 0.621, "detail": ""}
+{"case": 9, "status": "success", "elapsed": 1.181, "detail": ""}
+{"case": 10, "status": "success", "elapsed": 0.664, "detail": ""}
+{"case": 11, "status": "success", "elapsed": 0.634, "detail": ""}
+{"case": 12, "status": "success", "elapsed": 0.648, "detail": ""}
+{"case": 13, "status": "success", "elapsed": 1.562, "detail": ""}
+{"case": 14, "status": "success", "elapsed": 0.859, "detail": ""}
+{"case": 15, "status": "success", "elapsed": 0.638, "detail": ""}
+{"case": 16, "status": "success", "elapsed": 0.761, "detail": ""}
+{"case": 17, "status": "success", "elapsed": 0.644, "detail": ""}
+{"case": 18, "status": "success", "elapsed": 0.631, "detail": ""}
+{"case": 19, "status": "exception", "elapsed": 0.676, "detail": "RuntimeError: tensor.mH is only supported on matrices or batches of matrices. Got 1-D tensor."}
+{"case": 20, "status": "exception", "elapsed": 0.984, "detail": "RuntimeError: tensor.mH is only supported on matrices or batches of matrices. Got 1-D tensor."}
+{"case": 21, "status": "success", "elapsed": 0.681, "detail": ""}
+{"case": 22, "status": "success", "elapsed": 0.608, "detail": ""}
+{"case": 23, "status": "success", "elapsed": 0.689, "detail": ""}
+{"case": 24, "status": "success", "elapsed": 0.623, "detail": ""}
+{"case": 25, "status": "success", "elapsed": 0.628, "detail": ""}
+{"case": 26, "status": "success", "elapsed": 0.66, "detail": ""}
+{"case": 27, "status": "success", "elapsed": 0.624, "detail": ""}
+{"case": 28, "status": "exception", "elapsed": 0.631, "detail": "RuntimeError: Boolean value of Tensor with more than one value is ambiguous"}
+{"case": 29, "status": "success", "elapsed": 0.662, "detail": ""}
+{"case": 30, "status": "success", "elapsed": 0.621, "detail": ""}
+{"case": 31, "status": "success", "elapsed": 0.645, "detail": ""}
+{"case": 32, "status": "success", "elapsed": 0.781, "detail": ""}
+{"case": 33, "status": "success", "elapsed": 0.617, "detail": ""}
+{"case": 34, "status": "success", "elapsed": 0.63, "detail": ""}
+{"case": 35, "status": "success", "elapsed": 0.634, "detail": ""}
+{"case": 36, "status": "success", "elapsed": 0.648, "detail": ""}
+{"case": 37, "status": "success", "elapsed": 0.713, "detail": ""}
+{"case": 38, "status": "success", "elapsed": 0.618, "detail": ""}
+{"case": 39, "status": "exception", "elapsed": 0.618, "detail": "AssertionError: "}
+{"case": 40, "status": "success", "elapsed": 0.86, "detail": ""}
+{"case": 41, "status": "success", "elapsed": 0.63, "detail": ""}
+{"case": 42, "status": "success", "elapsed": 0.685, "detail": ""}
+{"case": 0, "status": "success", "elapsed": 0.625, "detail": ""}
+{"case": 1, "status": "success", "elapsed": 0.334, "detail": ""}
+{"case": 2, "status": "success", "elapsed": 0.291, "detail": ""}
+{"case": 3, "status": "success", "elapsed": 0.294, "detail": ""}
+{"case": 4, "status": "success", "elapsed": 0.291, "detail": ""}
+{"case": 5, "status": "success", "elapsed": 0.287, "detail": ""}
+{"case": 6, "status": "success", "elapsed": 0.291, "detail": ""}
+{"case": 7, "status": "success", "elapsed": 0.287, "detail": ""}
+{"case": 8, "status": "success", "elapsed": 0.288, "detail": ""}
+{"case": 9, "status": "success", "elapsed": 0.38, "detail": ""}
+{"case": 10, "status": "success", "elapsed": 0.332, "detail": ""}
+{"case": 11, "status": "success", "elapsed": 0.286, "detail": ""}
+{"case": 12, "status": "success", "elapsed": 0.282, "detail": ""}
+{"case": 13, "status": "success", "elapsed": 0.284, "detail": ""}
+{"case": 14, "status": "success", "elapsed": 0.285, "detail": ""}
+{"case": 15, "status": "success", "elapsed": 0.284, "detail": ""}
+{"case": 16, "status": "success", "elapsed": 0.287, "detail": ""}
+{"case": 17, "status": "success", "elapsed": 0.282, "detail": ""}
+{"case": 18, "status": "success", "elapsed": 0.283, "detail": ""}
+{"case": 19, "status": "exception", "elapsed": 0.283, "detail": "RuntimeError: tensor.mH is only supported on matrices or batches of matrices. Got 1-D tensor."}
+{"case": 20, "status": "exception", "elapsed": 0.284, "detail": "RuntimeError: tensor.mH is only supported on matrices or batches of matrices. Got 1-D tensor."}
+{"case": 21, "status": "success", "elapsed": 0.282, "detail": ""}
+{"case": 22, "status": "success", "elapsed": 0.287, "detail": ""}
+{"case": 23, "status": "success", "elapsed": 0.287, "detail": ""}
+{"case": 24, "status": "success", "elapsed": 0.284, "detail": ""}
+{"case": 25, "status": "success", "elapsed": 0.284, "detail": ""}
+{"case": 26, "status": "success", "elapsed": 0.292, "detail": ""}
+{"case": 27, "status": "success", "elapsed": 0.284, "detail": ""}
+{"case": 28, "status": "exception", "elapsed": 0.284, "detail": "RuntimeError: Boolean value of Tensor with more than one value is ambiguous"}
+{"case": 29, "status": "success", "elapsed": 0.285, "detail": ""}
+{"case": 30, "status": "success", "elapsed": 0.282, "detail": ""}
+{"case": 31, "status": "success", "elapsed": 0.283, "detail": ""}
+{"case": 32, "status": "success", "elapsed": 0.284, "detail": ""}
+{"case": 33, "status": "success", "elapsed": 0.402, "detail": ""}
+{"case": 34, "status": "success", "elapsed": 0.286, "detail": ""}
+{"case": 35, "status": "success", "elapsed": 0.288, "detail": ""}
+{"case": 36, "status": "success", "elapsed": 0.285, "detail": ""}
+{"case": 37, "status": "success", "elapsed": 0.289, "detail": ""}
+{"case": 38, "status": "success", "elapsed": 0.284, "detail": ""}
+{"case": 39, "status": "exception", "elapsed": 0.28, "detail": "AssertionError: "}
+{"case": 40, "status": "success", "elapsed": 0.286, "detail": ""}
+{"case": 41, "status": "success", "elapsed": 0.288, "detail": ""}
+{"case": 42, "status": "success", "elapsed": 0.292, "detail": ""}

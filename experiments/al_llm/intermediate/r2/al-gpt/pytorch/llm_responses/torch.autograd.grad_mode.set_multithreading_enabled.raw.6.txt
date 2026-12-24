@@ -1,0 +1,135 @@
+import torch
+import threading
+
+torch.manual_seed(0)
+x = torch.randn(3, 3, requires_grad=True)
+y = x.square()
+z = y.sum()
+
+with torch.autograd.grad_mode.set_multithreading_enabled(True):
+    g_true = torch.autograd.grad(z, x, retain_graph=True)[0]
+
+with torch.autograd.grad_mode.set_multithreading_enabled(False):
+    g_false = torch.autograd.grad(z, x)[0]
+
+expected = 2 * x
+assert torch.allclose(g_true, expected)
+assert torch.allclose(g_false, expected)
+assert g_true.shape == x.shape
+assert g_false.shape == x.shape
+assert torch.isfinite(g_true).all()
+assert torch.isfinite(g_false).all()
+print("basic gradients passed")
+print(g_true)
+print(g_false)
+print(z.item())
+print(x.requires_grad)
+print(y.shape)
+print(g_true.dtype)
+print(g_false.dtype)
+print(torch.equal(g_true, g_false))
+
+=====PROGRAM-BOUNDARY=====
+
+import torch
+
+torch.manual_seed(1)
+x = torch.randn(4, requires_grad=True)
+loss = (x.pow(3) + x).sum()
+
+with torch.autograd.grad_mode.set_multithreading_enabled(True):
+    outer_enabled = torch.autograd.grad(loss, x, retain_graph=True)[0]
+    with torch.autograd.grad_mode.set_multithreading_enabled(False):
+        inner_disabled = torch.autograd.grad(loss, x, retain_graph=True)[0]
+    restored_outer = torch.autograd.grad(loss, x)[0]
+
+expected = 3 * x.pow(2) + 1
+assert torch.allclose(outer_enabled, expected)
+assert torch.allclose(inner_disabled, expected)
+assert torch.allclose(restored_outer, expected)
+assert torch.allclose(outer_enabled, inner_disabled)
+assert torch.allclose(inner_disabled, restored_outer)
+assert loss.ndim == 0
+assert x.grad is None
+print("nested contexts passed")
+print(expected)
+print(outer_enabled)
+print(inner_disabled)
+print(restored_outer)
+print(loss.item())
+print(x.tolist())
+print(torch.isfinite(expected).all())
+
+=====PROGRAM-BOUNDARY=====
+
+import torch
+import threading
+
+torch.manual_seed(2)
+x = torch.randn(5, requires_grad=True)
+target = 2 * x
+results = {}
+errors = []
+
+def worker(name, mode):
+    try:
+        local = (x * x).sum()
+        with torch.autograd.grad_mode.set_multithreading_enabled(mode):
+            results[name] = torch.autograd.grad(local, x)[0]
+    except Exception as exc:
+        errors.append(exc)
+
+threads = [
+    threading.Thread(target=worker, args=("enabled", True)),
+    threading.Thread(target=worker, args=("disabled", False)),
+]
+for thread in threads:
+    thread.start()
+for thread in threads:
+    thread.join()
+
+assert not errors
+assert set(results) == {"enabled", "disabled"}
+assert torch.allclose(results["enabled"], target)
+assert torch.allclose(results["disabled"], target)
+assert results["enabled"].shape == x.shape
+assert results["disabled"].shape == x.shape
+print("thread-local contexts passed")
+print(results["enabled"])
+print(results["disabled"])
+print(target)
+print(x)
+print(len(threads))
+
+=====PROGRAM-BOUNDARY=====
+
+import torch
+
+torch.manual_seed(3)
+primal = torch.randn(3, requires_grad=True)
+tangent = torch.ones_like(primal)
+
+with torch.autograd.forward_ad.dual_level():
+    dual = torch.autograd.forward_ad.make_dual(primal, tangent)
+    with torch.autograd.grad_mode.set_multithreading_enabled(False):
+        value = (dual.square() + 3 * dual).sum()
+    primal_value, tangent_value = torch.autograd.forward_ad.unpack_dual(value)
+
+expected_primal = (primal.square() + 3 * primal).sum()
+expected_tangent = (2 * primal + 3).sum()
+assert torch.allclose(primal_value, expected_primal)
+assert torch.allclose(tangent_value, expected_tangent)
+assert primal_value.ndim == 0
+assert tangent_value.ndim == 0
+assert torch.isfinite(primal_value)
+assert torch.isfinite(tangent_value)
+with torch.autograd.grad_mode.set_multithreading_enabled(True):
+    backward = torch.autograd.grad(primal_value, primal)[0]
+assert torch.allclose(backward, 2 * primal + 3)
+print("forward and backward modes passed")
+print(primal)
+print(primal_value)
+print(tangent_value)
+print(backward)
+print(expected_tangent)
+print(primal.requires_grad)

@@ -1,0 +1,68 @@
+import torch
+
+x = torch.tensor([1.0, 2.0, 3.0])
+y = torch.tensor([2.0, 3.0, 4.0])
+result = torch.logaddexp(x, y)
+expected = torch.log(torch.exp(x) + torch.exp(y))
+assert torch.allclose(result, expected)
+assert result.shape == x.shape
+assert torch.all(result > x)
+assert torch.all(result > y)
+assert torch.isfinite(result).all()
+assert result.dtype == x.dtype
+assert result.device == x.device
+print(result)
+
+=====PROGRAM-BOUNDARY=====
+
+import torch
+
+x = torch.tensor([-10.0, 0.0, 10.0])
+y = torch.tensor([-9.0, 1.0, 9.0])
+result = torch.logaddexp(x, y)
+expected = torch.log(torch.exp(x) + torch.exp(y))
+assert result.shape == (3,)
+assert torch.allclose(result, expected)
+assert torch.all(result >= torch.maximum(x, y))
+assert torch.all(result <= torch.maximum(x, y) + torch.log(torch.tensor(2.0)))
+assert torch.isfinite(result).all()
+assert result[0] > y[0]
+assert result[1] > y[1]
+assert result[2] > x[2]
+print(result)
+
+=====PROGRAM-BOUNDARY=====
+
+import torch
+
+x = torch.tensor([[0.0], [1.0], [2.0]])
+y = torch.tensor([[1.0, 2.0, 3.0]])
+result = torch.logaddexp(x, y)
+expected = torch.log(torch.exp(x) + torch.exp(y))
+assert result.shape == (3, 3)
+assert torch.allclose(result, expected)
+assert torch.all(result > x)
+assert torch.all(result > y)
+assert torch.isfinite(result).all()
+assert result[0, 0] == torch.logaddexp(x[0, 0], y[0, 0])
+assert result[2, 2] == torch.logaddexp(x[2, 0], y[0, 2])
+assert result.dtype == torch.float32
+print(result)
+
+=====PROGRAM-BOUNDARY=====
+
+import torch
+
+x = torch.tensor([1.0, -2.0, 0.5], dtype=torch.float64)
+y = torch.tensor([1.0, -1.0, 1.5], dtype=torch.float64)
+out = torch.empty_like(x)
+result = torch.logaddexp(x, y, out=out)
+expected = torch.log(torch.exp(x) + torch.exp(y))
+assert result is out
+assert torch.allclose(out, expected)
+assert out.shape == x.shape
+assert out.dtype == torch.float64
+assert torch.isfinite(out).all()
+assert torch.all(out >= torch.maximum(x, y))
+assert out[0] == torch.log(torch.tensor(2.0, dtype=torch.float64))
+print(out)

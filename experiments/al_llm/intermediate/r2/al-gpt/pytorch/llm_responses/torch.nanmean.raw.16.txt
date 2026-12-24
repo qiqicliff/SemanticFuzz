@@ -1,0 +1,69 @@
+import torch
+input_data = torch.tensor([[1.0, float("nan"), 3.0],
+                           [4.0, 5.0, float("nan")]])
+result = torch.nanmean(input_data, dim=1, keepdim=True,
+                       dtype=torch.float32)
+expected = torch.tensor([[2.0], [4.5]], dtype=torch.float32)
+assert torch.allclose(result, expected)
+assert result.shape == (2, 1)
+assert result.dtype == torch.float32
+assert result.size(0) == input_data.size(0)
+assert result.size(1) == 1
+assert not torch.isnan(result).any()
+print(result)
+print(result.shape)
+print("test_1_passed")
+=====PROGRAM-BOUNDARY=====
+import torch
+input_data = torch.tensor([[2.0, 4.0],
+                           [float("nan"), 8.0],
+                           [6.0, float("nan")]])
+result = torch.nanmean(input_data, dim=0, keepdim=True,
+                       dtype=torch.float64)
+expected = torch.tensor([[4.0, 6.0]], dtype=torch.float64)
+assert torch.allclose(result, expected)
+assert result.shape == (1, 2)
+assert result.dtype == torch.float64
+assert result.size(0) == 1
+assert result.size(1) == input_data.size(1)
+assert not torch.isnan(result).any()
+print(result)
+print(result.shape)
+print("test_2_passed")
+=====PROGRAM-BOUNDARY=====
+import torch
+input_data = torch.tensor([[[1.0, float("nan")],
+                            [3.0, 5.0]],
+                           [[7.0, 9.0],
+                            [float("nan"), 11.0]]])
+result = torch.nanmean(input_data, dim=2, keepdim=True,
+                       dtype=torch.float32)
+expected = torch.tensor([[[1.0], [4.0]],
+                         [[8.0], [11.0]]], dtype=torch.float32)
+assert torch.allclose(result, expected)
+assert result.shape == (2, 2, 1)
+assert result.dtype == torch.float32
+assert result.size(2) == 1
+assert result.size(0) == input_data.size(0)
+assert result.size(1) == input_data.size(1)
+print(result)
+print(result.shape)
+print("test_3_passed")
+=====PROGRAM-BOUNDARY=====
+import torch
+input_data = torch.tensor([[float("nan"), 10.0, 20.0],
+                           [30.0, float("nan"), 50.0],
+                           [60.0, 70.0, float("nan")]])
+output = torch.empty((3, 1), dtype=torch.float32)
+result = torch.nanmean(input_data, dim=1, keepdim=True,
+                       dtype=torch.float32, out=output)
+expected = torch.tensor([[15.0], [40.0], [65.0]])
+assert result is output
+assert torch.allclose(result, expected)
+assert result.shape == (3, 1)
+assert result.size(1) == 1
+assert result.dtype == torch.float32
+assert result.data_ptr() == output.data_ptr()
+assert not torch.isnan(result).any()
+print(result)
+print("test_4_passed")

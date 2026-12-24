@@ -1,0 +1,47 @@
+import torch
+import torch.nn.functional as F
+
+input_data = torch.tensor([[-1.0, 0.0, 1.0], [0.5, -0.5, 2.0]], dtype=torch.float32)
+output = F.tanhshrink(input_data)
+expected = input_data - torch.tanh(input_data)
+assert torch.allclose(output, expected)
+print("shape:", output.shape)
+print("dtype:", output.dtype)
+print("finite:", torch.isfinite(output).all().item())
+print(output)
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.functional as F
+
+x = torch.tensor(0.0, dtype=torch.float32)
+y = F.tanhshrink(x)
+assert y.dim() == 0
+assert y.item() == 0.0
+assert torch.isclose(y, torch.zeros_like(y))
+print("scalar result:", y.item())
+print("expected zero:", y.item() == 0.0)
+print("done")
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.functional as F
+
+x = torch.tensor([-5.0, -2.0, 0.0, 2.0, 5.0])
+y = F.tanhshrink(x)
+expected = x - torch.tanh(x)
+assert torch.allclose(y, expected)
+print("input:", x)
+print("output:", y)
+print("max abs diff:", torch.max(torch.abs(y - expected)).item())
+print("done")
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.functional as F
+
+x = torch.randn(2, 3, 4, requires_grad=True)
+y = F.tanhshrink(x)
+loss = y.sum()
+loss.backward()
+assert x.grad is not None
+assert x.grad.shape == x.shape
+print("grad shape:", x.grad.shape)
+print("loss:", loss.item())

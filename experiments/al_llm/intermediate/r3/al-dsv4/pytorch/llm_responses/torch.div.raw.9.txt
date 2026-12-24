@@ -1,0 +1,58 @@
+import torch
+
+input_tensor = torch.tensor([4.0, 6.0, 8.0], dtype=torch.float32)
+other_tensor = torch.tensor([2.0, 3.0, 4.0], dtype=torch.float32)
+result = torch.div(input_tensor, other_tensor)
+
+print("input:", input_tensor)
+print("other:", other_tensor)
+print("result:", result)
+print("dtype:", result.dtype)
+print("shape:", result.shape)
+
+expected = torch.tensor([2.0, 2.0, 2.0], dtype=torch.float32)
+assert torch.allclose(result, expected)
+assert result.dtype == torch.float32
+
+scalar_tensor = torch.tensor(2.0, dtype=torch.float32)
+scalar_result = torch.div(input_tensor, scalar_tensor)
+print("scalar_result:", scalar_result)
+print("scalar_result dtype:", scalar_result.dtype)
+print("basic division ok")
+assert result.numel() == 3
+print("done")
+=====PROGRAM-BOUNDARY=====
+import torch
+
+input_int = torch.tensor([7, -8, 9], dtype=torch.int64)
+other_int = torch.tensor([2, 4, 3], dtype=torch.int64)
+result = torch.div(input_int, other_int)
+
+print("input_int:", input_int)
+print("other_int:", other_int)
+print("result:", result)
+print("result dtype:", result.dtype)
+
+default_dtype = torch.get_default_dtype()
+print("default dtype:", default_dtype)
+
+assert result.dtype == default_dtype
+assert result[0].item() == 3.5
+assert result[1].item() == -2.0
+assert result[2].item() == 3.0
+assert result.shape == (3,)
+
+print("integer promotion ok")
+assert result.is_floating_point()
+print("done")
+=====PROGRAM-BOUNDARY=====
+import torch
+
+input_tensor = torch.tensor([7.0, -8.0, 9.0], dtype=torch.float32)
+other_tensor = torch.tensor([2.0, 3.0, 4.0], dtype=torch.float32)
+result = torch.div(input_tensor, other_tensor, rounding_mode="floor")
+
+print("input_tensor:", input_tensor)
+print("other_tensor:", other_tensor)
+print("floor result:", result)
+print("floor dtype:",

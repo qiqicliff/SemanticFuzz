@@ -1,0 +1,10 @@
+{"file": "z9_fctx_grad.py", "api": "torch.cholesky_inverse", "context": "z9_fctx_grad"}
+{"file": "z9_fctx_comp.py", "api": "torch.cholesky_inverse", "context": "z9_fctx_comp"}
+{"file": "z9_fctx_infer.py", "api": "torch.cholesky_inverse", "context": "z9_fctx_infer"}
+{"file": "z9_fctx_amp.py", "api": "torch.cholesky_inverse", "context": "z9_fctx_amp"}
+{"file": "z9_fctx_f16.py", "api": "torch.cholesky_inverse", "context": "z9_fctx_f16"}
+{"file": "z9_fctx_f64.py", "api": "torch.cholesky_inverse", "context": "z9_fctx_f64"}
+{"file": "z9_fctx_fx.py", "api": "torch.cholesky_inverse", "context": "z9_fctx_fx"}
+{"file": "z9_fctx_save.py", "api": "torch.cholesky_inverse", "context": "z9_fctx_save"}
+{"file": "z9_fctx_view.py", "api": "torch.cholesky_inverse", "context": "z9_fctx_view"}
+{"file": "z9_fctx_chain.py", "api": "torch.cholesky_inverse", "context": "z9_fctx_chain"}

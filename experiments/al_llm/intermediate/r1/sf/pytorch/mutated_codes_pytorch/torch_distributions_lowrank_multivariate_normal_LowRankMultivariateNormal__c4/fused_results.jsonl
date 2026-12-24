@@ -1,0 +1,15 @@
+{"case": 0, "status": "success", "elapsed": 0.624, "detail": ""}
+{"case": 1, "status": "exception", "elapsed": 0.605, "detail": "RuntimeError: \"normal_kernel_cpu\" not implemented for 'Long'"}
+{"case": 2, "status": "exception", "elapsed": 0.67, "detail": "RuntimeError: \"normal_kernel_cpu\" not implemented for 'Long'"}
+{"case": 3, "status": "exception", "elapsed": 0.665, "detail": "ValueError: cov_factor must be at least two-dimensional, with optional leading batch dimensions"}
+{"case": 4, "status": "exception", "elapsed": 0.621, "detail": "ValueError: cov_factor must be at least two-dimensional, with optional leading batch dimensions"}
+{"case": 0, "status": "success", "elapsed": 0.646, "detail": ""}
+{"case": 1, "status": "exception", "elapsed": 0.293, "detail": "RuntimeError: \"normal_kernel_cpu\" not implemented for 'Long'"}
+{"case": 2, "status": "exception", "elapsed": 0.284, "detail": "RuntimeError: \"normal_kernel_cpu\" not implemented for 'Long'"}
+{"case": 3, "status": "exception", "elapsed": 0.291, "detail": "ValueError: cov_factor must be at least two-dimensional, with optional leading batch dimensions"}
+{"case": 4, "status": "exception", "elapsed": 0.291, "detail": "ValueError: cov_factor must be at least two-dimensional, with optional leading batch dimensions"}
+{"case": 0, "status": "success", "elapsed": 0.627, "detail": ""}
+{"case": 1, "status": "exception", "elapsed": 0.289, "detail": "RuntimeError: \"normal_kernel_cpu\" not implemented for 'Long'"}
+{"case": 2, "status": "exception", "elapsed": 0.285, "detail": "RuntimeError: \"normal_kernel_cpu\" not implemented for 'Long'"}
+{"case": 3, "status": "exception", "elapsed": 0.288, "detail": "ValueError: cov_factor must be at least two-dimensional, with optional leading batch dimensions"}
+{"case": 4, "status": "exception", "elapsed": 0.285, "detail": "ValueError: cov_factor must be at least two-dimensional, with optional leading batch dimensions"}

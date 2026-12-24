@@ -1,0 +1,59 @@
+import torch
+from torch.distributions import LowRankMultivariateNormal
+loc = torch.tensor([1.0, 2.0, 3.0])
+cov_factor = torch.tensor([[0.5, 0.1], [0.2, 0.4], [0.3, 0.6]])
+cov_diag = torch.tensor([0.8, 0.9, 1.0])
+dist = LowRankMultivariateNormal(loc, cov_factor, cov_diag)
+samples = dist.rsample((5,))
+assert samples.shape == (5, 3)
+assert torch.isfinite(samples).all()
+log_prob = dist.log_prob(loc)
+assert log_prob.shape == torch.Size([])
+assert torch.isfinite(log_prob)
+expected_cov = cov_factor @ cov_factor.T + torch.diag(cov_diag)
+assert torch.allclose(dist.covariance_matrix, expected_cov)
+=====PROGRAM-BOUNDARY=====
+import torch
+from torch.distributions import LowRankMultivariateNormal
+loc = torch.tensor([[0.0, 1.0, 2.0], [1.0, 2.0, 3.0]])
+cov_factor = torch.tensor([[[0.2], [0.3], [0.4]], [[0.5], [0.1], [0.2]]])
+cov_diag = torch.tensor([[0.7, 0.8, 0.9], [1.0, 1.1, 1.2]])
+dist = LowRankMultivariateNormal(loc, cov_factor, cov_diag)
+assert dist.batch_shape == torch.Size([2])
+assert dist.event_shape == torch.Size([3])
+samples = dist.sample((4,))
+assert samples.shape == (4, 2, 3)
+log_probs = dist.log_prob(loc)
+assert log_probs.shape == (2,)
+assert torch.isfinite(log_probs).all()
+=====PROGRAM-BOUNDARY=====
+import torch
+from torch.distributions import LowRankMultivariateNormal
+loc = torch.tensor([0.0, 1.0, -1.0])
+cov_factor = torch.tensor([[0.2, 0.1], [0.3, 0.5], [0.4, 0.2]])
+cov_diag = torch.tensor([0.7, 0.8, 0.9])
+dist = LowRankMultivariateNormal(loc, cov_factor, cov_diag)
+expected_cov = cov_factor @ cov_factor.T + torch.diag(cov_diag)
+assert torch.allclose(dist.covariance_matrix, expected_cov)
+assert torch.allclose(dist.variance, expected_cov.diagonal())
+entropy = dist.entropy()
+assert entropy.shape == torch.Size([])
+assert torch.isfinite(entropy)
+assert torch.isfinite(dist.log_prob(torch.zeros(3)))
+assert torch.all(dist.variance > 0)
+=====PROGRAM-BOUNDARY=====
+import torch
+from torch.distributions import LowRankMultivariateNormal
+loc = torch.tensor([0.0, 1.0, 2.0], requires_grad=True)
+cov_factor = torch.tensor([[0.2, 0.1], [0.3, 0.4], [0.5, 0.2]], requires_grad=True)
+cov_diag = torch.tensor([0.8, 0.9, 1.0], requires_grad=True)
+dist = LowRankMultivariateNormal(loc, cov_factor, cov_diag)
+value = torch.tensor([0.5, 1.5, 2.5])
+loss = -dist.log_prob(value)
+loss.backward()
+assert loc.grad is not None
+assert cov_factor.grad is not None
+assert cov_diag.grad is not None
+assert torch.isfinite(loc.grad).all()
+assert torch.isfinite(cov_factor.grad).all()
+assert torch.isfinite(cov_diag.grad).all)

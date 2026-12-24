@@ -1,0 +1,75 @@
+import torch
+import torch.optim as optim
+
+params = [torch.tensor(1.0, requires_grad=True)]
+optimizer = optim.SGD(params, lr=0.1)
+def lr_lambda(epoch):
+    return 0.95 ** epoch
+scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lr_lambda=lr_lambda, last_epoch=-1, verbose=False)
+initial_lr = optimizer.param_groups[0]["lr"]
+print(initial_lr)
+for epoch in range(1, 6):
+    optimizer.zero_grad()
+    loss = params[0] ** 2
+    loss.backward()
+    optimizer.step()
+    scheduler.step()
+    current_lr = optimizer.param_groups[0]["lr"]
+    print(f"epoch={epoch}, lr={current_lr:.6f}")
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.optim as optim
+
+params1 = [torch.tensor(1.0, requires_grad=True)]
+params2 = [torch.tensor(2.0, requires_grad=True)]
+optimizer = optim.SGD([{"params": params1, "lr": 0.1}, {"params": params2, "lr": 0.2}])
+lambdas = [lambda epoch: 0.9 ** epoch, lambda epoch: 1.0]
+scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lr_lambda=lambdas, last_epoch=-1, verbose=False)
+print(optimizer.param_groups[0]["lr"], optimizer.param_groups[1]["lr"])
+for epoch in range(3):
+    optimizer.zero_grad()
+    loss = params1[0] * params2[0]
+    loss.backward()
+    optimizer.step()
+    scheduler.step()
+    for group in optimizer.param_groups:
+        print(group["lr"])
+print('done')
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.optim as optim
+
+params = [torch.tensor(1.0, requires_grad=True)]
+optimizer = optim.Adam(params, lr=0.01)
+def lr_lambda(epoch):
+    if epoch < 2:
+        return 0.1
+    return 1.0
+scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lr_lambda=lr_lambda, last_epoch=-1, verbose=True)
+for epoch in range(4):
+    optimizer.zero_grad()
+    loss = params[0].sum()
+    loss.backward()
+    optimizer.step()
+    scheduler.step()
+    print(epoch, optimizer.param_groups[0]["lr"])
+print('done')
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.optim as optim
+
+params = [torch.tensor(1.0, requires_grad=True), torch.tensor(2.0, requires_grad=True)]
+optimizer = optim.SGD(params, lr=0.1)
+lr_lambda = lambda epoch: 0.8 ** epoch
+scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lr_lambda=lr_lambda, last_epoch=0, verbose=False)
+print(scheduler.last_epoch)
+print(optimizer.param_groups[0]["lr"])
+for epoch in range(1, 4):
+    scheduler.step(epoch)
+    print(epoch, optimizer.param_groups[0]["lr"])
+    optimizer.zero_grad()
+    loss = params[0] * params[1]
+    loss.backward()
+    optimizer.step()
+print(scheduler.last_epoch)
+print('done')

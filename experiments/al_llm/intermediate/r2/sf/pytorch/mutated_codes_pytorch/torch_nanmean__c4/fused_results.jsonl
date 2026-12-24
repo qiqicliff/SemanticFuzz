@@ -1,0 +1,10 @@
+{"case": 0, "status": "success", "elapsed": 0.631, "detail": ""}
+{"case": 1, "status": "exception", "elapsed": 0.633, "detail": "TypeError: nanmean(): argument 'dim' must be tuple of ints, not bool"}
+{"case": 2, "status": "exception", "elapsed": 0.628, "detail": "TypeError: nanmean(): argument 'dim' must be tuple of ints, not bool"}
+{"case": 3, "status": "exception", "elapsed": 0.655, "detail": "TypeError: nanmean(): argument 'keepdim' must be bool, not int"}
+{"case": 4, "status": "exception", "elapsed": 0.702, "detail": "TypeError: nanmean(): argument 'keepdim' must be bool, not int"}
+{"case": 0, "status": "success", "elapsed": 0.627, "detail": ""}
+{"case": 1, "status": "exception", "elapsed": 0.283, "detail": "TypeError: nanmean(): argument 'dim' must be tuple of ints, not bool"}
+{"case": 2, "status": "exception", "elapsed": 0.28, "detail": "TypeError: nanmean(): argument 'dim' must be tuple of ints, not bool"}
+{"case": 3, "status": "exception", "elapsed": 0.302, "detail": "TypeError: nanmean(): argument 'keepdim' must be bool, not int"}
+{"case": 4, "status": "exception", "elapsed": 0.284, "detail": "TypeError: nanmean(): argument 'keepdim' must be bool, not int"}

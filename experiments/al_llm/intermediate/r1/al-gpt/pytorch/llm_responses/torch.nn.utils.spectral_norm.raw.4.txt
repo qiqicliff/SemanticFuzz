@@ -1,0 +1,78 @@
+import torch
+import torch.nn as nn
+torch.manual_seed(0)
+module = nn.Conv2d(4, 8, 3, padding=1)
+before = module.weight.detach().clone()
+wrapped = torch.nn.utils.spectral_norm(
+    module, n_power_iterations=1, eps=1e-12, dim=0, name="weight")
+assert wrapped is module
+assert torch.equal(module.weight_orig, before)
+assert hasattr(module, "weight_u")
+inputs = torch.randn(2, 4, 12, 12)
+outputs = wrapped(inputs)
+assert outputs.shape == (2, 8, 12, 12)
+assert torch.isfinite(outputs).all()
+objective = outputs.square().mean()
+objective.backward()
+assert module.weight_orig.grad is not None
+print(float(outputs.mean()))
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn as nn
+torch.manual_seed(1)
+module = nn.Linear(10, 6, bias=False)
+module.weight.data.uniform_(-0.5, 0.5)
+wrapped = torch.nn.utils.spectral_norm(
+    module, n_power_iterations=3, eps=1e-6, dim=0)
+assert wrapped is module
+x = torch.randn(5, 10)
+result = module(x)
+assert result.shape == (5, 6)
+assert hasattr(module, "weight_orig")
+first_norm = torch.linalg.matrix_norm(module.weight.detach(), 2)
+assert torch.isfinite(first_norm)
+module.zero_grad()
+result.sum().backward()
+assert module.weight_orig.grad is not None
+assert torch.isfinite(module.weight_orig.grad).all()
+print(float(first_norm))
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn as nn
+torch.manual_seed(2)
+module = nn.ConvTranspose2d(3, 5, kernel_size=4, stride=2, padding=1)
+wrapped = torch.nn.utils.spectral_norm(
+    module, n_power_iterations=2, eps=1e-8, dim=1, name="weight")
+assert wrapped is module
+assert module.weight_orig.shape == (3, 5, 4, 4)
+x = torch.randn(2, 3, 8, 8)
+output = wrapped(x)
+assert output.shape == (2, 5, 16, 16)
+assert hasattr(module, "weight_v")
+assert hasattr(module, "weight_u")
+metric = output.abs().mean()
+module.zero_grad()
+metric.backward()
+assert module.weight_orig.grad is not None
+assert torch.isfinite(module.weight_orig.grad).all()
+print(float(metric))
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn as nn
+class KernelLayer(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.kernel = nn.Parameter(torch.randn(7, 4))
+    def forward(self, x):
+        return x @ self.kernel.t()
+torch.manual_seed(3)
+module = KernelLayer()
+wrapped = torch.nn.utils.spectral_norm(
+    module, n_power_iterations=1, eps=1e-12, dim=0, name="kernel")
+assert wrapped is module
+assert hasattr(module, "kernel_orig")
+x = torch.randn(6, 4)
+output = wrapped(x)
+assert output.shape == (6, 7)
+output.mean().backward()
+assert module.kernel_orig.grad is not None

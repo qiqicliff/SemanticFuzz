@@ -1,0 +1,71 @@
+import torch
+input_tensor = torch.tensor([1, -2, 3, 0], dtype=torch.int32)
+result = torch.bitwise_not(input_tensor)
+expected = torch.tensor([-2, 1, -4, -1], dtype=torch.int32)
+assert torch.equal(result, expected)
+assert result.dtype == torch.int32
+assert result.shape == input_tensor.shape
+assert torch.equal(torch.bitwise_not(result), input_tensor)
+assert torch.all(torch.bitwise_not(input_tensor) == expected)
+assert result[0].item() == -2
+assert result[1].item() == 1
+assert result[2].item() == -4
+assert result[3].item() == -1
+assert result.device == input_tensor.device
+assert result.is_contiguous()
+print(result)
+
+import torch
+input_tensor = torch.tensor([True, False, False, True], dtype=torch.bool)
+result = torch.bitwise_not(input_tensor)
+expected = torch.tensor([False, True, True, False], dtype=torch.bool)
+assert torch.equal(result, expected)
+assert result.dtype == torch.bool
+assert result.shape == input_tensor.shape
+assert torch.equal(torch.bitwise_not(result), input_tensor)
+assert result[0].item() is False
+assert result[1].item() is True
+assert result[2].item() is True
+assert result[3].item() is False
+assert result.device == input_tensor.device
+assert result.is_contiguous()
+assert torch.equal(result, input_tensor.logical_not())
+print(result)
+
+import torch
+input_tensor = torch.tensor([[0, 1, -1], [7, -8, 42]], dtype=torch.int64)
+result = torch.bitwise_not(input_tensor)
+expected = torch.tensor([[-1, -2, 0], [-8, 7, -43]], dtype=torch.int64)
+assert torch.equal(result, expected)
+assert result.dtype == torch.int64
+assert result.shape == (2, 3)
+assert torch.equal(torch.bitwise_not(result), input_tensor)
+assert result[0, 0].item() == -1
+assert result[0, 1].item() == -2
+assert result[0, 2].item() == 0
+assert result[1, 0].item() == -8
+assert result[1, 1].item() == 7
+assert result[1, 2].item() == -43
+assert result.device == input_tensor.device
+assert result.is_contiguous()
+print(result)
+
+import torch
+input_tensor = torch.tensor([], dtype=torch.uint8)
+result = torch.bitwise_not(input_tensor)
+expected = torch.tensor([], dtype=torch.uint8)
+assert torch.equal(result, expected)
+assert result.dtype == torch.uint8
+assert result.shape == (0,)
+assert result.numel() == 0
+assert torch.equal(torch.bitwise_not(result), input_tensor)
+assert result.device == input_tensor.device
+assert result.is_contiguous()
+input_tensor = torch.tensor([0, 1, 127, 255], dtype=torch.uint8)
+result = torch.bitwise_not(input_tensor)
+expected = torch.tensor([255, 254, 128, 0], dtype=torch.uint8)
+assert torch.equal(result, expected)
+assert result.dtype == torch.uint8
+assert result.shape == input_tensor.shape
+assert torch.equal(torch.bitwise_not(result), input_tensor)
+print(result)

@@ -1,0 +1,10 @@
+{"case": 0, "status": "success", "elapsed": 0.631, "detail": ""}
+{"case": 1, "status": "success", "elapsed": 0.642, "detail": ""}
+{"case": 2, "status": "success", "elapsed": 0.667, "detail": ""}
+{"case": 3, "status": "success", "elapsed": 0.701, "detail": ""}
+{"case": 4, "status": "exception", "elapsed": 0.699, "detail": "AssertionError: "}
+{"case": 0, "status": "success", "elapsed": 0.679, "detail": ""}
+{"case": 1, "status": "success", "elapsed": 0.318, "detail": ""}
+{"case": 2, "status": "success", "elapsed": 0.286, "detail": ""}
+{"case": 3, "status": "success", "elapsed": 0.288, "detail": ""}
+{"case": 4, "status": "exception", "elapsed": 0.284, "detail": "AssertionError: "}

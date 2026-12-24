@@ -1,0 +1,20 @@
+import torch
+input_data = torch.randn(3, 4, 5, dtype=torch.float32)
+var, mean = torch.var_mean(input_data, dim=None, correction=1, keepdim=False)
+print("input shape:", input_data.shape)
+print("input dtype:", input_data.dtype)
+print("var shape:", var.shape)
+print("mean shape:", mean.shape)
+print("var dtype:", var.dtype)
+print("mean dtype:", mean.dtype)
+print("var value:", var.item())
+print("mean value:", mean.item())
+expected_var = input_data.var(dim=None, correction=1)
+expected_mean = input_data.mean(dim=None)
+print("expected var:", expected_var.item())
+print("expected mean:", expected_mean.item())
+assert torch.allclose(var, expected_var)
+assert torch.allclose(mean, expected_mean)
+assert var.dtype == torch.float32
+assert mean.dtype == torch.float32
+print("program1 passed")

@@ -1,0 +1,39 @@
+import torch
+import torch.ao.nn.quantized.functional as qf
+x = torch.randn(1, 3, 10, 10)
+x_q = torch.quantize_per_tensor(x, scale=0.1, zero_point=10, dtype=torch.qint8)
+output = qf.max_pool2d(x_q, kernel_size=3, stride=1, padding=0, dilation=1, ceil_mode=False, return_indices=False)
+assert output.dtype == torch.qint8
+assert output.shape == torch.Size([1, 3, 8, 8])
+assert output.q_scale() == 0.1
+assert output.q_zero_point() == 10
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.ao.nn.quantized.functional as qf
+x = torch.randn(2, 4, 12, 9)
+x_q = torch.quantize_per_tensor(x, scale=0.2, zero_point=5, dtype=torch.qint8)
+output = qf.max_pool2d(x_q, kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=True, return_indices=False)
+assert output.dtype == torch.qint8
+assert output.shape == torch.Size([2, 4, 6, 5])
+assert output.q_scale() == 0.2
+assert output.q_zero_point() == 5
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.ao.nn.quantized.functional as qf
+x = torch.randn(1, 2, 11, 11)
+x_q = torch.quantize_per_tensor(x, scale=0.05, zero_point=0, dtype=torch.qint8)
+output = qf.max_pool2d(x_q, kernel_size=3, stride=2, padding=1, dilation=1, ceil_mode=False, return_indices=False)
+assert output.dtype == torch.qint8
+assert output.shape == torch.Size([1, 2, 6, 6])
+assert output.q_scale() == 0.05
+assert output.q_zero_point() == 0
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.ao.nn.quantized.functional as qf
+x = torch.randn(1, 2, 8, 7)
+x_q = torch.quantize_per_tensor(x, scale=0.15, zero_point=-3, dtype=torch.qint8)
+output = qf.max_pool2d(x_q, kernel_size=2, stride=2, padding=0, dilation=2, ceil_mode=False, return_indices=False)
+assert output.dtype == torch.qint8
+assert output.shape == torch.Size([1, 2, 3, 3])
+assert output.q_scale() == 0.15
+assert output.q_zero_point() == -3

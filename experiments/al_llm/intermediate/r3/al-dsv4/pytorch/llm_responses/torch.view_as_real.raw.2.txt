@@ -1,0 +1,55 @@
+import torch
+torch.manual_seed(0)
+input_tensor = torch.complex(torch.randn(3, 4), torch.randn(3, 4))
+output_tensor = torch.view_as_real(input_tensor)
+print(output_tensor.shape)
+print(output_tensor.dtype)
+print(output_tensor.is_contiguous())
+assert output_tensor.shape == (3, 4, 2)
+assert output_tensor.dtype == torch.float32
+assert torch.equal(output_tensor[..., 0], input_tensor.real)
+assert torch.equal(output_tensor[..., 1], input_tensor.imag)
+assert output_tensor.stride() == input_tensor.stride() + (1,)
+print("ok")
+=====PROGRAM-BOUNDARY=====
+import torch
+a = torch.randn(2, 3, dtype=torch.float64)
+b = torch.randn(2, 3, dtype=torch.float64)
+z = torch.complex(a, b)
+out = torch.view_as_real(z)
+assert out.dtype == torch.float64
+assert out.shape == (2, 3, 2)
+assert out[..., 0].dtype == torch.float64
+assert torch.allclose(out[..., 0], a)
+assert torch.allclose(out[..., 1], b)
+print(out.shape)
+print(out.dtype)
+print(out)
+=====PROGRAM-BOUNDARY=====
+import torch
+z = torch.tensor([1+2j, 3-4j, 5+6j])
+out = torch.view_as_real(z)
+assert torch.is_complex(z)
+assert out.shape == (3, 2)
+assert out.dtype == torch.float32
+assert out[0, 0] == 1
+assert out[0, 1] == 2
+out[1, 0] = 10
+out[1, 1] = -20
+assert z[1] == 10-20j
+print(out)
+print(z)
+=====PROGRAM-BOUNDARY=====
+import torch
+torch.manual_seed(7)
+real = torch.randn(2, 3, 4)
+imag = torch.randn(2, 3, 4)
+z = torch.complex(real, imag)
+out = torch.view_as_real(z)
+assert out.shape == (2, 3, 4, 2)
+assert out.dtype == torch.float32
+assert torch.equal(out[..., 0], real)
+assert torch.equal(out[..., 1], imag)
+assert out.size(-1) == 2
+print(out.shape)
+print(out)

@@ -1,0 +1,88 @@
+import torch
+input_data = torch.tensor([[1.0, 2.0, 3.0],
+                           [4.0, 5.0, 6.0]])
+dim = 0
+correction = 1
+keepdim = False
+result = torch.var(input_data,
+                   dim=dim,
+                   correction=correction,
+                   keepdim=keepdim)
+expected = torch.tensor([4.5, 4.5, 4.5])
+print(result)
+print(result.shape)
+assert result.shape == (3,)
+assert torch.allclose(result, expected)
+assert result.dtype == input_data.dtype
+assert not keepdim
+assert dim == 0
+assert correction == 1
+=====PROGRAM-BOUNDARY=====
+import torch
+input_data = torch.tensor([[2.0, 4.0, 6.0],
+                           [8.0, 10.0, 12.0],
+                           [14.0, 16.0, 18.0]])
+dim = 1
+correction = 0
+keepdim = True
+result = torch.var(input_data,
+                   dim=dim,
+                   correction=correction,
+                   keepdim=keepdim)
+expected = torch.tensor([[8.0 / 3.0],
+                         [8.0 / 3.0],
+                         [8.0 / 3.0]])
+print(result)
+print(result.shape)
+assert result.shape == (3, 1)
+assert torch.allclose(result, expected)
+assert result.size(dim) == 1
+assert keepdim is True
+assert correction == 0
+=====PROGRAM-BOUNDARY=====
+import torch
+input_data = torch.tensor([[1.0, 3.0],
+                           [5.0, 7.0],
+                           [9.0, 11.0],
+                           [13.0, 15.0]])
+output = torch.empty(2)
+dim = 0
+correction = 1
+keepdim = False
+returned = torch.var(input_data,
+                     dim=dim,
+                     correction=correction,
+                     keepdim=keepdim,
+                     out=output)
+expected = torch.tensor([20.0, 20.0])
+print(returned)
+print(output)
+assert returned is output
+assert output.shape == (2,)
+assert torch.allclose(output, expected)
+assert torch.equal(returned, output)
+assert not keepdim
+assert dim == 0
+assert correction == 1
+=====PROGRAM-BOUNDARY=====
+import torch
+input_data = torch.arange(1.0, 25.0).reshape(4, 6)
+dim = 1
+correction = 2
+keepdim = True
+result = torch.var(input_data,
+                   dim=dim,
+                   correction=correction,
+                   keepdim=keepdim)
+manual = input_data - input_data.mean(dim=dim, keepdim=True)
+expected = (manual.square().sum(dim=dim, keepdim=True) /
+            (input_data.size(dim) - correction))
+print(result)
+print(result.shape)
+assert result.shape == (4, 1)
+assert torch.allclose(result, expected)
+assert result.size(1) == 1
+assert result.size(0) == input_data.size(0)
+assert keepdim
+assert correction == 2
+assert dim == 1

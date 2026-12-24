@@ -1,0 +1,12 @@
+import torch
+input_tensor = torch.randn(2, 3, 4, 5, dtype=torch.float32, device="cpu")
+result = torch.randn_like(input_tensor, dtype=torch.float32, layout=torch.strided, device="cpu", requires_grad=False, memory_format=torch.channels_last)
+print("shape:", result.shape)
+print("dtype:", result.dtype)
+print("device:", result.device)
+print("requires_grad:", result.requires_grad)
+print("channels_last:", result.is_contiguous(memory_format=torch.channels_last))
+print("mean:", result.mean().item())
+print("std:", result.std().item())
+print("numel:", result.numel())
+print("done")

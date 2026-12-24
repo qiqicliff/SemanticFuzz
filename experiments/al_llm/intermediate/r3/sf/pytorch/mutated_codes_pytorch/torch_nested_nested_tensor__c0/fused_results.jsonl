@@ -1,0 +1,54 @@
+{"case": 0, "status": "exception", "elapsed": 1.949, "detail": "RuntimeError: select(): not supported for NestedTensor on dim=0"}
+{"case": 1, "status": "exception", "elapsed": 1.177, "detail": "TypeError: to() received an invalid combination of arguments - got (dtype=float, device=str, ), but expected one of:\n * (torch.device device = None, torch.dtype dtype = None, bool non_blocking = False"}
+{"case": 2, "status": "exception", "elapsed": 1.705, "detail": "RuntimeError: select(): not supported for NestedTensor on dim=0"}
+{"case": 3, "status": "exception", "elapsed": 1.664, "detail": "RuntimeError: select(): not supported for NestedTensor on dim=0"}
+{"case": 4, "status": "exception", "elapsed": 1.869, "detail": "RuntimeError: select(): not supported for NestedTensor on dim=0"}
+{"case": 5, "status": "exception", "elapsed": 1.619, "detail": "RuntimeError: select(): not supported for NestedTensor on dim=0"}
+{"case": 6, "status": "exception", "elapsed": 4.246, "detail": "InternalTorchDynamoError: No module named '__fused_case__'"}
+{"case": 7, "status": "exception", "elapsed": 1.643, "detail": "RuntimeError: select(): not supported for NestedTensor on dim=0"}
+{"case": 8, "status": "exception", "elapsed": 1.633, "detail": "RuntimeError: select(): not supported for NestedTensor on dim=0"}
+{"case": 9, "status": "success", "elapsed": 1.584, "detail": ""}
+{"case": 10, "status": "exception", "elapsed": 1.678, "detail": "RuntimeError: select(): not supported for NestedTensor on dim=0"}
+{"case": 11, "status": "exception", "elapsed": 1.693, "detail": "RuntimeError: select(): not supported for NestedTensor on dim=0"}
+{"case": 12, "status": "exception", "elapsed": 1.67, "detail": "RuntimeError: select(): not supported for NestedTensor on dim=0"}
+{"case": 13, "status": "exception", "elapsed": 1.667, "detail": "RuntimeError: select(): not supported for NestedTensor on dim=0"}
+{"case": 4, "status": "exception", "elapsed": 1.828, "detail": "RuntimeError: select(): not supported for NestedTensor on dim=0"}
+{"case": 5, "status": "exception", "elapsed": 1.694, "detail": "RuntimeError: select(): not supported for NestedTensor on dim=0"}
+{"case": 6, "status": "exception", "elapsed": 4.281, "detail": "InternalTorchDynamoError: No module named '__fused_case__'"}
+{"case": 7, "status": "exception", "elapsed": 1.605, "detail": "RuntimeError: select(): not supported for NestedTensor on dim=0"}
+{"case": 8, "status": "exception", "elapsed": 1.602, "detail": "RuntimeError: select(): not supported for NestedTensor on dim=0"}
+{"case": 9, "status": "success", "elapsed": 1.638, "detail": ""}
+{"case": 10, "status": "exception", "elapsed": 1.68, "detail": "RuntimeError: select(): not supported for NestedTensor on dim=0"}
+{"case": 11, "status": "exception", "elapsed": 1.626, "detail": "RuntimeError: select(): not supported for NestedTensor on dim=0"}
+{"case": 12, "status": "exception", "elapsed": 1.633, "detail": "RuntimeError: select(): not supported for NestedTensor on dim=0"}
+{"case": 13, "status": "exception", "elapsed": 1.634, "detail": "RuntimeError: select(): not supported for NestedTensor on dim=0"}
+{"case": 14, "status": "success", "elapsed": 1.826, "detail": ""}
+{"case": 15, "status": "success", "elapsed": 1.659, "detail": ""}
+{"case": 16, "status": "success", "elapsed": 1.775, "detail": ""}
+{"case": 17, "status": "success", "elapsed": 1.573, "detail": ""}
+{"case": 18, "status": "success", "elapsed": 1.567, "detail": ""}
+{"case": 19, "status": "success", "elapsed": 1.588, "detail": ""}
+{"case": 20, "status": "success", "elapsed": 1.645, "detail": ""}
+{"case": 21, "status": "success", "elapsed": 1.769, "detail": ""}
+{"case": 4, "status": "exception", "elapsed": 2.426, "detail": "RuntimeError: select(): not supported for NestedTensor on dim=0"}
+{"case": 5, "status": "exception", "elapsed": 0.336, "detail": "RuntimeError: select(): not supported for NestedTensor on dim=0"}
+{"case": 6, "status": "exception", "elapsed": 3.395, "detail": "InternalTorchDynamoError: No module named '__fused_case__'"}
+{"case": 7, "status": "exception", "elapsed": 0.299, "detail": "RuntimeError: select(): not supported for NestedTensor on dim=0"}
+{"case": 8, "status": "exception", "elapsed": 0.297, "detail": "RuntimeError: select(): not supported for NestedTensor on dim=0"}
+{"case": 9, "status": "success", "elapsed": 0.3, "detail": ""}
+{"case": 10, "status": "exception", "elapsed": 0.295, "detail": "RuntimeError: select(): not supported for NestedTensor on dim=0"}
+{"case": 11, "status": "exception", "elapsed": 0.315, "detail": "RuntimeError: select(): not supported for NestedTensor on dim=0"}
+{"case": 12, "status": "exception", "elapsed": 0.311, "detail": "RuntimeError: select(): not supported for NestedTensor on dim=0"}
+{"case": 13, "status": "exception", "elapsed": 0.294, "detail": "RuntimeError: select(): not supported for NestedTensor on dim=0"}
+{"case": 14, "status": "success", "elapsed": 0.299, "detail": ""}
+{"case": 15, "status": "success", "elapsed": 0.296, "detail": ""}
+{"case": 16, "status": "success", "elapsed": 0.294, "detail": ""}
+{"case": 17, "status": "success", "elapsed": 0.28, "detail": ""}
+{"case": 18, "status": "success", "elapsed": 0.279, "detail": ""}
+{"case": 19, "status": "success", "elapsed": 0.352, "detail": ""}
+{"case": 20, "status": "success", "elapsed": 0.294, "detail": ""}
+{"case": 21, "status": "success", "elapsed": 0.365, "detail": ""}
+{"case": 0, "status": "exception", "elapsed": 0.292, "detail": "RuntimeError: select(): not supported for NestedTensor on dim=0"}
+{"case": 1, "status": "exception", "elapsed": 0.288, "detail": "TypeError: to() received an invalid combination of arguments - got (dtype=float, device=str, ), but expected one of:\n * (torch.device device = None, torch.dtype dtype = None, bool non_blocking = False"}
+{"case": 2, "status": "exception", "elapsed": 0.291, "detail": "RuntimeError: select(): not supported for NestedTensor on dim=0"}
+{"case": 3, "status": "exception", "elapsed": 0.292, "detail": "RuntimeError: select(): not supported for NestedTensor on dim=0"}

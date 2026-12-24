@@ -1,0 +1,17 @@
+{
+  "backend": "gpt",
+  "model": "gpt-6-sol",
+  "endpoint": "https://coderapi.vip/v1/chat/completions",
+  "mode": "match-variants (批量生成 n 程序/调用，非思考，temperature>0 提多样性，追平 SF 有效程序数)",
+  "prompt_mode": "sf_semantic_template",
+  "match": {
+    "targets_file": "/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/samples/pytorch/round3.targets.json",
+    "targets_n": 10,
+    "temperature": 0.7,
+    "batch_n": 24,
+    "max_topup": 4,
+    "overshoot": 1.0
+  },
+  "max_tokens": 16384,
+  "note": "LLM 直生成批量匹配 SF 变体数（有效=语法正确+success/exception）"
+}

@@ -1,0 +1,68 @@
+{
+  "torch.neg": {
+    "generated": [
+      "0v0"
+    ]
+  },
+  "torch.fx.symbolic_trace": {
+    "generated": [
+      "0v0",
+      "1v0",
+      "2v0",
+      "3v0",
+      "4v0"
+    ]
+  },
+  "torch.logaddexp": {
+    "generated": [
+      "0v0",
+      "1v0",
+      "2v0"
+    ]
+  },
+  "torch.nn.functional.tanhshrink": {
+    "generated": [
+      "0v0"
+    ]
+  },
+  "torch.special.i0e": {
+    "generated": [
+      "0v0"
+    ]
+  },
+  "torch.nested.nested_tensor": {
+    "generated": [
+      "0v0"
+    ]
+  },
+  "torch.div": {
+    "generated": [
+      "0v0",
+      "1v0",
+      "2v0",
+      "3v0",
+      "4v0",
+      "5v0",
+      "6v0"
+    ]
+  },
+  "torch.view_as_real": {
+    "generated": [
+      "0v0"
+    ]
+  },
+  "torch.randn_like": {
+    "generated": [
+      "0v0",
+      "1v0"
+    ]
+  },
+  "torch.optim.lr_scheduler.LambdaLR": {
+    "generated": [
+      "0v0",
+      "1v0",
+      "2v0",
+      "3v0"
+    ]
+  }
+}

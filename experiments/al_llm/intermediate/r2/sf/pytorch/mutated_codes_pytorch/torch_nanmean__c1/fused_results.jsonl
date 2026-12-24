@@ -1,0 +1,10 @@
+{"case": 0, "status": "success", "elapsed": 0.711, "detail": ""}
+{"case": 1, "status": "exception", "elapsed": 0.622, "detail": "RuntimeError: nanmean(): expected input to have floating point or complex dtype but got Long"}
+{"case": 2, "status": "exception", "elapsed": 0.617, "detail": "RuntimeError: nanmean(): expected input to have floating point or complex dtype but got Long"}
+{"case": 3, "status": "exception", "elapsed": 0.645, "detail": "AssertionError: "}
+{"case": 4, "status": "exception", "elapsed": 0.636, "detail": "TypeError: nanmean(): argument 'dim' must be tuple of ints, not bool"}
+{"case": 0, "status": "success", "elapsed": 0.665, "detail": ""}
+{"case": 1, "status": "exception", "elapsed": 0.285, "detail": "RuntimeError: nanmean(): expected input to have floating point or complex dtype but got Long"}
+{"case": 2, "status": "exception", "elapsed": 0.281, "detail": "RuntimeError: nanmean(): expected input to have floating point or complex dtype but got Long"}
+{"case": 3, "status": "exception", "elapsed": 0.292, "detail": "AssertionError: "}
+{"case": 4, "status": "exception", "elapsed": 0.29, "detail": "TypeError: nanmean(): argument 'dim' must be tuple of ints, not bool"}

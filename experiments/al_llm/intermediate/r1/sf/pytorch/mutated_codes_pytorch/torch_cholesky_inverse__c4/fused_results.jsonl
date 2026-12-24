@@ -1,0 +1,15 @@
+{"case": 0, "status": "success", "elapsed": 0.652, "detail": ""}
+{"case": 1, "status": "exception", "elapsed": 0.617, "detail": "RuntimeError: cholesky_inverse: The input tensor A must have at least 2 dimensions."}
+{"case": 2, "status": "exception", "elapsed": 0.621, "detail": "RuntimeError: cholesky_inverse: The input tensor A must have at least 2 dimensions."}
+{"case": 3, "status": "exception", "elapsed": 0.69, "detail": "RuntimeError: cholesky_inverse: The input tensor A must have at least 2 dimensions."}
+{"case": 4, "status": "exception", "elapsed": 0.712, "detail": "RuntimeError: cholesky_inverse: The input tensor A must have at least 2 dimensions."}
+{"case": 0, "status": "success", "elapsed": 0.641, "detail": ""}
+{"case": 1, "status": "exception", "elapsed": 0.297, "detail": "RuntimeError: cholesky_inverse: The input tensor A must have at least 2 dimensions."}
+{"case": 2, "status": "exception", "elapsed": 0.299, "detail": "RuntimeError: cholesky_inverse: The input tensor A must have at least 2 dimensions."}
+{"case": 3, "status": "exception", "elapsed": 0.294, "detail": "RuntimeError: cholesky_inverse: The input tensor A must have at least 2 dimensions."}
+{"case": 4, "status": "exception", "elapsed": 0.286, "detail": "RuntimeError: cholesky_inverse: The input tensor A must have at least 2 dimensions."}
+{"case": 0, "status": "success", "elapsed": 0.621, "detail": ""}
+{"case": 1, "status": "exception", "elapsed": 0.33, "detail": "RuntimeError: cholesky_inverse: The input tensor A must have at least 2 dimensions."}
+{"case": 2, "status": "exception", "elapsed": 0.287, "detail": "RuntimeError: cholesky_inverse: The input tensor A must have at least 2 dimensions."}
+{"case": 3, "status": "exception", "elapsed": 0.286, "detail": "RuntimeError: cholesky_inverse: The input tensor A must have at least 2 dimensions."}
+{"case": 4, "status": "exception", "elapsed": 0.282, "detail": "RuntimeError: cholesky_inverse: The input tensor A must have at least 2 dimensions."}

@@ -1,0 +1,23 @@
+import torch
+
+input_tensor = torch.tensor([[1.0], [2.0], [4.0]])
+other_tensor = torch.tensor([[2.0, 4.0, 8.0, 1.0]])
+result = torch.div(input=input_tensor, other=other_tensor)
+print("Input shape:", input_tensor.shape)
+print("Other shape:", other_tensor.shape)
+print("Result shape:", result.shape)
+print("Result dtype:", result.dtype)
+print("Result:")
+print(result)
+expected = torch.tensor([[0.5, 0.25, 0.125, 1.0], [1.0, 0.5, 0.25, 2.0], [2.0, 1.0, 0.5, 4.0]])
+print("Expected:")
+print(expected)
+print("All close:", torch.allclose(result, expected))
+manual = input_tensor / other_tensor
+print("Manual broadcast result:")
+print(manual)
+print("Matches manual:", torch.equal(result, manual))
+assert result.shape == (3, 4)
+assert torch.allclose(result, expected)
+assert torch.equal(result, manual)
+print("Keyword broadcasting test passed.")

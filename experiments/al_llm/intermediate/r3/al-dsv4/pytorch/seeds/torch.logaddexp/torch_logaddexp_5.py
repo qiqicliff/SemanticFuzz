@@ -1,0 +1,23 @@
+import torch
+a = torch.tensor([[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]])
+b = torch.tensor([1.0, 0.0, -1.0])
+out = torch.empty_like(a)
+torch.logaddexp(a, b, out=out)
+manual = torch.log(torch.exp(a) + torch.exp(b))
+assert torch.allclose(out, manual)
+print("a:", a)
+print("b:", b)
+print("out:", out)
+print("manual:", manual)
+print("broadcast ok")
+assert out.shape == a.shape
+assert out.dtype == torch.float32
+print("shape:", out.shape)
+print("dtype:", out.dtype)
+print("max:", out.max())
+print("min:", out.min())
+print("sum:", out.sum())
+print("first row:", out[0])
+print("second row:", out[1])
+print("transposed:", out.t())
+print("done")

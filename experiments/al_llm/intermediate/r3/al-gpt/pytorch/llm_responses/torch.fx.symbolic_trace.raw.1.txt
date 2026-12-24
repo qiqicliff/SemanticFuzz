@@ -1,0 +1,72 @@
+import torch
+import torch.fx
+
+class SimpleModule(torch.nn.Module):
+    def forward(self, x):
+        return torch.relu(x + 1)
+
+model = SimpleModule()
+input_data = torch.randn(3, 4)
+graph_module = torch.fx.symbolic_trace(model)
+output = graph_module(input_data)
+expected = torch.relu(input_data + 1)
+assert isinstance(graph_module, torch.fx.GraphModule)
+assert torch.allclose(output, expected)
+print(graph_module)
+
+=====PROGRAM-BOUNDARY=====
+
+import torch
+import torch.fx
+
+class ScaledModule(torch.nn.Module):
+    def forward(self, x, scale=1):
+        return torch.relu(x * scale)
+
+model = ScaledModule()
+input_data = torch.randn(2, 3)
+graph_module = torch.fx.symbolic_trace(model, concrete_args={"scale": 2})
+output = graph_module(input_data)
+expected = torch.relu(input_data * 2)
+assert isinstance(graph_module, torch.fx.GraphModule)
+assert torch.allclose(output, expected)
+print(graph_module)
+
+=====PROGRAM-BOUNDARY=====
+
+import torch
+import torch.fx
+
+def transform(x, bias=1):
+    return torch.sigmoid(x + bias)
+
+input_data = torch.randn(4, 5)
+graph_module = torch.fx.symbolic_trace(
+    transform,
+    concrete_args={"bias": 3}
+)
+output = graph_module(input_data)
+expected = torch.sigmoid(input_data + 3)
+assert isinstance(graph_module, torch.fx.GraphModule)
+assert torch.allclose(output, expected)
+print(graph_module)
+
+=====PROGRAM-BOUNDARY=====
+
+import torch
+import torch.fx
+
+class MatrixModule(torch.nn.Module):
+    def forward(self, x, weight):
+        return torch.relu(torch.matmul(x, weight))
+
+model = MatrixModule()
+input_data = torch.randn(3, 2)
+weight = torch.randn(2, 4)
+graph_module = torch.fx.symbolic_trace(model)
+output = graph_module(input_data, weight)
+expected = torch.relu(torch.matmul(input_data, weight))
+assert isinstance(graph_module, torch.fx.GraphModule)
+assert output.shape == (3, 4)
+assert torch.allclose(output, expected)
+print(graph_module)

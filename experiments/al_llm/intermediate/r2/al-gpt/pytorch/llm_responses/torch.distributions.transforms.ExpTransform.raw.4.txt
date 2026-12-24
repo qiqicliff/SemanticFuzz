@@ -1,0 +1,50 @@
+import torch
+from torch.distributions.transforms import ExpTransform
+
+x = torch.tensor([1.0, 2.0, -1.0], dtype=torch.float32)
+transform = ExpTransform(cache_size=1)
+y = transform(x)
+shape = transform.inv(y).shape
+assert shape == x.shape
+assert torch.allclose(transform.inv(y), x)
+assert torch.all(y > 0)
+assert torch.allclose(y, torch.exp(x))
+print(shape)
+=====PROGRAM-BOUNDARY=====
+import torch
+from torch.distributions.transforms import ExpTransform
+
+x = torch.randn(2, 3, dtype=torch.float32)
+transform = ExpTransform(cache_size=0)
+y = transform(x)
+inverse = transform.inv(y)
+assert inverse.shape == y.shape
+assert torch.allclose(inverse, x)
+assert torch.all(y > 0)
+print(y.shape)
+=====PROGRAM-BOUNDARY=====
+import torch
+from torch.distributions.transforms import ExpTransform
+
+x = torch.tensor([[0.0, 1.0], [-1.0, 2.0]], dtype=torch.float64)
+transform = ExpTransform(cache_size=1)
+y = transform(x)
+output_shape = y.shape
+inverse_shape = transform.inv(y).shape
+assert output_shape == x.shape
+assert inverse_shape == output_shape
+assert torch.allclose(transform.inv(y), x)
+print(inverse_shape)
+=====PROGRAM-BOUNDARY=====
+import torch
+from torch.distributions.transforms import ExpTransform
+
+x = torch.tensor([0.5, -0.5, 1.5], dtype=torch.float32)
+transform = ExpTransform(cache_size=1)
+y = transform(x)
+restored = transform.inv(y)
+assert restored.shape == y.shape
+assert restored.numel() == x.numel()
+assert torch.allclose(restored, x)
+assert torch.all(y > 0)
+print(restored.shape)

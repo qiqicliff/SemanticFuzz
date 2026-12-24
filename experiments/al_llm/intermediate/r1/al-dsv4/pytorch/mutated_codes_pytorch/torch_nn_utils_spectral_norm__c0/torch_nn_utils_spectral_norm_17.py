@@ -1,0 +1,18 @@
+import torch
+import torch.nn as nn
+input_tensor = torch.randn(5, 6)
+module = nn.Linear(6, 7)
+module.weight.data.copy_(torch.randn(7, 6))
+torch.nn.utils.spectral_norm(module, n_power_iterations=5, eps=1e-08, dim=1, name='weight')
+print(module.weight_orig.shape)
+print(module.weight_u.shape)
+print(module.weight_v.shape)
+out = module(input_tensor)
+print(out.shape)
+print(module.weight.shape)
+print(module.parametrizations.weight[0].dim)
+print(module.parametrizations.weight[0].eps)
+print(module.parametrizations.weight[0].n_power_iterations)
+print(module.weight_orig is not None)
+print(module.weight_u is not None)
+print(module.weight_v is not None)

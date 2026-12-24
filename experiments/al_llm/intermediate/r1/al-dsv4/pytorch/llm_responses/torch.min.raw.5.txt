@@ -1,0 +1,58 @@
+import torch
+
+input_tensor = torch.tensor([3.0, 1.0, 4.0, 2.0])
+
+result = torch.min(input_tensor, dim=0, keepdim=False)
+
+values = result.values
+indices = result.indices
+
+print(result)
+print(values)
+print(indices)
+print(values.item())
+print(indices.item())
+=====PROGRAM-BOUNDARY=====
+import torch
+
+x = torch.tensor([[1.0, 5.0, 2.0], [8.0, 3.0, 0.0]])
+
+result = torch.min(x, dim=1, keepdim=True)
+
+values = result.values
+indices = result.indices
+
+print(values)
+print(indices)
+print(values.shape)
+print(indices.shape)
+=====PROGRAM-BOUNDARY=====
+import torch
+
+x = torch.tensor([2.0, 1.0, 3.0], requires_grad=True)
+
+result = torch.min(x, dim=0, keepdim=False)
+
+result.values.backward()
+
+print(x.grad)
+print(result.indices)
+print(result.values)
+
+x_grad = x.grad.clone()
+print(x_grad)
+=====PROGRAM-BOUNDARY=====
+import torch
+
+x = torch.tensor([[4.0, 2.0], [1.0, 5.0]], requires_grad=True)
+
+r1 = torch.min(x, dim=0, keepdim=True)
+r2 = torch.min(x, dim=0, keepdim=True)
+
+print(torch.equal(r1.values, r2.values))
+print(torch.equal(r1.indices, r2.indices))
+
+r1.values.sum().backward()
+
+print(x.grad)
+print(x.grad.sum())

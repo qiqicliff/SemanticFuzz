@@ -1,0 +1,55 @@
+import torch
+from torch.distributions import LowRankMultivariateNormal
+loc = torch.tensor([1.0, 2.0, 3.0])
+cov_factor = torch.tensor([[0.5, 0.1], [0.2, 0.4], [0.3, 0.6]])
+cov_diag = torch.tensor([0.8, 0.9, 1.0])
+dist = LowRankMultivariateNormal(loc, cov_factor, cov_diag)
+value = torch.tensor([1.5, 2.5, 3.5])
+log_prob = dist.log_prob(value)
+print("log_prob:", log_prob.item())
+sample = dist.sample()
+print("sample:", sample)
+print("sample_log_prob:", dist.log_prob(sample).item())
+print("sample_shape:", sample.shape)
+=====PROGRAM-BOUNDARY=====
+import torch
+from torch.distributions import LowRankMultivariateNormal
+loc = torch.zeros(3)
+cov_factor = torch.tensor([[1.0, 0.0], [0.0, 1.0], [0.5, 0.5]])
+cov_diag = torch.ones(3)
+dist = LowRankMultivariateNormal(loc, cov_factor, cov_diag, validate_args=False)
+values = torch.tensor([[0.0, 0.0, 0.0], [1.0, 1.0, 1.0]])
+log_probs = dist.log_prob(values)
+print("shape:", log_probs.shape)
+print("batch_log_probs:", log_probs)
+print("mean:", log_probs.mean())
+print("variance:", dist.variance)
+print("has_grad:", log_probs.requires_grad)
+=====PROGRAM-BOUNDARY=====
+import torch
+from torch.distributions import LowRankMultivariateNormal
+loc = torch.arange(5, dtype=torch.float32)
+cov_factor = torch.tensor([[1.0], [2.0], [3.0], [4.0], [5.0]])
+cov_diag = torch.full((5,), 0.5)
+dist = LowRankMultivariateNormal(loc, cov_factor, cov_diag)
+value = torch.tensor([0.0, 1.0, 2.0, 3.0, 4.0], dtype=torch.float32)
+log_prob = dist.log_prob(value)
+cov_matrix = dist.covariance_matrix
+print("log_prob:", log_prob.item())
+print("covariance_matrix:", cov_matrix)
+print("rank:", torch.linalg.matrix_rank(cov_matrix).item())
+print("shape:", cov_matrix.shape)
+=====PROGRAM-BOUNDARY=====
+import torch
+from torch.distributions import LowRankMultivariateNormal
+loc = torch.tensor([0.0, 0.0])
+cov_factor = torch.tensor([[1.0], [2.0]])
+cov_diag = torch.tensor([0.1, 0.2])
+dist = LowRankMultivariateNormal(loc, cov_factor, cov_diag)
+samples = dist.rsample((1000,))
+log_probs = dist.log_prob(samples)
+print("sample_shape:", samples.shape)
+print("empirical_mean:", samples.mean(dim=0))
+print("empirical_var:", samples.var(dim=0))
+print("mean_log_prob:", log_probs.mean().item())
+print("expected_mean:", loc)

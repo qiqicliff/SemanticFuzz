@@ -1,0 +1,80 @@
+{"case": 1, "status": "success", "elapsed": 4.015, "detail": ""}
+{"case": 2, "status": "success", "elapsed": 0.881, "detail": ""}
+{"case": 3, "status": "success", "elapsed": 5.013, "detail": ""}
+{"case": 4, "status": "exception", "elapsed": 1.752, "detail": "RuntimeError: \"cholesky_cpu\" not implemented for 'Half'"}
+{"case": 5, "status": "success", "elapsed": 1.713, "detail": ""}
+{"case": 6, "status": "success", "elapsed": 0.679, "detail": ""}
+{"case": 7, "status": "success", "elapsed": 1.531, "detail": ""}
+{"case": 1, "status": "success", "elapsed": 0.854, "detail": ""}
+{"case": 8, "status": "success", "elapsed": 0.65, "detail": ""}
+{"case": 2, "status": "success", "elapsed": 0.65, "detail": ""}
+{"case": 9, "status": "success", "elapsed": 0.686, "detail": ""}
+{"case": 10, "status": "success", "elapsed": 0.677, "detail": ""}
+{"case": 0, "status": "success", "elapsed": 0.783, "detail": ""}
+{"case": 3, "status": "success", "elapsed": 4.865, "detail": ""}
+{"case": 4, "status": "exception", "elapsed": 0.626, "detail": "RuntimeError: \"cholesky_cpu\" not implemented for 'Half'"}
+{"case": 5, "status": "success", "elapsed": 0.643, "detail": ""}
+{"case": 6, "status": "success", "elapsed": 0.616, "detail": ""}
+{"case": 7, "status": "success", "elapsed": 0.867, "detail": ""}
+{"case": 8, "status": "success", "elapsed": 0.653, "detail": ""}
+{"case": 9, "status": "success", "elapsed": 0.659, "detail": ""}
+{"case": 10, "status": "success", "elapsed": 0.664, "detail": ""}
+{"case": 11, "status": "success", "elapsed": 1.902, "detail": ""}
+{"case": 12, "status": "success", "elapsed": 0.965, "detail": ""}
+{"case": 13, "status": "success", "elapsed": 0.793, "detail": ""}
+{"case": 14, "status": "success", "elapsed": 0.943, "detail": ""}
+{"case": 15, "status": "success", "elapsed": 0.647, "detail": ""}
+{"case": 16, "status": "success", "elapsed": 0.689, "detail": ""}
+{"case": 17, "status": "success", "elapsed": 1.177, "detail": ""}
+{"case": 18, "status": "success", "elapsed": 0.627, "detail": ""}
+{"case": 0, "status": "success", "elapsed": 0.675, "detail": ""}
+{"case": 19, "status": "exception", "elapsed": 1.197, "detail": "RuntimeError: \"normal_kernel_cpu\" not implemented for 'Long'"}
+{"case": 20, "status": "exception", "elapsed": 0.696, "detail": "RuntimeError: \"normal_kernel_cpu\" not implemented for 'Long'"}
+{"case": 21, "status": "exception", "elapsed": 0.675, "detail": "ValueError: cov_factor must be at least two-dimensional, with optional leading batch dimensions"}
+{"case": 22, "status": "exception", "elapsed": 0.713, "detail": "ValueError: cov_factor must be at least two-dimensional, with optional leading batch dimensions"}
+{"case": 1, "status": "success", "elapsed": 0.838, "detail": ""}
+{"case": 2, "status": "success", "elapsed": 0.296, "detail": ""}
+{"case": 3, "status": "success", "elapsed": 4.582, "detail": ""}
+{"case": 4, "status": "exception", "elapsed": 0.289, "detail": "RuntimeError: \"cholesky_cpu\" not implemented for 'Half'"}
+{"case": 5, "status": "success", "elapsed": 0.293, "detail": ""}
+{"case": 6, "status": "success", "elapsed": 0.296, "detail": ""}
+{"case": 7, "status": "success", "elapsed": 0.57, "detail": ""}
+{"case": 8, "status": "success", "elapsed": 0.29, "detail": ""}
+{"case": 9, "status": "success", "elapsed": 0.293, "detail": ""}
+{"case": 10, "status": "success", "elapsed": 0.286, "detail": ""}
+{"case": 11, "status": "success", "elapsed": 0.336, "detail": ""}
+{"case": 12, "status": "success", "elapsed": 0.283, "detail": ""}
+{"case": 13, "status": "success", "elapsed": 0.408, "detail": ""}
+{"case": 14, "status": "success", "elapsed": 0.287, "detail": ""}
+{"case": 15, "status": "success", "elapsed": 0.285, "detail": ""}
+{"case": 16, "status": "success", "elapsed": 0.285, "detail": ""}
+{"case": 17, "status": "success", "elapsed": 0.317, "detail": ""}
+{"case": 18, "status": "success", "elapsed": 0.438, "detail": ""}
+{"case": 0, "status": "success", "elapsed": 0.29, "detail": ""}
+{"case": 19, "status": "exception", "elapsed": 0.289, "detail": "RuntimeError: \"normal_kernel_cpu\" not implemented for 'Long'"}
+{"case": 20, "status": "exception", "elapsed": 0.289, "detail": "RuntimeError: \"normal_kernel_cpu\" not implemented for 'Long'"}
+{"case": 21, "status": "exception", "elapsed": 0.287, "detail": "ValueError: cov_factor must be at least two-dimensional, with optional leading batch dimensions"}
+{"case": 22, "status": "exception", "elapsed": 0.29, "detail": "ValueError: cov_factor must be at least two-dimensional, with optional leading batch dimensions"}
+{"case": 1, "status": "success", "elapsed": 1.113, "detail": ""}
+{"case": 2, "status": "success", "elapsed": 0.34, "detail": ""}
+{"case": 3, "status": "success", "elapsed": 24.77, "detail": ""}
+{"case": 4, "status": "exception", "elapsed": 0.295, "detail": "RuntimeError: \"cholesky_cpu\" not implemented for 'Half'"}
+{"case": 5, "status": "success", "elapsed": 0.317, "detail": ""}
+{"case": 6, "status": "success", "elapsed": 0.297, "detail": ""}
+{"case": 7, "status": "success", "elapsed": 0.305, "detail": ""}
+{"case": 8, "status": "success", "elapsed": 0.291, "detail": ""}
+{"case": 9, "status": "success", "elapsed": 0.296, "detail": ""}
+{"case": 10, "status": "success", "elapsed": 0.318, "detail": ""}
+{"case": 11, "status": "success", "elapsed": 0.298, "detail": ""}
+{"case": 12, "status": "success", "elapsed": 0.295, "detail": ""}
+{"case": 13, "status": "success", "elapsed": 0.298, "detail": ""}
+{"case": 14, "status": "success", "elapsed": 0.315, "detail": ""}
+{"case": 15, "status": "success", "elapsed": 0.294, "detail": ""}
+{"case": 16, "status": "success", "elapsed": 0.29, "detail": ""}
+{"case": 17, "status": "success", "elapsed": 0.314, "detail": ""}
+{"case": 18, "status": "success", "elapsed": 0.462, "detail": ""}
+{"case": 0, "status": "success", "elapsed": 0.294, "detail": ""}
+{"case": 19, "status": "exception", "elapsed": 0.31, "detail": "RuntimeError: \"normal_kernel_cpu\" not implemented for 'Long'"}
+{"case": 20, "status": "exception", "elapsed": 0.297, "detail": "RuntimeError: \"normal_kernel_cpu\" not implemented for 'Long'"}
+{"case": 21, "status": "exception", "elapsed": 0.292, "detail": "ValueError: cov_factor must be at least two-dimensional, with optional leading batch dimensions"}
+{"case": 22, "status": "exception", "elapsed": 0.296, "detail": "ValueError: cov_factor must be at least two-dimensional, with optional leading batch dimensions"}

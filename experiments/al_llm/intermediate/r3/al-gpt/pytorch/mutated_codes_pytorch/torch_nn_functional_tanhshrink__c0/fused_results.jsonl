@@ -1,0 +1,50 @@
+{"case": 0, "status": "success", "elapsed": 0.632, "detail": ""}
+{"case": 1, "status": "success", "elapsed": 0.651, "detail": ""}
+{"case": 2, "status": "success", "elapsed": 0.641, "detail": ""}
+{"case": 3, "status": "success", "elapsed": 0.642, "detail": ""}
+{"case": 4, "status": "success", "elapsed": 0.766, "detail": ""}
+{"case": 5, "status": "success", "elapsed": 0.637, "detail": ""}
+{"case": 6, "status": "success", "elapsed": 0.685, "detail": ""}
+{"case": 7, "status": "success", "elapsed": 0.642, "detail": ""}
+{"case": 8, "status": "success", "elapsed": 0.68, "detail": ""}
+{"case": 9, "status": "success", "elapsed": 0.679, "detail": ""}
+{"case": 10, "status": "exception", "elapsed": 0.657, "detail": "ValueError: step must be greater than zero"}
+{"case": 11, "status": "success", "elapsed": 0.642, "detail": ""}
+{"case": 12, "status": "success", "elapsed": 0.619, "detail": ""}
+{"case": 13, "status": "success", "elapsed": 0.665, "detail": ""}
+{"case": 14, "status": "exception", "elapsed": 0.631, "detail": "AssertionError: "}
+{"case": 15, "status": "success", "elapsed": 0.671, "detail": ""}
+{"case": 16, "status": "success", "elapsed": 0.647, "detail": ""}
+{"case": 17, "status": "success", "elapsed": 0.675, "detail": ""}
+{"case": 18, "status": "success", "elapsed": 0.827, "detail": ""}
+{"case": 19, "status": "success", "elapsed": 0.674, "detail": ""}
+{"case": 20, "status": "success", "elapsed": 0.639, "detail": ""}
+{"case": 21, "status": "success", "elapsed": 0.71, "detail": ""}
+{"case": 22, "status": "success", "elapsed": 0.639, "detail": ""}
+{"case": 23, "status": "success", "elapsed": 0.648, "detail": ""}
+{"case": 24, "status": "success", "elapsed": 0.639, "detail": ""}
+{"case": 0, "status": "success", "elapsed": 0.641, "detail": ""}
+{"case": 1, "status": "success", "elapsed": 0.29, "detail": ""}
+{"case": 2, "status": "success", "elapsed": 0.337, "detail": ""}
+{"case": 3, "status": "success", "elapsed": 0.29, "detail": ""}
+{"case": 4, "status": "success", "elapsed": 0.284, "detail": ""}
+{"case": 5, "status": "success", "elapsed": 0.286, "detail": ""}
+{"case": 6, "status": "success", "elapsed": 0.285, "detail": ""}
+{"case": 7, "status": "success", "elapsed": 0.281, "detail": ""}
+{"case": 8, "status": "success", "elapsed": 0.283, "detail": ""}
+{"case": 9, "status": "success", "elapsed": 0.286, "detail": ""}
+{"case": 10, "status": "exception", "elapsed": 0.284, "detail": "ValueError: step must be greater than zero"}
+{"case": 11, "status": "success", "elapsed": 0.283, "detail": ""}
+{"case": 12, "status": "success", "elapsed": 0.288, "detail": ""}
+{"case": 13, "status": "success", "elapsed": 0.287, "detail": ""}
+{"case": 14, "status": "exception", "elapsed": 0.284, "detail": "AssertionError: "}
+{"case": 15, "status": "success", "elapsed": 0.328, "detail": ""}
+{"case": 16, "status": "success", "elapsed": 0.283, "detail": ""}
+{"case": 17, "status": "success", "elapsed": 0.286, "detail": ""}
+{"case": 18, "status": "success", "elapsed": 0.502, "detail": ""}
+{"case": 19, "status": "success", "elapsed": 0.285, "detail": ""}
+{"case": 20, "status": "success", "elapsed": 0.284, "detail": ""}
+{"case": 21, "status": "success", "elapsed": 0.284, "detail": ""}
+{"case": 22, "status": "success", "elapsed": 0.286, "detail": ""}
+{"case": 23, "status": "success", "elapsed": 0.288, "detail": ""}
+{"case": 24, "status": "success", "elapsed": 0.285, "detail": ""}

@@ -1,0 +1,21 @@
+import torch
+torch.manual_seed(2)
+B = 2
+n = 3
+X = torch.randn(B, n, n)
+A = X @ X.transpose(-1, -2) + n * torch.eye(n)
+L = torch.linalg.cholesky(A)
+out_lower = torch.empty(B, n, n)
+torch.cholesky_inverse(L, upper=False, out=out_lower)
+expected = torch.inverse(A)
+assert torch.allclose(out_lower, expected, atol=1e-4)
+U = L.transpose(-1, -2).contiguous()
+out_upper = torch.empty(B, n, n)
+torch.cholesky_inverse(U, upper=True, out=out_upper)
+assert torch.allclose(out_upper, expected, atol=1e-4)
+print("out_lower:")
+print(out_lower)
+print("out_upper:")
+print(out_upper)
+print("shapes:", tuple(out_lower.shape), tuple(out_upper.shape))
+print("done")

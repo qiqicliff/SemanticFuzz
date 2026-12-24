@@ -1,0 +1,21 @@
+import torch
+
+L = torch.tensor([[2.0, 0.0], [1.0, 2.0]], dtype=torch.float32)
+A = L @ L.T
+inv_A = torch.inverse(A)
+out = torch.empty_like(inv_A)
+result = torch.cholesky_inverse(L, upper=False, out=out)
+print("L:")
+print(L)
+print("A:")
+print(A)
+print("inverse via cholesky_inverse:")
+print(result)
+print("inverse via torch.inverse:")
+print(inv_A)
+print("match:", torch.allclose(result, inv_A))
+assert torch.allclose(result, inv_A)
+print("assertion passed")
+print("shape:", result.shape)
+print("dtype:", result.dtype)
+print("done")

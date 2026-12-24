@@ -1,0 +1,71 @@
+import torch
+import torch.optim as optim
+model = torch.nn.Linear(2, 1)
+optimizer = optim.SGD(model.parameters(), lr=0.1)
+scheduler = torch.optim.lr_scheduler.ExponentialLR(optimizer, gamma=0.9, verbose=False, last_epoch=-1)
+expected_lr = 0.1
+initial_lr = scheduler.get_last_lr()[0]
+assert initial_lr == expected_lr
+assert optimizer.param_groups[0]["lr"] == expected_lr
+assert scheduler.last_epoch == 0
+optimizer.zero_grad()
+prediction = model(torch.tensor([[1.0, -1.0]]))
+loss = prediction.square().mean()
+loss.backward()
+optimizer.step()
+scheduler.step()
+assert abs(scheduler.get_last_lr()[0] - 0.09) < 1e-12
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.optim as optim
+model = torch.nn.Sequential(torch.nn.Linear(2, 3), torch.nn.Linear(3, 1))
+optimizer = optim.SGD([{"params": model[0].parameters(), "lr": 0.25}, {"params": model[1].parameters(), "lr": 0.05}], lr=0.1)
+scheduler = optim.lr_scheduler.ExponentialLR(optimizer, gamma=0.8, verbose=False, last_epoch=-1)
+expected_lrs = [0.25, 0.05]
+initial_lrs = scheduler.get_last_lr()
+assert len(initial_lrs) == 2
+assert initial_lrs == expected_lrs
+assert [group["lr"] for group in optimizer.param_groups] == expected_lrs
+assert scheduler.last_epoch == 0
+inputs = torch.ones(2, 2)
+optimizer.zero_grad()
+loss = model(inputs).square().mean()
+loss.backward()
+optimizer.step()
+scheduler.step()
+assert all(abs(group["lr"] - base_lr * 0.8) < 1e-12 for group, base_lr in zip(optimizer.param_groups, expected_lrs))
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.optim as optim
+model = torch.nn.Linear(3, 2)
+optimizer = optim.Adam(model.parameters(), lr=0.03)
+scheduler = optim.lr_scheduler.ExponentialLR(optimizer, gamma=0.5, verbose=False, last_epoch=-1)
+base_lr = optimizer.param_groups[0]["lr"]
+assert scheduler.get_last_lr() == [base_lr]
+assert scheduler.base_lrs == [base_lr]
+assert scheduler.last_epoch == 0
+optimizer.zero_grad()
+inputs = torch.tensor([[1.0, 0.0, -1.0]])
+loss = model(inputs).pow(2).mean()
+loss.backward()
+optimizer.step()
+scheduler.step()
+assert abs(scheduler.get_last_lr()[0] - base_lr * 0.5) < 1e-12
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.optim as optim
+model = torch.nn.Linear(4, 2)
+optimizer = optim.SGD(model.parameters(), lr=0.125, momentum=0.9)
+scheduler = optim.lr_scheduler.ExponentialLR(optimizer, gamma=0.95, verbose=False, last_epoch=-1)
+initial_lr = scheduler.get_last_lr()[0]
+assert initial_lr == 0.125
+assert optimizer.param_groups[0]["initial_lr"] == 0.125
+assert scheduler.base_lrs == [0.125]
+assert scheduler.last_epoch == 0
+optimizer.zero_grad()
+sample = torch.ones(3, 4)
+output = model(sample)
+output.square().mean().backward()
+optimizer.step()
+scheduler.step()
+assert abs(scheduler.get_last_lr()[0] - 0.11875) < 1e-12

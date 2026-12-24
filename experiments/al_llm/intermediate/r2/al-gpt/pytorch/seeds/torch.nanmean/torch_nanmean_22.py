@@ -1,0 +1,18 @@
+import torch
+values = torch.tensor([[1, 2, 3], [4, 5, 6]], dtype=torch.int32)
+floating_values = values.to(torch.float64)
+nanmean_result = torch.nanmean(floating_values, dim=0, keepdim=True, dtype=torch.float64)
+mean_result = torch.mean(floating_values, dim=0, keepdim=True)
+assert nanmean_result.dtype == torch.float64
+assert nanmean_result.shape == (1, 3)
+assert torch.equal(nanmean_result, mean_result)
+assert torch.allclose(nanmean_result, torch.tensor([[2.5, 3.5, 4.5]], dtype=torch.float64))
+with_nan = floating_values.clone()
+with_nan[0, 1] = float("nan")
+filtered_result = torch.nanmean(with_nan, dim=0, keepdim=True)
+assert torch.allclose(filtered_result, torch.tensor([[2.5, 5.0, 4.5]], dtype=torch.float64))
+assert filtered_result.shape == (1, 3)
+assert not torch.isnan(filtered_result).any()
+print("no nan equivalence test passed")
+print(nanmean_result)
+print(filtered_result)

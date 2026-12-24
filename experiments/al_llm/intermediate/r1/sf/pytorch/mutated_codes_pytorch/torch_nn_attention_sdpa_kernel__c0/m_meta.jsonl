@@ -1,0 +1,1 @@
+{"file": "m_type.py", "api": "torch.nn.attention.sdpa_kernel", "strategy": "type", "desc": "Mirror type 变异"}

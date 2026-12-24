@@ -1,0 +1,2 @@
+{"case": 0, "status": "exception", "elapsed": 0.665, "detail": "RuntimeError: div expected rounding_mode to be one of None, 'trunc', or 'floor' but found 'invalid'"}
+{"case": 0, "status": "exception", "elapsed": 0.872, "detail": "RuntimeError: div expected rounding_mode to be one of None, 'trunc', or 'floor' but found 'invalid'"}

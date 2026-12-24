@@ -1,0 +1,47 @@
+import torch
+import torch.nn.functional as F
+
+input_data = torch.tensor([[-1.0, 0.0, 1.0], [0.5, -0.5, 2.0]], dtype=torch.float32)
+output = F.tanhshrink(input_data)
+expected = input_data - torch.tanh(input_data)
+assert torch.allclose(output, expected)
+print(output)
+print("shape:", output.shape)
+print("dtype:", output.dtype)
+print("sum:", output.sum().item())
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.functional as F
+
+input_data = torch.tensor([[[0.0, 1.0], [2.0, -1.0]], [[-2.0, 0.5], [3.0, -0.5]]])
+output = F.tanhshrink(input_data)
+expected = input_data - torch.tanh(input_data)
+assert output.shape == input_data.shape
+assert torch.allclose(output, expected, atol=1e-6)
+print(output)
+print("max:", output.max().item())
+print("min:", output.min().item())
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.functional as F
+
+input_data = torch.tensor([1.0, -2.0, 0.5], requires_grad=True)
+output = F.tanhshrink(input_data)
+loss = output.sum()
+loss.backward()
+expected_grad = 1 - (1 - torch.tanh(input_data) ** 2)
+assert torch.allclose(input_data.grad, expected_grad)
+print(output.detach().numpy())
+print(input_data.grad)
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.functional as F
+
+input_data = torch.linspace(-3.0, 3.0, 7)
+output = F.tanhshrink(input_data)
+expected = input_data - torch.tanh(input_data)
+assert torch.equal(output, expected)
+print("input:", input_data.tolist())
+print("output:", output.tolist())
+print("all elements checked")
+print("numel:", output.numel())

@@ -1,0 +1,369 @@
+{
+  "status": "completed",
+  "mode": "full",
+  "programs": 269,
+  "apis_attempted": 10,
+  "api_strict": 9,
+  "api_loose": 10,
+  "categories": {
+    "success": 145,
+    "exception": 124,
+    "runerror": 0,
+    "runcrash": 0,
+    "timeout": 0
+  },
+  "coverage": {
+    "covered_lines": 51782,
+    "num_statements": 274742,
+    "percent": 18.85,
+    "files": 1797
+  },
+  "tokens": {
+    "total": 119104,
+    "prompt": 87084,
+    "completion": 32020,
+    "calls": 91,
+    "failed": 0,
+    "by_step": {
+      "unknown": {
+        "calls": 1,
+        "failed": 0,
+        "prompt": 9,
+        "completion": 8,
+        "total": 17
+      },
+      "step2_extract": {
+        "calls": 10,
+        "failed": 0,
+        "prompt": 26743,
+        "completion": 6251,
+        "total": 32994
+      },
+      "step3_decompose": {
+        "calls": 10,
+        "failed": 0,
+        "prompt": 17702,
+        "completion": 684,
+        "total": 18386
+      },
+      "init_code": {
+        "calls": 10,
+        "failed": 0,
+        "prompt": 4168,
+        "completion": 637,
+        "total": 4805
+      },
+      "gen": {
+        "calls": 31,
+        "failed": 0,
+        "prompt": 16925,
+        "completion": 6400,
+        "total": 23325
+      },
+      "mirror_boundary": {
+        "calls": 7,
+        "failed": 0,
+        "prompt": 3123,
+        "completion": 2396,
+        "total": 5519
+      },
+      "mirror_type": {
+        "calls": 7,
+        "failed": 0,
+        "prompt": 2955,
+        "completion": 1423,
+        "total": 4378
+      },
+      "mirror_shape": {
+        "calls": 7,
+        "failed": 0,
+        "prompt": 2962,
+        "completion": 1459,
+        "total": 4421
+      },
+      "func_mutate": {
+        "calls": 8,
+        "failed": 0,
+        "prompt": 12497,
+        "completion": 12762,
+        "total": 25259
+      }
+    }
+  },
+  "timing": {
+    "gen_seconds": 337.9,
+    "coverage_seconds": 0.0,
+    "stages": {
+      "help": 2.9,
+      "extract": 24.4,
+      "decompose": 4.0,
+      "combos": 0.7,
+      "partition": 3.0,
+      "generate": 15.2,
+      "mutate": 287.7
+    }
+  },
+  "coverage_protocol": "inline（变异执行时同步采集，框架 import 计入）",
+  "resource_plan": {
+    "sf": "sf plan: mut_workers=6 llm_workers=6 (固定低并发)",
+    "mut_workers": 6,
+    "llm_workers": 6
+  },
+  "notes": [
+    "SF 程序在 CPU/GPU 默认模式下执行；coverage 统计目标包行覆盖。",
+    "变异执行 = AST 参数边界变异 + 融合 harness（每 API 一次导入）。"
+  ],
+  "method": "sf",
+  "label": "SF",
+  "lib": "pytorch",
+  "tag": "r2",
+  "dir": "/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r2/sf/pytorch",
+  "started": "2026-12-23 21:40:51",
+  "started_ts": 1798033251.5678914,
+  "finished": "2026-12-23 21:47:28",
+  "seconds": 396.7,
+  "apis_planned": 10,
+  "env": {
+    "python": "/home/zhourongkui/work/2025/DLF/cov0717/torch240/.venv/bin/python",
+    "coverage_source": "/home/zhourongkui/work/2025/DLF/cov0717/torch240/.venv/lib/python3.9/site-packages/torch"
+  },
+  "llm": {
+    "api_key": "sk-M3mn6yRCnTkFPHx_5AR6nG0mRE-EB5JK2-QoLt3cQnNzRIhh6AADDJGh7yI",
+    "base_url": "http://192.168.131.35:30001/v1",
+    "model": "qwen3-next-80b-a3b-instruct",
+    "temperature": 0.0
+  },
+  "coverage_series": {
+    "points": 14,
+    "csv": "/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r2/sf/pytorch/coverage_series.csv",
+    "md": "/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r2/sf/pytorch/coverage_series.md",
+    "plot": "/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r2/sf/pytorch/coverage_curve.svg",
+    "plot_samples": "/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r2/sf/pytorch/samples_curve.svg",
+    "first": {
+      "timestamp": "2026-12-23 21:40:52",
+      "elapsed_s": 0.7,
+      "phase": "sf_worker",
+      "apis_done": null,
+      "apis_planned": 10,
+      "tested_samples": 0,
+      "covered_lines": 0,
+      "num_statements": null,
+      "coverage_pct": null,
+      "coverage_source": "none",
+      "tokens_total": 0,
+      "final": false
+    },
+    "last": {
+      "timestamp": "2026-12-23 21:47:28",
+      "elapsed_s": 397.3,
+      "phase": "mutate",
+      "apis_done": null,
+      "apis_planned": 10,
+      "tested_samples": 269,
+      "covered_lines": 51782,
+      "num_statements": 274742,
+      "coverage_pct": 18.85,
+      "coverage_source": "exact",
+      "tokens_total": 119104,
+      "final": true
+    },
+    "rows": [
+      {
+        "timestamp": "2026-12-23 21:40:52",
+        "elapsed_s": 0.7,
+        "phase": "sf_worker",
+        "apis_done": null,
+        "apis_planned": 10,
+        "tested_samples": 0,
+        "covered_lines": 0,
+        "num_statements": null,
+        "coverage_pct": null,
+        "coverage_source": "none",
+        "tokens_total": 0,
+        "final": false
+      },
+      {
+        "timestamp": "2026-12-23 21:41:22",
+        "elapsed_s": 31.0,
+        "phase": "extract",
+        "apis_done": 8,
+        "apis_planned": 10,
+        "tested_samples": 8,
+        "covered_lines": 0,
+        "num_statements": null,
+        "coverage_pct": null,
+        "coverage_source": "none",
+        "tokens_total": 33011,
+        "final": false
+      },
+      {
+        "timestamp": "2026-12-23 21:41:52",
+        "elapsed_s": 61.2,
+        "phase": "mutate",
+        "apis_done": null,
+        "apis_planned": 10,
+        "tested_samples": 0,
+        "covered_lines": 0,
+        "num_statements": null,
+        "coverage_pct": null,
+        "coverage_source": "none",
+        "tokens_total": 83882,
+        "final": false
+      },
+      {
+        "timestamp": "2026-12-23 21:42:23",
+        "elapsed_s": 91.6,
+        "phase": "mutate",
+        "apis_done": null,
+        "apis_planned": 10,
+        "tested_samples": 0,
+        "covered_lines": 35761,
+        "num_statements": null,
+        "coverage_pct": null,
+        "coverage_source": "quick",
+        "tokens_total": 93845,
+        "final": false
+      },
+      {
+        "timestamp": "2026-12-23 21:42:53",
+        "elapsed_s": 122.4,
+        "phase": "mutate",
+        "apis_done": null,
+        "apis_planned": 10,
+        "tested_samples": 0,
+        "covered_lines": 35815,
+        "num_statements": null,
+        "coverage_pct": null,
+        "coverage_source": "quick",
+        "tokens_total": 93845,
+        "final": false
+      },
+      {
+        "timestamp": "2026-12-23 21:43:24",
+        "elapsed_s": 153.3,
+        "phase": "mutate",
+        "apis_done": null,
+        "apis_planned": 10,
+        "tested_samples": 0,
+        "covered_lines": 35857,
+        "num_statements": null,
+        "coverage_pct": null,
+        "coverage_source": "quick",
+        "tokens_total": 119104,
+        "final": false
+      },
+      {
+        "timestamp": "2026-12-23 21:43:55",
+        "elapsed_s": 184.0,
+        "phase": "mutate",
+        "apis_done": null,
+        "apis_planned": 10,
+        "tested_samples": 0,
+        "covered_lines": 36177,
+        "num_statements": null,
+        "coverage_pct": null,
+        "coverage_source": "quick",
+        "tokens_total": 119104,
+        "final": false
+      },
+      {
+        "timestamp": "2026-12-23 21:44:26",
+        "elapsed_s": 215.1,
+        "phase": "mutate",
+        "apis_done": null,
+        "apis_planned": 10,
+        "tested_samples": 0,
+        "covered_lines": 36183,
+        "num_statements": null,
+        "coverage_pct": null,
+        "coverage_source": "quick",
+        "tokens_total": 119104,
+        "final": false
+      },
+      {
+        "timestamp": "2026-12-23 21:44:57",
+        "elapsed_s": 245.8,
+        "phase": "mutate",
+        "apis_done": null,
+        "apis_planned": 10,
+        "tested_samples": 0,
+        "covered_lines": 36207,
+        "num_statements": null,
+        "coverage_pct": null,
+        "coverage_source": "quick",
+        "tokens_total": 119104,
+        "final": false
+      },
+      {
+        "timestamp": "2026-12-23 21:45:28",
+        "elapsed_s": 276.7,
+        "phase": "mutate",
+        "apis_done": null,
+        "apis_planned": 10,
+        "tested_samples": 0,
+        "covered_lines": 82765,
+        "num_statements": null,
+        "coverage_pct": null,
+        "coverage_source": "quick",
+        "tokens_total": 119104,
+        "final": false
+      },
+      {
+        "timestamp": "2026-12-23 21:45:59",
+        "elapsed_s": 308.2,
+        "phase": "mutate",
+        "apis_done": null,
+        "apis_planned": 10,
+        "tested_samples": 0,
+        "covered_lines": 82765,
+        "num_statements": null,
+        "coverage_pct": null,
+        "coverage_source": "quick",
+        "tokens_total": 119104,
+        "final": false
+      },
+      {
+        "timestamp": "2026-12-23 21:46:30",
+        "elapsed_s": 338.9,
+        "phase": "mutate",
+        "apis_done": null,
+        "apis_planned": 10,
+        "tested_samples": 0,
+        "covered_lines": 82765,
+        "num_statements": null,
+        "coverage_pct": null,
+        "coverage_source": "quick",
+        "tokens_total": 119104,
+        "final": false
+      },
+      {
+        "timestamp": "2026-12-23 21:47:00",
+        "elapsed_s": 369.1,
+        "phase": "mutate",
+        "apis_done": null,
+        "apis_planned": 10,
+        "tested_samples": 269,
+        "covered_lines": 82765,
+        "num_statements": null,
+        "coverage_pct": null,
+        "coverage_source": "quick",
+        "tokens_total": 119104,
+        "final": false
+      },
+      {
+        "timestamp": "2026-12-23 21:47:28",
+        "elapsed_s": 397.3,
+        "phase": "mutate",
+        "apis_done": null,
+        "apis_planned": 10,
+        "tested_samples": 269,
+        "covered_lines": 51782,
+        "num_statements": 274742,
+        "coverage_pct": 18.85,
+        "coverage_source": "exact",
+        "tokens_total": 119104,
+        "final": true
+      }
+    ]
+  }
+}

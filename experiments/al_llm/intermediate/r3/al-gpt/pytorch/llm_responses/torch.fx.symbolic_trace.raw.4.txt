@@ -1,0 +1,75 @@
+import torch
+import torch.fx
+
+class SimpleModule(torch.nn.Module):
+    def forward(self, x):
+        return torch.relu(x + 1)
+
+module = SimpleModule()
+sample = torch.randn(3, 4)
+graph_module = torch.fx.symbolic_trace(module)
+result = graph_module(sample)
+expected = torch.relu(sample + 1)
+assert torch.allclose(result, expected)
+assert "relu" in graph_module.graph.python_code("self").src
+print(graph_module.graph)
+print(result.shape)
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.fx
+
+def scaled_relu(x, scale=1.0):
+    value = x * scale
+    return torch.relu(value)
+
+sample = torch.randn(2, 5)
+graph_module = torch.fx.symbolic_trace(
+    root=scaled_relu,
+    concrete_args={"scale": 2.0},
+)
+result = graph_module(sample)
+expected = torch.relu(sample * 2.0)
+assert torch.allclose(result, expected)
+assert any(node.op == "placeholder" for node in graph_module.graph.nodes)
+print(result.mean().item())
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.fx
+
+class BiasModule(torch.nn.Module):
+    def forward(self, x, bias):
+        return torch.relu(x + bias)
+
+module = BiasModule()
+sample = torch.randn(3, 4)
+graph_module = torch.fx.symbolic_trace(
+    module,
+    concrete_args={"bias": torch.fx.PH},
+)
+result = graph_module(sample, torch.tensor(0.5))
+expected = torch.relu(sample + 0.5)
+assert torch.allclose(result, expected)
+placeholders = [n for n in graph_module.graph.nodes if n.op == "placeholder"]
+assert len(placeholders) == 2
+print(graph_module.code)
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.fx
+
+class ModeModule(torch.nn.Module):
+    def forward(self, x, training=True):
+        if training:
+            return torch.relu(x)
+        return torch.sigmoid(x)
+
+module = ModeModule()
+sample = torch.randn(4, 4)
+graph_module = torch.fx.symbolic_trace(
+    module,
+    concrete_args={"training": False},
+)
+result = graph_module(sample)
+expected = torch.sigmoid(sample)
+assert torch.allclose(result, expected)
+assert "sigmoid" in graph_module.code
+print(result.min().item(), result.max().item())

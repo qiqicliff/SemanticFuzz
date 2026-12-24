@@ -1,0 +1,12 @@
+import torch
+input_data = torch.tensor([[0.0, 1.0], [2.0, 3.0]], dtype=torch.float64)
+result = torch.special.i0e(input_data)
+print("Input shape:", input_data.shape)
+print("Result:")
+print(result)
+print("Result shape:", result.shape)
+print("Result dtype:", result.dtype)
+flat = result.flatten()
+print("Flattened:", flat)
+print("Mean:", flat.mean())
+print("Sum:", flat.sum())

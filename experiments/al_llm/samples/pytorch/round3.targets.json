@@ -1,0 +1,52 @@
+{
+ "torch.div": {
+  "n": 44,
+  "lines": 23,
+  "chars": 1047
+ },
+ "torch.fx.symbolic_trace": {
+  "n": 21,
+  "lines": 17,
+  "chars": 436
+ },
+ "torch.logaddexp": {
+  "n": 32,
+  "lines": 23,
+  "chars": 792
+ },
+ "torch.neg": {
+  "n": 22,
+  "lines": 9,
+  "chars": 342
+ },
+ "torch.nested.nested_tensor": {
+  "n": 22,
+  "lines": 15,
+  "chars": 532
+ },
+ "torch.nn.functional.tanhshrink": {
+  "n": 25,
+  "lines": 11,
+  "chars": 388
+ },
+ "torch.optim.lr_scheduler.LambdaLR": {
+  "n": 29,
+  "lines": 18,
+  "chars": 633
+ },
+ "torch.randn_like": {
+  "n": 30,
+  "lines": 12,
+  "chars": 485
+ },
+ "torch.special.i0e": {
+  "n": 24,
+  "lines": 11,
+  "chars": 282
+ },
+ "torch.view_as_real": {
+  "n": 22,
+  "lines": 13,
+  "chars": 469
+ }
+}

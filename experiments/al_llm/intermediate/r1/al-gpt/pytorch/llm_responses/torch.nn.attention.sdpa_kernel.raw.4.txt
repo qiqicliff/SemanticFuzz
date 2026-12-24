@@ -1,0 +1,93 @@
+import torch
+import torch.nn.attention
+import torch.nn.functional as F
+
+torch.manual_seed(0)
+batch, heads, length, width = 2, 4, 16, 32
+q = torch.randn(batch, heads, length, width)
+k = torch.randn(batch, heads, length, width)
+v = torch.randn(batch, heads, length, width)
+with torch.nn.attention.sdpa_kernel([torch.nn.attention._SDPBackend.MATH]):
+    output = F.scaled_dot_product_attention(q, k, v)
+assert output.shape == q.shape
+assert output.dtype == q.dtype
+assert output.device == q.device
+assert torch.isfinite(output).all()
+assert output.is_contiguous()
+with torch.nn.attention.sdpa_kernel([torch.nn.attention._SDPBackend.MATH]):
+    repeated = F.scaled_dot_product_attention(q, k, v)
+assert torch.allclose(output, repeated)
+assert torch.equal(output, repeated)
+assert output.abs().max() > 0
+assert not torch.isnan(output).any()
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.attention
+import torch.nn.functional as F
+
+torch.manual_seed(1)
+batch, heads, length, width = 1, 2, 12, 16
+q = torch.randn(batch, heads, length, width)
+k = torch.randn(batch, heads, length, width)
+v = torch.randn(batch, heads, length, width)
+with torch.nn.attention.sdpa_kernel([torch.nn.attention._SDPBackend.MATH]):
+    output = F.scaled_dot_product_attention(q, k, v, is_causal=True)
+assert output.shape == (batch, heads, length, width)
+assert output.dtype == torch.float32
+assert torch.isfinite(output).all()
+assert output.device.type == "cpu"
+assert output.size(-1) == width
+assert output.size(-2) == length
+assert output.flatten().numel() == batch * heads * length * width
+assert output.abs().sum() > 0
+assert not torch.isnan(output).any()
+assert not torch.isinf(output).any()
+assert output.requires_grad is False
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.attention
+import torch.nn.functional as F
+
+torch.manual_seed(2)
+batch, heads, length, width = 2, 2, 10, 8
+q = torch.randn(batch, heads, length, width)
+k = torch.randn(batch, heads, length, width)
+v = torch.randn(batch, heads, length, width)
+mask = torch.zeros(length, length)
+mask[:, -2:] = float("-inf")
+with torch.nn.attention.sdpa_kernel([torch.nn.attention._SDPBackend.MATH]):
+    output = F.scaled_dot_product_attention(q, k, v, attn_mask=mask)
+assert output.shape == q.shape
+assert torch.isfinite(output).all()
+assert output.dtype == q.dtype
+assert output.device == q.device
+assert output.abs().max() > 0
+with torch.nn.attention.sdpa_kernel([torch.nn.attention._SDPBackend.MATH]):
+    repeated = F.scaled_dot_product_attention(q, k, v, attn_mask=mask)
+assert torch.allclose(output, repeated)
+assert output.flatten().numel() == q.numel()
+assert not torch.isnan(output).any()
+assert not torch.isinf(output).any()
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.attention
+import torch.nn.functional as F
+
+torch.manual_seed(3)
+batch, length, heads, width = 2, 14, 3, 12
+q_base = torch.randn(batch, length, heads, width)
+k_base = torch.randn(batch, length, heads, width)
+v_base = torch.randn(batch, length, heads, width)
+q = q_base.transpose(1, 2)
+k = k_base.transpose(1, 2)
+v = v_base.transpose(1, 2)
+assert not q.is_contiguous()
+with torch.nn.attention.sdpa_kernel([torch.nn.attention._SDPBackend.MATH]):
+    output = F.scaled_dot_product_attention(q, k, v, dropout_p=0.0)
+assert output.shape == q.shape
+assert output.dtype == q.dtype
+assert output.device.type == "cpu"
+assert torch.isfinite(output).all()
+assert output.abs().sum() > 0
+assert output.flatten().numel() == batch * heads * length * width
+assert not torch.isnan(output).any

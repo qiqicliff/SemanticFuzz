@@ -1,0 +1,88 @@
+import torch
+
+x = torch.tensor([1.0, 2.0, 3.0])
+y = torch.tensor([2.0, 3.0, 4.0])
+result = torch.logaddexp(x, y)
+expected = torch.log(torch.exp(x) + torch.exp(y))
+assert torch.allclose(result, expected)
+assert result.shape == x.shape
+assert result.dtype == x.dtype
+assert torch.isfinite(result).all()
+assert (result > x).all()
+assert (result > y).all()
+assert torch.allclose(torch.logaddexp(y, x), result)
+assert torch.allclose(torch.logaddexp(x, x), x + torch.log(torch.tensor(2.0)))
+assert torch.allclose(torch.logaddexp(x, y).sum(), result.sum())
+print(result)
+print("elementwise checks passed")
+print(result.shape)
+print(result.dtype)
+print(result.tolist())
+print("torch.logaddexp ok")
+=====
+import torch
+
+x = torch.tensor([-3.0, 0.0, 5.0])
+y = torch.tensor([4.0, 0.0, -2.0])
+out = torch.empty_like(x)
+result = torch.logaddexp(x, y, out=out)
+expected = torch.log(torch.exp(x) + torch.exp(y))
+assert result is out
+assert torch.allclose(result, expected)
+assert result.shape == x.shape
+assert result.dtype == torch.float32
+assert torch.isfinite(result).all()
+assert torch.allclose(result[1], torch.tensor(torch.log(torch.tensor(2.0))))
+assert torch.allclose(torch.logaddexp(x, y), torch.logaddexp(y, x))
+assert (result >= torch.maximum(x, y)).all()
+assert (result <= torch.maximum(x, y) + torch.log(torch.tensor(2.0))).all()
+print("out parameter filled correctly")
+print(result)
+print(result.tolist())
+print("shape:", tuple(result.shape))
+print("dtype:", result.dtype)
+print("all assertions passed")
+=====
+import torch
+
+x = torch.tensor([[0.0], [1.0], [2.0]])
+y = torch.tensor([2.0, 3.0, 4.0])
+result = torch.logaddexp(x, y)
+expected = torch.log(torch.exp(x) + torch.exp(y))
+assert result.shape == (3, 3)
+assert torch.allclose(result, expected)
+assert torch.isfinite(result).all()
+assert torch.allclose(result[0], torch.logaddexp(torch.tensor(0.0), y))
+assert torch.allclose(result[:, 0], torch.logaddexp(x[:, 0], y[0]))
+assert (result >= torch.maximum(x, y)).all()
+assert torch.allclose(torch.logaddexp(x, y), torch.logaddexp(x.expand_as(result), y.expand_as(result)))
+assert torch.allclose(result[1, 2], torch.log(torch.exp(x[1, 0]) + torch.exp(y[2])))
+assert result.numel() == 9
+print(result)
+print("broadcast result shape:", tuple(result.shape))
+print("broadcast checks passed")
+print(result[0].tolist())
+print(result[:, 0].tolist())
+print("dtype:", result.dtype)
+=====
+import torch
+
+x = torch.tensor([-1000.0, 1000.0, -20.0, 20.0])
+y = torch.tensor([-1001.0, 999.0, 20.0, -20.0])
+result = torch.logaddexp(x, y)
+assert torch.isfinite(result).all()
+assert torch.allclose(result[0], torch.logaddexp(x[0], y[0]))
+assert torch.allclose(result[1], torch.logaddexp(x[1], y[1]))
+assert torch.allclose(result[2], torch.logaddexp(x[2], y[2]))
+assert torch.allclose(result[3], torch.logaddexp(x[3], y[3]))
+assert torch.allclose(torch.logaddexp(x, y), torch.logaddexp(y, x))
+assert (result >= torch.maximum(x, y)).all()
+assert (result <= torch.maximum(x, y) + torch.log(torch.tensor(2.0))).all()
+assert torch.allclose(result[:2], torch.tensor([-999.6867, 1000.3132]), atol=1e-3)
+assert torch.allclose(result[2:], torch.tensor([20.0, 20.0]), atol=1e-5)
+print("stable large magnitude evaluation passed")
+print(result)
+print("shape:", tuple(result.shape))
+print("dtype:", result.dtype)
+print("finite:", torch.isfinite(result).tolist())
+print("all checks passed")

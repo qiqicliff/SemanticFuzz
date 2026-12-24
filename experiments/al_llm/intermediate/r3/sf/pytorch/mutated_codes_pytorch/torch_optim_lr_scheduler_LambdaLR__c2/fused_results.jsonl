@@ -1,0 +1,10 @@
+{"case": 0, "status": "success", "elapsed": 1.639, "detail": ""}
+{"case": 1, "status": "exception", "elapsed": 1.641, "detail": "AttributeError: 'str' object has no attribute 'param_groups'"}
+{"case": 2, "status": "exception", "elapsed": 1.654, "detail": "AttributeError: 'str' object has no attribute 'param_groups'"}
+{"case": 3, "status": "exception", "elapsed": 1.623, "detail": "AttributeError: 'str' object has no attribute 'param_groups'"}
+{"case": 4, "status": "exception", "elapsed": 1.616, "detail": "AttributeError: 'str' object has no attribute 'param_groups'"}
+{"case": 0, "status": "success", "elapsed": 1.64, "detail": ""}
+{"case": 1, "status": "exception", "elapsed": 0.281, "detail": "AttributeError: 'str' object has no attribute 'param_groups'"}
+{"case": 2, "status": "exception", "elapsed": 0.283, "detail": "AttributeError: 'str' object has no attribute 'param_groups'"}
+{"case": 3, "status": "exception", "elapsed": 0.278, "detail": "AttributeError: 'str' object has no attribute 'param_groups'"}
+{"case": 4, "status": "exception", "elapsed": 0.283, "detail": "AttributeError: 'str' object has no attribute 'param_groups'"}

@@ -1,0 +1,50 @@
+import torch
+
+def main():
+    input_tensor = torch.tensor([True, False, True, False])
+    print("Original tensor:")
+    print(input_tensor)
+    result = torch.bitwise_not(input_tensor)
+    print("After bitwise_not:")
+    print(result)
+    expected = torch.tensor([False, True, False, True])
+    assert result.dtype == torch.bool
+    assert torch.equal(result, expected)
+    print("Test passed!")
+
+if __name__ == "__main__":
+    main()
+=====PROGRAM-BOUNDARY=====
+import torch
+
+def main():
+    input_tensor = torch.tensor([1, -2, 3, 0], dtype=torch.int32)
+    out_tensor = torch.empty_like(input_tensor)
+    result = torch.bitwise_not(input_tensor, out=out_tensor)
+    print("Input:", input_tensor)
+    print("Out tensor:", out_tensor)
+    print("Result:", result)
+    expected = torch.tensor([-2, 1, -4, -1], dtype=torch.int32)
+    assert torch.equal(out_tensor, expected)
+    assert result is out_tensor
+    print("Test passed!")
+
+if __name__ == "__main__":
+    main()
+=====PROGRAM-BOUNDARY=====
+import torch
+
+def test_bitwise_not():
+    tensors = [
+        torch.tensor([0, 1, 2, 3], dtype=torch.uint8),
+        torch.tensor([True, False], dtype=torch.bool),
+        torch.tensor([5, -6], dtype=torch.int64),
+    ]
+    for t in tensors:
+        r = torch.bitwise_not(t)
+        print("Input:", t)
+        print("Output:", r)
+        assert r.dtype == t.dtype
+        print("Passed")
+
+test_bitwise_not()

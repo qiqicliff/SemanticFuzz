@@ -1,0 +1,77 @@
+import torch
+
+x = torch.randn(3, 3, requires_grad=True)
+y = x ** 2
+z = y.sum()
+
+with torch.autograd.grad_mode.set_multithreading_enabled(True):
+    grad, = torch.autograd.grad(z, x)
+assert torch.allclose(grad, 2 * x)
+
+with torch.autograd.grad_mode.set_multithreading_enabled(False):
+    grad, = torch.autograd.grad(z, x)
+assert torch.allclose(grad, 2 * x)
+
+assert x.grad is None
+print("multithreading mode contexts completed")
+
+=====PROGRAM-BOUNDARY=====
+import torch
+
+x = torch.tensor([1.0, 2.0, 3.0], requires_grad=True)
+loss = (x ** 3).sum()
+
+with torch.autograd.grad_mode.set_multithreading_enabled(False):
+    grad, = torch.autograd.grad(loss, x)
+expected = 3 * x.detach() ** 2
+assert torch.allclose(grad, expected)
+
+with torch.autograd.grad_mode.set_multithreading_enabled(True):
+    grad_again, = torch.autograd.grad(loss, x)
+assert torch.allclose(grad_again, expected)
+
+assert torch.isfinite(grad).all()
+assert torch.isfinite(grad_again).all()
+print("gradient results match in both modes")
+
+=====PROGRAM-BOUNDARY=====
+import torch
+
+x = torch.randn(4, 4, requires_grad=True)
+y = torch.sin(x)
+loss = y.square().mean()
+
+torch.autograd.grad_mode.set_multithreading_enabled(False)
+grad_disabled, = torch.autograd.grad(loss, x)
+
+torch.autograd.grad_mode.set_multithreading_enabled(True)
+grad_enabled, = torch.autograd.grad(loss, x)
+
+assert grad_disabled.shape == x.shape
+assert grad_enabled.shape == x.shape
+assert torch.allclose(grad_disabled, grad_enabled)
+assert x.grad is None
+
+print("toggle calls preserve gradient values")
+
+=====PROGRAM-BOUNDARY=====
+import torch
+
+x = torch.randn(2, 3, requires_grad=True)
+a = (x * x).sum()
+b = (x + 1).sum()
+
+with torch.autograd.grad_mode.set_multithreading_enabled(True):
+    grad_a, = torch.autograd.grad(a, x, retain_graph=True)
+    grad_b, = torch.autograd.grad(b, x)
+
+assert torch.allclose(grad_a, 2 * x)
+assert torch.allclose(grad_b, torch.ones_like(x))
+
+with torch.autograd.grad_mode.set_multithreading_enabled(False):
+    grad_a_disabled, = torch.autograd.grad(a, x, retain_graph=True)
+    grad_b_disabled, = torch.autograd.grad(b, x)
+
+assert torch.allclose(grad_a_disabled, grad_a)
+assert torch.allclose(grad_b_disabled, grad_b)
+print("multiple backward computations completed")

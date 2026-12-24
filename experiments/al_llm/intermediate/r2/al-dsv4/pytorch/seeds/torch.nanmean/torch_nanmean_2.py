@@ -1,0 +1,20 @@
+import torch
+
+input_data = torch.tensor([[float('nan'), 2.0, float('nan')], [4.0, 6.0, 8.0]])
+result = torch.nanmean(input_data, dim=1, keepdim=True, dtype=torch.float64)
+expected = torch.tensor([[2.0], [6.0]], dtype=torch.float64)
+assert torch.allclose(result, expected)
+assert result.dtype == torch.float64
+assert result.shape == (2, 1)
+print("input_data:")
+print(input_data)
+print("nanmean dim=1 keepdim=True dtype=float64:")
+print(result)
+print("expected:")
+print(expected)
+print("result shape:", result.shape)
+print("result dtype:", result.dtype)
+print("row 0 mean:", result[0, 0].item())
+print("row 1 mean:", result[1, 0].item())
+print("all-nan row would be nan if present")
+print("done")

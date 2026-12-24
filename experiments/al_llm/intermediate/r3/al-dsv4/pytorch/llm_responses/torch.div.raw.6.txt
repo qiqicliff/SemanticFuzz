@@ -1,0 +1,95 @@
+import torch
+
+input_tensor = torch.tensor([4.0, 6.0, 8.0], dtype=torch.float32)
+other_tensor = torch.tensor([2.0, 3.0, 4.0], dtype=torch.float32)
+
+result = torch.div(input_tensor, other_tensor)
+
+print("result:", result)
+
+expected = torch.tensor([2.0, 2.0, 2.0], dtype=torch.float32)
+assert torch.allclose(result, expected)
+
+out_tensor = torch.empty_like(input_tensor)
+torch.div(input_tensor, other_tensor, out=out_tensor)
+
+assert torch.allclose(out_tensor, expected)
+
+assert result.dtype == torch.float32
+assert out_tensor.dtype == torch.float32
+
+print("out parameter works")
+print("dtype preserved")
+print("done")
+=====PROGRAM-BOUNDARY=====
+import torch
+
+a = torch.tensor([-7, 7, -5, 5], dtype=torch.int64)
+b = torch.tensor([2, 2, 2, 2], dtype=torch.int64)
+
+trunc_result = torch.div(a, b, rounding_mode="trunc")
+
+print("trunc_result:", trunc_result)
+
+expected_trunc = torch.tensor([-3, 3, -2, 2], dtype=torch.int64)
+assert torch.equal(trunc_result, expected_trunc)
+
+floor_result = torch.div(a, b, rounding_mode="floor")
+
+print("floor_result:", floor_result)
+
+expected_floor = torch.tensor([-4, 3, -3, 2], dtype=torch.int64)
+assert torch.equal(floor_result, expected_floor)
+
+assert trunc_result.dtype == torch.int64
+assert floor_result.dtype == torch.int64
+
+print("rounding modes ok")
+=====PROGRAM-BOUNDARY=====
+import torch
+input_tensor = torch.tensor([5.0, -5.0, 7.0, -7.0], dtype=torch.float32)
+other_scalar = 2.0
+result_default = torch.div(input_tensor, other_scalar)
+print("default:", result_default)
+
+expected_default = torch.tensor([2.5, -2.5, 3.5, -3.5], dtype=torch.float32)
+assert torch.allclose(result_default, expected_default)
+
+out_tensor = torch.empty_like(input_tensor)
+torch.div(input_tensor, other_scalar, rounding_mode="trunc", out=out_tensor)
+print("trunc:", out_tensor)
+
+expected_trunc = torch.tensor([2.0, -2.0, 3.0, -3.0], dtype=torch.float32)
+assert torch.allclose(out_tensor, expected_trunc)
+
+out_tensor2 = torch.empty_like(input_tensor)
+torch.div(input_tensor, other_scalar, rounding_mode="floor", out=out_tensor2)
+print("floor:", out_tensor2)
+
+expected_floor = torch.tensor([2.0, -3.0, 3.0, -4.0], dtype=torch.float32)
+assert torch.allclose(out_tensor2, expected_floor)
+print("all tests passed")
+=====PROGRAM-BOUNDARY=====
+import torch
+
+a = torch.tensor([[10, 20, 30], [40, 50, 60]], dtype=torch.float32)
+b = torch.tensor([2, 4, 5], dtype=torch.float32)
+
+result = torch.div(a, b)
+print("broadcast result:", result)
+
+expected = torch.tensor([[5.0, 5.0, 6.0], [20.0, 12.5, 12.0]], dtype=torch.float32)
+assert torch.allclose(result, expected)
+
+out = torch.empty_like(result)
+torch.div(a, b, out=out)
+assert torch.equal(out, result)
+
+trunc_result = torch.div(a, b, rounding_mode="trunc")
+print("trunc result:", trunc_result)
+
+expected_trunc = torch.tensor([[5.0, 5.0, 6.0], [20.0, 12.0, 12.0]], dtype=torch.float32)
+assert torch.allclose(trunc_result, expected_trunc)
+assert trunc_result.dtype == torch.float32
+
+print("broadcast tests passed")

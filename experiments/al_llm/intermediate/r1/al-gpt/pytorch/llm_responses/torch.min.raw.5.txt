@@ -1,0 +1,55 @@
+import torch
+input_tensor = torch.tensor([3.0, 1.0, 4.0, 2.0], requires_grad=True)
+result = torch.min(input_tensor)
+assert result.shape == torch.Size([])
+assert result.item() == 1.0
+result.backward()
+expected_grad = torch.tensor([0.0, 1.0, 0.0, 0.0])
+assert torch.equal(input_tensor.grad, expected_grad)
+assert torch.isfinite(input_tensor.grad).all()
+assert input_tensor.grad.sum().item() == 1.0
+second_result = torch.min(torch.tensor([8.0, -2.0, 5.0]))
+assert second_result.item() == -2.0
+assert second_result.ndim == 0
+assert result.dtype == torch.float32
+=====PROGRAM-BOUNDARY=====
+import torch
+input_tensor = torch.tensor([2.0, 1.0, 1.0, 3.0], requires_grad=True)
+result = torch.min(input_tensor)
+assert result.item() == 1.0
+result.backward()
+expected_grad = torch.tensor([0.0, 0.5, 0.5, 0.0])
+assert torch.equal(input_tensor.grad, expected_grad)
+assert input_tensor.grad.sum().item() == 1.0
+assert (input_tensor.grad >= 0).all()
+assert input_tensor.grad[0].item() == 0.0
+assert input_tensor.grad[3].item() == 0.0
+assert torch.min(torch.tensor([4.0, 6.0])).item() == 4.0
+assert torch.min(torch.tensor([-3.0, -3.0])).item() == -3.0
+=====PROGRAM-BOUNDARY=====
+import torch
+base = torch.tensor([1.0, 4.0, -2.0, 6.0, -2.0, 0.0], requires_grad=True)
+view = base[::2]
+result = torch.min(view)
+assert result.item() == -2.0
+assert view.is_contiguous() is False
+result.backward()
+expected_grad = torch.tensor([0.0, 0.0, 0.5, 0.0, 0.5, 0.0])
+assert torch.equal(base.grad, expected_grad)
+assert base.grad.sum().item() == 1.0
+assert torch.min(view.detach()).item() == -2.0
+assert result.ndim == 0
+assert base.grad[1].item() == 0.0
+=====PROGRAM-BOUNDARY=====
+import torch
+input_tensor = torch.tensor([[5.0, -1.0], [-1.0, 3.0]], dtype=torch.float64, requires_grad=True)
+result = torch.min(input_tensor)
+assert result.item() == -1.0
+assert result.dtype == torch.float64
+result.backward()
+expected_grad = torch.tensor([[0.0, 0.5], [0.5, 0.0]], dtype=torch.float64)
+assert torch.equal(input_tensor.grad, expected_grad)
+assert input_tensor.grad.sum().item() == 1.0
+assert result.shape == torch.Size([])
+assert torch.min(torch.tensor([[7.0, 2.0], [9.0, 4.0]])).item() == 2.0
+assert torch.isfinite(input_tensor.grad).all()

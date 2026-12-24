@@ -1,0 +1,3 @@
+{"file": "m_boundary.py", "api": "torch.nn.utils.spectral_norm", "strategy": "boundary", "desc": "Mirror boundary 变异"}
+{"file": "m_type.py", "api": "torch.nn.utils.spectral_norm", "strategy": "type", "desc": "Mirror type 变异"}
+{"file": "m_shape.py", "api": "torch.nn.utils.spectral_norm", "strategy": "shape", "desc": "Mirror shape 变异"}

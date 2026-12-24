@@ -1,0 +1,55 @@
+import torch
+from torch.nn.utils import clip_grad_value_
+p = torch.nn.Parameter(torch.zeros(2, 2))
+p.grad = torch.tensor([[-2.5, 0.4], [1.2, 3.0]])
+grad_ref = p.grad
+expected = p.grad.clamp(-1.0, 1.0)
+result = clip_grad_value_([p], 1.0)
+assert result is None
+assert p.grad is grad_ref
+assert torch.equal(p.grad, expected)
+assert p.grad.abs().max().item() <= 1.0
+assert p.grad[0, 0].item() == -1.0
+assert p.grad[1, 1].item() == 1.0
+=====PROGRAM-BOUNDARY=====
+import torch
+from torch.nn.utils import clip_grad_value_
+params = [torch.nn.Parameter(torch.zeros(2)), torch.nn.Parameter(torch.zeros(3))]
+params[0].grad = torch.tensor([-3.0, 0.25])
+params[1].grad = torch.tensor([2.0, -0.5, 4.0])
+grad_refs = [p.grad for p in params]
+expected = [p.grad.clamp(-0.75, 0.75) for p in params]
+result = clip_grad_value_(params, 0.75, foreach=True)
+assert result is None
+assert all(p.grad is g for p, g in zip(params, grad_refs))
+assert torch.equal(params[0].grad, expected[0])
+assert torch.equal(params[1].grad, expected[1])
+assert torch.all(params[0].grad.abs() <= 0.75)
+=====PROGRAM-BOUNDARY=====
+import torch
+from torch.nn.utils import clip_grad_value_
+p1 = torch.nn.Parameter(torch.ones(2))
+p2 = torch.nn.Parameter(torch.ones(3))
+p1.grad = torch.tensor([-1.0, 0.5])
+p2.grad = torch.tensor([2.0, -0.25, 0.0])
+grad_refs = [p1.grad, p2.grad]
+result = clip_grad_value_([p1, p2], 0.0, foreach=False)
+assert result is None
+assert p1.grad is grad_refs[0]
+assert p2.grad is grad_refs[1]
+assert torch.count_nonzero(p1.grad).item() == 0
+assert torch.count_nonzero(p2.grad).item() == 0
+=====PROGRAM-BOUNDARY=====
+import torch
+from torch.nn.utils import clip_grad_value_
+p = torch.nn.Parameter(torch.zeros(2, 2))
+p.grad = torch.tensor([[-8.0, 0.25], [2.5, 6.0]])
+grad_ref = p.grad
+expected = p.grad.clamp(-2.5, 2.5)
+clip_grad_value_([p], clip_value=2.5, foreach=False)
+assert p.grad is grad_ref
+assert torch.equal(p.grad, expected)
+assert p.grad[0, 0].item() == -2.5
+assert p.grad[0, 1].item() == 0.25
+assert p.grad[1, 0].item() == 2.5
+assert p.grad[1, 1].item() == 2.5

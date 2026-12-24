@@ -1,0 +1,115 @@
+import torch
+
+torch.manual_seed(1)
+x = torch.randn(3, 3, requires_grad=True)
+y = (x ** 2).sum()
+torch.autograd.grad_mode.set_multithreading_enabled(True)
+y.backward()
+print(x.grad)
+
+x.grad = None
+torch.autograd.grad_mode.set_multithreading_enabled(False)
+y = (x ** 2).sum()
+y.backward()
+print(x.grad)
+
+x.grad = None
+torch.autograd.grad_mode.set_multithreading_enabled(True)
+y = (x ** 2).sum()
+y.backward()
+print(x.grad)
+
+x.grad = None
+torch.autograd.grad_mode.set_multithreading_enabled(False)
+y = (x ** 2).sum()
+y.backward()
+print(x.grad)
+torch.autograd.grad_mode.set_multithreading_enabled(True)
+print("done")
+=====PROGRAM-BOUNDARY=====
+import torch
+
+torch.manual_seed(2)
+x = torch.randn(4, 4, requires_grad=True)
+modes = [True, False, True, False]
+
+for mode in modes:
+    x.grad = None
+    y = (x ** 2).sum()
+    torch.autograd.grad_mode.set_multithreading_enabled(mode)
+    y.backward()
+    print(mode, x.grad.mean().item())
+
+x.grad = None
+torch.autograd.grad_mode.set_multithreading_enabled(True)
+z = (x * 3).sum()
+z.backward()
+print(x.grad)
+
+x.grad = None
+torch.autograd.grad_mode.set_multithreading_enabled(False)
+w = (x * 4).sum()
+w.backward()
+print(x.grad)
+
+torch.autograd.grad_mode.set_multithreading_enabled(True)
+print("done")
+torch.autograd.grad_mode.set_multithreading_enabled(False)
+=====PROGRAM-BOUNDARY=====
+import torch
+
+torch.manual_seed(3)
+
+def run_backward(mode):
+    x = torch.randn(3, 3, requires_grad=True)
+    y = (x ** 2).sum()
+    torch.autograd.grad_mode.set_multithreading_enabled(mode)
+    y.backward()
+    grad = x.grad.clone()
+    print(mode, grad.sum().item())
+    return grad
+
+g1 = run_backward(True)
+g2 = run_backward(False)
+g3 = run_backward(True)
+g4 = run_backward(False)
+
+assert g1.shape == g2.shape
+assert g3.shape == g4.shape
+print(g1.shape)
+print(g2.shape)
+print(g3.shape)
+print(g4.shape)
+
+torch.autograd.grad_mode.set_multithreading_enabled(True)
+print("done")
+torch.autograd.grad_mode.set_multithreading_enabled(False)
+=====PROGRAM-BOUNDARY=====
+import torch
+
+torch.manual_seed(4)
+x = torch.randn(2, 2, requires_grad=True)
+modes = [True, False, True, False]
+results = []
+
+for mode in modes:
+    x.grad = None
+    y = (x ** 2).sum()
+    torch.autograd.grad_mode.set_multithreading_enabled(mode)
+    y.backward()
+    results.append(x.grad.clone())
+
+assert len(results) == 4
+assert results[0].shape == results[1].shape
+assert results[2].shape == results[3].shape
+print(results[0])
+print(results[1])
+print(results[2])
+print(results[3])
+assert results[0].sum().item() == results[1].sum().item()
+assert results[2].sum().item() == results[3].sum().item()
+print(results[0].sum().item())
+
+torch.autograd.grad_mode.set_multithreading_enabled(True)
+print("done")
+torch.autograd.grad_mode.set_multithreading_enabled(False)

@@ -1,0 +1,75 @@
+import torch
+import torch.optim as optim
+
+param = torch.tensor(1.0, requires_grad=True)
+optimizer = optim.SGD([param], lr=0.1)
+scheduler = optim.lr_scheduler.LambdaLR(optimizer, lr_lambda=lambda epoch: 0.95 ** epoch)
+assert abs(optimizer.param_groups[0]["lr"] - 0.1) < 1e-12
+for _ in range(3):
+    optimizer.zero_grad()
+    param.grad = torch.tensor(1.0)
+    optimizer.step()
+    scheduler.step()
+expected_lr = 0.1 * (0.95 ** 3)
+actual_lr = optimizer.param_groups[0]["lr"]
+assert abs(actual_lr - expected_lr) < 1e-12
+assert scheduler.last_epoch == 3
+print(actual_lr)
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.optim as optim
+
+first = torch.tensor(1.0, requires_grad=True)
+second = torch.tensor(2.0, requires_grad=True)
+optimizer = optim.SGD([{"params": [first], "lr": 0.2}, {"params": [second], "lr": 0.4}], lr=0.1)
+lambdas = [lambda epoch: 0.9 ** epoch, lambda epoch: 0.5 ** epoch]
+scheduler = optim.lr_scheduler.LambdaLR(optimizer, lr_lambda=lambdas)
+assert abs(optimizer.param_groups[0]["lr"] - 0.2) < 1e-12
+assert abs(optimizer.param_groups[1]["lr"] - 0.4) < 1e-12
+optimizer.step()
+scheduler.step()
+assert abs(optimizer.param_groups[0]["lr"] - 0.18) < 1e-12
+assert abs(optimizer.param_groups[1]["lr"] - 0.2) < 1e-12
+optimizer.step()
+scheduler.step()
+assert abs(optimizer.param_groups[0]["lr"] - 0.162) < 1e-12
+assert abs(optimizer.param_groups[1]["lr"] - 0.1) < 1e-12
+print([group["lr"] for group in optimizer.param_groups])
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.optim as optim
+
+def schedule(epoch):
+    if epoch < 3:
+        return (epoch + 1) / 4
+    return 1.0
+
+param = torch.tensor(1.0, requires_grad=True)
+optimizer = optim.SGD([param], lr=0.1)
+scheduler = optim.lr_scheduler.LambdaLR(optimizer, lr_lambda=schedule)
+assert abs(optimizer.param_groups[0]["lr"] - 0.025) < 1e-12
+for _ in range(3):
+    optimizer.step()
+    scheduler.step()
+assert abs(optimizer.param_groups[0]["lr"] - 0.1) < 1e-12
+assert scheduler.last_epoch == 3
+print(optimizer.param_groups[0]["lr"])
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.optim as optim
+
+class Decay:
+    def __call__(self, epoch):
+        return 1.0 / (epoch + 1)
+
+param = torch.tensor(1.0, requires_grad=True)
+optimizer = optim.SGD([param], lr=0.1)
+decay = Decay()
+scheduler = optim.lr_scheduler.LambdaLR(optimizer, lr_lambda=decay)
+assert abs(optimizer.param_groups[0]["lr"] - 0.1) < 1e-12
+for _ in range(2):
+    optimizer.step()
+    scheduler.step()
+assert abs(optimizer.param_groups[0]["lr"] - (0.1 / 3)) < 1e-12
+assert scheduler.state_dict()["last_epoch"] == 2
+print(optimizer.param_groups[0]["lr"])

@@ -1,0 +1,16 @@
+import torch
+input_tensor = torch.tensor([0, 1, 127, 255], dtype=torch.uint8)
+print("Input (uint8):")
+print(input_tensor)
+out = torch.empty_like(input_tensor)
+result = torch.bitwise_not(input_tensor, out=out)
+print("Result:")
+print(result)
+print("Out tensor:")
+print(out)
+print("Same object:", result is out)
+expected = 255 - input_tensor
+print("Expected (255 - x):", expected)
+print("Matches:", torch.equal(out, expected))
+print("Result dtype:", out.dtype)
+print("Test passed.")

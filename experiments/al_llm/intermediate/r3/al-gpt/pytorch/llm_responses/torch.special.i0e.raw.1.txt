@@ -1,0 +1,36 @@
+ import torch
+input_data = torch.tensor([0.0, 1.0, -1.0, 2.5])
+result = torch.special.i0e(input_data)
+expected = torch.special.i0(input_data) * torch.exp(-torch.abs(input_data))
+torch.testing.assert_close(result, expected)
+assert result.shape == input_data.shape
+assert torch.isfinite(result).all()
+print(result)
+=====PROGRAM-BOUNDARY=====
+import torch
+x = torch.tensor([-10.0, -2.0, 0.0, 2.0, 10.0], dtype=torch.float64)
+y = torch.special.i0e(x)
+expected = torch.special.i0(x) * torch.exp(-torch.abs(x))
+torch.testing.assert_close(y, expected)
+assert torch.allclose(y, y.flip(0))
+assert torch.all(y > 0)
+print(y)
+=====PROGRAM-BOUNDARY=====
+import torch
+x = torch.tensor([0.0, 0.5, 3.0, 8.0], dtype=torch.float64)
+out = torch.empty_like(x)
+returned = torch.special.i0e(x, out=out)
+expected = torch.special.i0(x) * torch.exp(-torch.abs(x))
+assert returned is out
+torch.testing.assert_close(out, expected)
+assert torch.isfinite(out).all()
+print(out)
+=====PROGRAM-BOUNDARY=====
+import torch
+x = torch.tensor([[-100.0, -20.0, 0.0, 20.0, 100.0]])
+y = torch.special.i0e(x)
+assert torch.isfinite(y).all()
+assert torch.allclose(y, y.flip(1), rtol=1e-5, atol=1e-6)
+assert y[0, 2] == 1.0
+assert torch.all(y > 0)
+print(y)

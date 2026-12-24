@@ -1,0 +1,116 @@
+import torch
+
+torch.autograd.grad_mode.set_multithreading_enabled(True)
+
+x = torch.randn(3, 3, requires_grad=True)
+y = (x ** 2).sum()
+y.backward()
+print("multithreaded backward grad:", x.grad is not None)
+
+x.grad = None
+z = (x * x).sum()
+z.backward()
+print("second backward grad:", x.grad is not None)
+
+torch.autograd.grad_mode.set_multithreading_enabled(False)
+
+x.grad = None
+w = (x ** 3).sum()
+w.backward()
+print("single-threaded backward grad:", x.grad is not None)
+
+x.grad = None
+v = (x + 1).sum()
+v.backward()
+print("after disable another grad:", x.grad is not None)
+
+torch.autograd.grad_mode.set_multithreading_enabled(True)
+print("done")
+=====PROGRAM-BOUNDARY=====
+import torch
+
+torch.autograd.grad_mode.set_multithreading_enabled(False)
+
+x = torch.randn(2, 2, requires_grad=True)
+loss = (x ** 2).mean()
+loss.backward()
+print("disabled mean grad:", loss.item() > 0)
+
+x.grad = None
+torch.autograd.grad_mode.set_multithreading_enabled(True)
+loss2 = (x * x).mean()
+loss2.backward()
+print("enabled mean grad:", x.grad is not None)
+
+x.grad = None
+torch.autograd.grad_mode.set_multithreading_enabled(False)
+loss3 = (x ** 3).mean()
+loss3.backward()
+print("disabled again grad:", x.grad is not None)
+
+x.grad = None
+torch.autograd.grad_mode.set_multithreading_enabled(True)
+loss4 = (x + 2).mean()
+loss4.backward()
+print("enabled again grad:", x.grad is not None)
+
+torch.autograd.grad_mode.set_multithreading_enabled(False)
+print("done")
+=====PROGRAM-BOUNDARY=====
+import torch
+
+torch.autograd.grad_mode.set_multithreading_enabled(True)
+
+x = torch.randn(5, requires_grad=True)
+y = torch.sin(x).sum()
+grads = torch.autograd.grad(y, x)
+print("grad with multithreading:", grads[0].shape)
+
+torch.autograd.grad_mode.set_multithreading_enabled(False)
+
+x2 = torch.randn(5, requires_grad=True)
+y2 = torch.cos(x2).sum()
+grads2 = torch.autograd.grad(y2, x2)
+print("grad without multithreading:", grads2[0].shape)
+
+torch.autograd.grad_mode.set_multithreading_enabled(True)
+
+x3 = torch.randn(5, requires_grad=True)
+y3 = torch.exp(x3).sum()
+grads3 = torch.autograd.grad(y3, x3)
+print("grad enabled again:", grads3[0].shape)
+
+torch.autograd.grad_mode.set_multithreading_enabled(False)
+
+torch.autograd.grad_mode.set_multithreading_enabled(True)
+print("done")
+print("finished")
+=====PROGRAM-BOUNDARY=====
+import torch
+
+torch.autograd.grad_mode.set_multithreading_enabled(False)
+
+x = torch.randn(4, 4, requires_grad=True)
+for i in range(3):
+    x.grad = None
+    y = (x * (i + 1)).sum()
+    y.backward()
+    print("step", i, x.grad.sum().item())
+
+torch.autograd.grad_mode.set_multithreading_enabled(True)
+
+x.grad = None
+z = (x ** 2).sum()
+z.backward()
+print("enabled final grad:", z.item())
+
+torch.autograd.grad_mode.set_multithreading_enabled(False)
+
+x.grad = None
+for j in range(2):
+    w = (x * (j + 2)).sum()
+    w.backward()
+    print("disabled step", j, x.grad.sum().item())
+
+torch.autograd.grad_mode.set_multithreading_enabled(True)
+print("done")

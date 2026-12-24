@@ -1,0 +1,13 @@
+import torch
+real_part = torch.tensor([[1.0, 2.0], [3.0, 4.0]])
+imag_part = torch.tensor([[5.0, 6.0], [7.0, 8.0]])
+input_tensor = torch.complex(real_part, imag_part)
+output_tensor = torch.view_as_real(input_tensor)
+print("input shape:", input_tensor.shape)
+print("output shape:", output_tensor.shape)
+print("output dtype:", output_tensor.dtype)
+print("last dimension values:")
+print(output_tensor[..., 0])
+print(output_tensor[..., 1])
+print("full tensor:")
+print(output_tensor)

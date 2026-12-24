@@ -1,0 +1,65 @@
+import torch
+
+L = torch.tensor([[2.0, 0.0], [1.0, 2.0]], dtype=torch.float32)
+expected = torch.tensor([[5.0 / 16, -2.0 / 16], [-2.0 / 16, 4.0 / 16]])
+result = torch.cholesky_inverse(L)
+
+assert result.shape == (2, 2)
+assert result.dtype == torch.float32
+assert torch.allclose(result, expected)
+
+identity = torch.eye(2)
+assert torch.allclose(L @ L.T @ result, identity)
+assert torch.allclose(result, result.T)
+assert torch.isfinite(result).all()
+assert torch.allclose(result, torch.linalg.inv(L @ L.T))
+
+import torch
+
+L = torch.tensor([[2 + 0j, 0 + 0j], [1 + 1j, 3 + 0j]], dtype=torch.complex64)
+result = torch.cholesky_inverse(L)
+expected = torch.linalg.inv(L @ L.mH)
+
+assert result.shape == (2, 2)
+assert result.dtype == torch.complex64
+assert torch.allclose(result, expected, atol=1e-6)
+plain_transpose = torch.linalg.inv(L @ L.T)
+assert not torch.allclose(result, plain_transpose)
+assert torch.allclose(L @ L.mH @ result, torch.eye(2, dtype=L.dtype), atol=1e-6)
+assert torch.allclose(result, result.mH, atol=1e-6)
+assert torch.allclose(torch.diagonal(result).imag, torch.zeros(2))
+assert torch.isfinite(result).all()
+assert torch.allclose(result, expected, atol=1e-6)
+
+import torch
+
+U = torch.tensor([[2.0, 1.0], [0.0, 3.0]], dtype=torch.float64)
+expected = torch.linalg.inv(U.T @ U)
+out = torch.empty_like(U)
+result = torch.cholesky_inverse(U, upper=True, out=out)
+
+assert result is out
+assert result.shape == (2, 2)
+assert torch.allclose(result, expected)
+assert torch.allclose(result, result.T)
+assert torch.allclose(U.T @ U @ result, torch.eye(2, dtype=U.dtype))
+assert result.dtype == torch.float64
+assert torch.isfinite(result).all()
+assert torch.allclose(result, torch.linalg.inv(U.T @ U))
+
+import torch
+
+U = torch.tensor([[[2 + 0j, 1 + 1j], [0 + 0j, 3 + 0j]], [[1 + 0j, 0 + 2j], [0 + 0j, 2 + 0j]]], dtype=torch.complex64)
+result = torch.cholesky_inverse(U, upper=True)
+expected = torch.linalg.inv(U.mH @ U)
+
+assert result.shape == (2, 2, 2)
+assert result.dtype == torch.complex64
+assert torch.allclose(result, expected, atol=1e-6)
+identity = torch.eye(2, dtype=U.dtype).expand(2, 2, 2)
+assert torch.allclose((U.mH @ U) @ result, identity, atol=1e-6)
+assert torch.allclose(result, result.mH, atol=1e-6)
+assert torch.isfinite(result).all()
+assert torch.allclose(torch.diagonal(result, dim1=-2, dim2=-1).imag, torch.zeros((2, 2)))
+assert not torch.allclose(result, torch.linalg.inv(U.transpose(-2, -1) @ U))
+assert torch.allclose(result, expected, atol=1e-6)

@@ -1,0 +1,34 @@
+import torch
+
+input_tensor = torch.randn(3, 4, 5, dtype=torch.float32, device="cpu")
+result = torch.randn_like(input_tensor, dtype=torch.float32, layout=torch.strided, device="cpu", requires_grad=False)
+assert result.shape == input_tensor.shape
+assert result.dtype == input_tensor.dtype
+assert result.device == input_tensor.device
+assert result.layout == input_tensor.layout
+assert not result.requires_grad
+assert torch.isfinite(result).all()
+
+import torch
+
+input_tensor = torch.randn(2, 3, dtype=torch.float64)
+result = torch.randn_like(input_tensor, dtype=torch.float64, device="cpu", requires_grad=True)
+assert result.shape == input_tensor.shape
+assert result.dtype == torch.float64
+assert result.device.type == "cpu"
+assert result.layout == torch.strided
+assert result.requires_grad
+result.sum().backward()
+assert result.grad is None
+
+import torch
+
+input_tensor = torch.randn(4, 6, dtype=torch.float32)
+result = torch.randn_like(input_tensor, dtype=torch.float32, memory_format=torch.contiguous_format)
+expected = torch.randn(input_tensor.size(), dtype=input_tensor.dtype, layout=input_tensor.layout, device=input_tensor.device)
+assert result.shape == input_tensor.shape
+assert result.dtype == input_tensor.dtype
+assert result.layout == input_tensor.layout
+assert result.device == input_tensor.device
+assert result.is_contiguous()
+assert torch.isfinite(expected).all()

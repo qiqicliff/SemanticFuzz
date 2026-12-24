@@ -1,0 +1,4 @@
+{"case": 0, "status": "exception", "elapsed": 0.653, "detail": "AssertionError: "}
+{"case": 1, "status": "exception", "elapsed": 0.635, "detail": "AssertionError: "}
+{"case": 0, "status": "exception", "elapsed": 0.609, "detail": "AssertionError: "}
+{"case": 1, "status": "exception", "elapsed": 0.305, "detail": "AssertionError: "}

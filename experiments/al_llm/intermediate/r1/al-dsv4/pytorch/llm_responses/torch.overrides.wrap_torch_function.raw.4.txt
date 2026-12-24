@@ -1,0 +1,63 @@
+import torch
+
+def custom_add(*args, **kwargs):
+    return args[0] + args[1]
+
+wrapped_add = torch.overrides.wrap_torch_function(custom_add, "add")
+a = torch.tensor([1.0])
+b = torch.tensor([2.0])
+result = wrapped_add(a, b)
+assert callable(wrapped_add)
+assert isinstance(result, torch.Tensor)
+assert torch.equal(result, torch.tensor([3.0]))
+assert result.shape == (1,)
+assert result.dtype == torch.float32
+print(result)
+=====PROGRAM-BOUNDARY=====
+import torch
+
+def custom_add(*args, **kwargs):
+    return args[0] + args[1] * kwargs.get("alpha", 1)
+
+wrapped_add = torch.overrides.wrap_torch_function(custom_add, "add")
+x = torch.tensor([2.0])
+y = torch.tensor([3.0])
+result = wrapped_add(x, y, alpha=2)
+assert callable(wrapped_add)
+assert torch.equal(result, torch.tensor([8.0]))
+assert result.shape == (1,)
+assert result.dtype == torch.float32
+assert result.item() == 8.0
+print(result)
+=====PROGRAM-BOUNDARY=====
+import torch
+
+def custom_matmul(*args, **kwargs):
+    return args[0].matmul(args[1])
+
+wrapped_matmul = torch.overrides.wrap_torch_function(custom_matmul, "matmul")
+a = torch.ones(2, 3)
+b = torch.ones(3, 2)
+result = wrapped_matmul(a, b)
+assert callable(wrapped_matmul)
+assert isinstance(result, torch.Tensor)
+assert result.shape == (2, 2)
+assert torch.all(result == 3)
+assert result.dtype == torch.float32
+print(result)
+=====PROGRAM-BOUNDARY=====
+import torch
+
+def custom_mul(*args, **kwargs):
+    return args[0] * args[1]
+
+wrapped_mul = torch.overrides.wrap_torch_function(custom_mul, "mul")
+a = torch.tensor([[1.0], [2.0]])
+b = torch.tensor([3.0, 4.0])
+result = wrapped_mul(a, b)
+assert callable(wrapped_mul)
+assert isinstance(result, torch.Tensor)
+assert result.shape == (2, 2)
+assert torch.equal(result, torch.tensor([[3.0, 4.0], [6.0, 8.0]]))
+assert result.dtype == torch.float32
+print(result)

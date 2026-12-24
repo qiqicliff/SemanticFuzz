@@ -1,0 +1,50 @@
+import torch
+input_data = torch.tensor([0.0, 1.0, -1.0, 2.5], dtype=torch.float64)
+result = torch.special.i0e(input_data)
+assert result.shape == input_data.shape
+assert result.dtype == input_data.dtype
+assert torch.isfinite(result).all()
+assert torch.all(result > 0)
+assert result[0].item() == 1.0
+assert torch.allclose(result[1], result[2])
+assert result[3] < result[1]
+assert result.device == input_data.device
+=====PROGRAM-BOUNDARY=====
+import torch
+input_data = torch.tensor([-10.0, -3.0, 0.0, 3.0, 10.0])
+result = torch.special.i0e(input_data)
+assert result.numel() == 5
+assert torch.allclose(result[0], result[4])
+assert torch.allclose(result[1], result[3])
+assert result[2].item() == 1.0
+assert result.min() > 0
+assert result.max() <= 1
+assert result[0] < result[1] < result[2]
+assert torch.isfinite(result).all()
+assert result.dtype == torch.float32
+=====PROGRAM-BOUNDARY=====
+import torch
+input_data = torch.tensor([[0.0, 0.5], [1.0, -1.0]], dtype=torch.float64)
+result = torch.special.i0e(input_data)
+assert result.shape == input_data.shape
+assert result.ndim == 2
+assert result[0, 0].item() == 1.0
+assert torch.allclose(result[1, 0], result[1, 1])
+assert torch.all(result > 0)
+assert torch.all(result <= 1)
+assert torch.isfinite(result).all()
+assert result.dtype == input_data.dtype
+assert result.device == input_data.device
+=====PROGRAM-BOUNDARY=====
+import torch
+input_data = torch.tensor([-2.0, 0.0, 2.0], requires_grad=True)
+result = torch.special.i0e(input_data)
+loss = result.sum()
+loss.backward()
+assert input_data.grad is not None
+assert result.shape == input_data.shape
+assert torch.isfinite(result).all()
+assert torch.isfinite(input_data.grad).all()
+assert result[1].item() == 1.0
+assert torch.allclose(result[0], result[2])
+assert torch.all(result > 0)

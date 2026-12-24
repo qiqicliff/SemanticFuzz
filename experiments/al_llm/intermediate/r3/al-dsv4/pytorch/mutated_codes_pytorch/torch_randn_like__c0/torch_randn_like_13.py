@@ -1,0 +1,11 @@
+import torch
+input_tensor = torch.randn(2, 3, dtype=torch.float32, device="cpu")
+result = torch.randn_like(input_tensor, dtype=torch.float64, layout=torch.strided, device="cpu", requires_grad=True)
+print(result.dtype)
+print(result.requires_grad)
+print(result.shape)
+print(result.layout)
+print(result.device)
+loss = result.sum()
+loss.backward()
+print(input_tensor.grad is None)

@@ -1,0 +1,48 @@
+import torch
+import torch.nn.functional as F
+
+input_data = torch.tensor([-2.0, -1.0, 0.0, 1.0, 2.0])
+output = F.tanhshrink(input_data)
+expected = input_data - torch.tanh(input_data)
+assert torch.allclose(output, expected)
+assert output.shape == input_data.shape
+assert output[2].item() == 0.0
+assert torch.isfinite(output).all()
+print(output)
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.functional as F
+
+input_data = torch.tensor([[0.0, 0.5], [-0.5, 1.5]])
+output = F.tanhshrink(input_data)
+expected = input_data - torch.tanh(input_data)
+assert torch.allclose(output, expected)
+assert output.shape == input_data.shape
+assert output.dtype == input_data.dtype
+assert torch.isfinite(output).all()
+print(output)
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.functional as F
+
+input_data = torch.tensor([-3.0, -0.25, 0.25, 3.0], dtype=torch.float64)
+output = F.tanhshrink(input_data)
+expected = input_data - torch.tanh(input_data)
+assert torch.allclose(output, expected)
+assert output.dtype == torch.float64
+assert torch.allclose(output, -F.tanhshrink(-input_data))
+assert torch.isfinite(output).all()
+print(output)
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.functional as F
+
+input_data = torch.tensor([[1.0, -1.0], [2.0, -2.0]], requires_grad=True)
+output = F.tanhshrink(input_data)
+expected = input_data - torch.tanh(input_data)
+assert torch.allclose(output, expected)
+assert output.shape == input_data.shape
+output.sum().backward()
+assert input_data.grad is not None
+assert torch.isfinite(input_data.grad).all()
+print(output)

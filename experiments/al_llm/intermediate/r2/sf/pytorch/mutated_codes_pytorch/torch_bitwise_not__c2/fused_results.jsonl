@@ -1,0 +1,2 @@
+{"case": 0, "status": "exception", "elapsed": 0.649, "detail": "RuntimeError: \"bitwise_not_cpu\" not implemented for 'Float'"}
+{"case": 0, "status": "exception", "elapsed": 0.62, "detail": "RuntimeError: \"bitwise_not_cpu\" not implemented for 'Float'"}

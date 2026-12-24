@@ -1,0 +1,73 @@
+import torch
+import torch.optim as optim
+parameter = torch.tensor(1.0, requires_grad=True)
+optimizer = optim.SGD([parameter], lr=0.1)
+scheduler = optim.lr_scheduler.LambdaLR(optimizer, lr_lambda=lambda epoch: 0.9 ** epoch)
+observed = [optimizer.param_groups[0]["lr"]]
+for epoch in range(1, 5):
+    optimizer.zero_grad()
+    parameter.grad = torch.ones_like(parameter)
+    optimizer.step()
+    scheduler.step()
+    observed.append(optimizer.param_groups[0]["lr"])
+expected = [0.1 * (0.9 ** epoch) for epoch in range(5)]
+assert all(abs(a - b) < 1e-10 for a, b in zip(observed, expected))
+assert scheduler.last_epoch == 4
+print(observed)
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.optim as optim
+first = torch.tensor(1.0, requires_grad=True)
+second = torch.tensor(2.0, requires_grad=True)
+optimizer = optim.SGD([{"params": [first], "lr": 0.2}, {"params": [second], "lr": 0.4}], lr=0.1)
+factors = [lambda epoch: 0.5 ** epoch, lambda epoch: 1.0 + 0.1 * epoch]
+scheduler = optim.lr_scheduler.LambdaLR(optimizer, lr_lambda=factors)
+observed = [tuple(group["lr"] for group in optimizer.param_groups)]
+for epoch in range(1, 4):
+    optimizer.zero_grad()
+    first.grad = torch.ones_like(first)
+    second.grad = torch.ones_like(second)
+    optimizer.step()
+    scheduler.step()
+    observed.append(tuple(group["lr"] for group in optimizer.param_groups))
+expected = [(0.2 * 0.5 ** epoch, 0.4 * (1.0 + 0.1 * epoch)) for epoch in range(4)]
+assert all(abs(a - b) < 1e-10 for row, target in zip(observed, expected) for a, b in zip(row, target))
+print(observed)
+=====PROGRAM-BOUNDARY=====
+import math
+import torch
+import torch.optim as optim
+parameter = torch.tensor(2.0, requires_grad=True)
+optimizer = optim.SGD([parameter], lr=0.08)
+decay = lambda epoch: 0.5 * (1.0 + math.cos(math.pi * epoch / 4))
+scheduler = optim.lr_scheduler.LambdaLR(optimizer, lr_lambda=decay)
+measured = [optimizer.param_groups[0]["lr"]]
+for epoch in range(1, 5):
+    optimizer.zero_grad()
+    parameter.grad = torch.ones_like(parameter)
+    optimizer.step()
+    scheduler.step()
+    measured.append(optimizer.param_groups[0]["lr"])
+expected = [0.08 * decay(epoch) for epoch in range(5)]
+assert all(abs(a - b) < 1e-10 for a, b in zip(measured, expected))
+assert scheduler.last_epoch == 4
+print(measured)
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.optim as optim
+parameter = torch.tensor(3.0, requires_grad=True)
+optimizer = optim.SGD([parameter], lr=0.3)
+def schedule(epoch):
+    return 1.0 if epoch < 2 else 0.25
+scheduler = optim.lr_scheduler.LambdaLR(optimizer, lr_lambda=schedule)
+rates = [optimizer.param_groups[0]["lr"]]
+for epoch in range(3):
+    optimizer.zero_grad()
+    parameter.grad = torch.ones_like(parameter)
+    optimizer.step()
+    scheduler.step()
+    rates.append(optimizer.param_groups[0]["lr"])
+expected = [0.3, 0.3, 0.075, 0.075]
+assert all(abs(a - b) < 1e-10 for a, b in zip(rates, expected))
+assert scheduler.last_epoch == 3
+print(rates)

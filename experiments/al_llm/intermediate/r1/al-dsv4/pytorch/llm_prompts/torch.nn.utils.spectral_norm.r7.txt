@@ -1,0 +1,16 @@
+以下是一个 API 的语义模板信息：
+API：torch.nn.utils.spectral_norm
+初始代码：
+import torch
+import torch.nn as nn
+
+input_tensor = torch.randn(3, 4, 5, 6)
+module = nn.Conv2d(4, 8, 3)
+module.weight.data.copy_(input_tensor[:, :8, :, :])
+
+torch.nn.utils.spectral_norm(module, n_power_iterations=1, eps=1e-12, dim=0, name='weight')
+参数类型：{"n_power_iterations": "int", "eps": "float", "dim": "int", "name": "string", "module": "nn.Module"}
+功能交互：通过钩子在每次前向调用前计算谱范数并重新缩放权重（文档原文：This is implemented via a hook that calculates spectral norm and rescales weight before every :meth:`~Module.forward` call.）
+语法约束：This function has been reimplemented as :func:`torch.nn.utils.parametrizations.spectral_norm` using the new parametrization functionality in :func:`torch.nn.utils.parametrize.register_parametrization`. Please use the newer version. This function will be deprecated in a future version of PyTorch.
+
+请生成 2 个调用该 API 的 Python 测试程序；每个程序的总行数须在 14–22 行之间（目标 18 行）；相邻程序之间用单独一行 =====PROGRAM-BOUNDARY===== 分隔；只输出可执行 Python 代码，不要解释、注释或 markdown 标记。

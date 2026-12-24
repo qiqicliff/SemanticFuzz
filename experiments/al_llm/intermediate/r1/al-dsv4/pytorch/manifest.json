@@ -1,0 +1,45 @@
+{
+  "method": "al-dsv4",
+  "label": "AL-DSV4",
+  "lib": "pytorch",
+  "tag": "r1",
+  "dir": "/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r1/al-dsv4/pytorch",
+  "started": "2026-12-23 17:53:07",
+  "started_ts": 1798019587.2614505,
+  "dataset": {
+    "lib": "pytorch",
+    "path": "/home/zhourongkui/work/2026/SF/sf3/r2/datasets/pytorch_apis.jsonl",
+    "n": 1992,
+    "sha256": "cbbbaa2764660f9cef1b1b0b57b52488b21e86329e22e8a96e4c28dd0f292bc9"
+  },
+  "limit": null,
+  "sample": null,
+  "apis_file": "/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/samples/pytorch/round1.txt",
+  "universe_skipped": 0,
+  "apis_planned": 10,
+  "env_python": "/home/zhourongkui/work/2025/DLF/cov0717/torch240/.venv/bin/python",
+  "coverage_source": "/home/zhourongkui/work/2025/DLF/cov0717/torch240/.venv/lib/python3.9/site-packages/torch",
+  "llm": {
+    "api_key": "sk-M3mn6yRCnTkFPHx_5AR6nG0mRE-EB5JK2-QoLt3cQnNzRIhh6AADDJGh7yI",
+    "base_url": "http://192.168.131.35:30001/v1",
+    "model": "qwen3-next-80b-a3b-instruct",
+    "temperature": 0.0
+  },
+  "overrides": {
+    "sf_mut_workers": 2,
+    "sf_batch_dirs": 2,
+    "sf_func2": 0,
+    "sf_mirror_mutate": 0,
+    "sf_ctx_mutate": 0,
+    "sf_ast": 0,
+    "sf_param_cap": 16,
+    "sf_api_timeout_s": 420,
+    "mem_floor_mb": 16000,
+    "child_as_gb": 16,
+    "sf_fuzz_timeout_s": 60,
+    "sf_stall_timeout_s": 1800,
+    "sf_llm_workers": 6
+  },
+  "config_fingerprint": "c8fdd110839b0fed",
+  "cwd": "/home/zhourongkui/work/2026/SF/sf3/r2"
+}

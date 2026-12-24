@@ -1,0 +1,412 @@
+{
+  "method": "sf",
+  "lib": "pytorch",
+  "created": "2026-12-23 17:36:13",
+  "updated": "2026-12-23 17:47:58",
+  "globals": {
+    "llm_probe": {
+      "status": "done",
+      "t": "2026-12-23 17:36:14"
+    },
+    "help": {
+      "status": "done",
+      "t": "2026-12-23 17:38:23",
+      "seconds": 128.8,
+      "records": 10
+    },
+    "extract": {
+      "status": "done",
+      "t": "2026-12-23 17:38:40",
+      "seconds": 16.9,
+      "records": 10
+    },
+    "decompose": {
+      "status": "done",
+      "t": "2026-12-23 17:38:45",
+      "seconds": 4.0,
+      "records": 10
+    },
+    "combos": {
+      "status": "done",
+      "t": "2026-12-23 17:38:45",
+      "seconds": 0.5,
+      "apis": 10,
+      "full_sum": 58,
+      "valid_sum": 42,
+      "full_dist": {
+        "min": 1,
+        "p25": 1,
+        "median": 4,
+        "p75": 10,
+        "max": 16
+      },
+      "valid_dist": {
+        "min": 0,
+        "p25": 0,
+        "median": 1,
+        "p75": 8,
+        "max": 16
+      },
+      "mean_full": 5.8,
+      "mean_valid": 4.2
+    },
+    "partition": {
+      "status": "done",
+      "t": "2026-12-23 17:38:49",
+      "seconds": 3.0,
+      "records": 10,
+      "partitions": 32
+    },
+    "generate": {
+      "status": "done",
+      "t": "2026-12-23 17:38:57",
+      "seconds": 8.2,
+      "seed_files": 32
+    },
+    "mutate": {
+      "status": "done",
+      "t": "2026-12-23 17:44:54",
+      "seconds": 356.2,
+      "mutants": 232,
+      "apis_done": 10,
+      "bad_seeds": 0,
+      "results": {
+        "success": 100,
+        "runerror": 0,
+        "runcrash": 0,
+        "timeout": 0,
+        "exception": 132
+      }
+    },
+    "sf_pipeline": {
+      "status": "done",
+      "t": "2026-12-23 17:44:54",
+      "variants": 232
+    }
+  },
+  "apis": {
+    "torch.cholesky_inverse": {
+      "help": {
+        "status": "done",
+        "t": "2026-12-23 17:38:22"
+      },
+      "extract": {
+        "status": "done",
+        "t": "2026-12-23 17:38:40"
+      },
+      "decompose": {
+        "status": "done",
+        "t": "2026-12-23 17:38:44"
+      },
+      "combos": {
+        "status": "done",
+        "t": "2026-12-23 17:38:45"
+      },
+      "partition": {
+        "status": "done",
+        "t": "2026-12-23 17:38:48"
+      },
+      "generate": {
+        "status": "done",
+        "t": "2026-12-23 17:38:57",
+        "files": 5
+      },
+      "mutate": {
+        "status": "done",
+        "t": "2026-12-23 17:44:53",
+        "dirs": 5
+      }
+    },
+    "torch.optim.lr_scheduler.ExponentialLR": {
+      "help": {
+        "status": "done",
+        "t": "2026-12-23 17:38:22"
+      },
+      "extract": {
+        "status": "done",
+        "t": "2026-12-23 17:38:40"
+      },
+      "decompose": {
+        "status": "done",
+        "t": "2026-12-23 17:38:44"
+      },
+      "combos": {
+        "status": "done",
+        "t": "2026-12-23 17:38:45"
+      },
+      "partition": {
+        "status": "done",
+        "t": "2026-12-23 17:38:48"
+      },
+      "generate": {
+        "status": "done",
+        "t": "2026-12-23 17:38:57",
+        "files": 2
+      },
+      "mutate": {
+        "status": "done",
+        "t": "2026-12-23 17:44:53",
+        "dirs": 2
+      }
+    },
+    "torch.distributions.lowrank_multivariate_normal.LowRankMultivariateNormal": {
+      "help": {
+        "status": "done",
+        "t": "2026-12-23 17:38:22"
+      },
+      "extract": {
+        "status": "done",
+        "t": "2026-12-23 17:38:40"
+      },
+      "decompose": {
+        "status": "done",
+        "t": "2026-12-23 17:38:44"
+      },
+      "combos": {
+        "status": "done",
+        "t": "2026-12-23 17:38:45"
+      },
+      "partition": {
+        "status": "done",
+        "t": "2026-12-23 17:38:48"
+      },
+      "generate": {
+        "status": "done",
+        "t": "2026-12-23 17:38:57",
+        "files": 8
+      },
+      "mutate": {
+        "status": "done",
+        "t": "2026-12-23 17:44:53",
+        "dirs": 8
+      }
+    },
+    "torch.ao.nn.quantized.functional.max_pool2d": {
+      "help": {
+        "status": "done",
+        "t": "2026-12-23 17:38:22"
+      },
+      "extract": {
+        "status": "done",
+        "t": "2026-12-23 17:38:40"
+      },
+      "decompose": {
+        "status": "done",
+        "t": "2026-12-23 17:38:44"
+      },
+      "combos": {
+        "status": "done",
+        "t": "2026-12-23 17:38:45"
+      },
+      "partition": {
+        "status": "done",
+        "t": "2026-12-23 17:38:48"
+      },
+      "generate": {
+        "status": "done",
+        "t": "2026-12-23 17:38:57",
+        "files": 1
+      },
+      "mutate": {
+        "status": "done",
+        "t": "2026-12-23 17:44:53",
+        "dirs": 1
+      }
+    },
+    "torch.min": {
+      "help": {
+        "status": "done",
+        "t": "2026-12-23 17:38:22"
+      },
+      "extract": {
+        "status": "done",
+        "t": "2026-12-23 17:38:40"
+      },
+      "decompose": {
+        "status": "done",
+        "t": "2026-12-23 17:38:44"
+      },
+      "combos": {
+        "status": "done",
+        "t": "2026-12-23 17:38:45"
+      },
+      "partition": {
+        "status": "done",
+        "t": "2026-12-23 17:38:48"
+      },
+      "generate": {
+        "status": "done",
+        "t": "2026-12-23 17:38:57",
+        "files": 1
+      },
+      "mutate": {
+        "status": "done",
+        "t": "2026-12-23 17:44:53",
+        "dirs": 1
+      }
+    },
+    "torch.distributed.monitored_barrier": {
+      "help": {
+        "status": "done",
+        "t": "2026-12-23 17:38:22"
+      },
+      "extract": {
+        "status": "done",
+        "t": "2026-12-23 17:38:40"
+      },
+      "decompose": {
+        "status": "done",
+        "t": "2026-12-23 17:38:44"
+      },
+      "combos": {
+        "status": "done",
+        "t": "2026-12-23 17:38:45"
+      },
+      "partition": {
+        "status": "done",
+        "t": "2026-12-23 17:38:48"
+      },
+      "generate": {
+        "status": "done",
+        "t": "2026-12-23 17:38:57",
+        "files": 8
+      },
+      "mutate": {
+        "status": "done",
+        "t": "2026-12-23 17:44:53",
+        "dirs": 4
+      }
+    },
+    "torch.nn.attention.sdpa_kernel": {
+      "help": {
+        "status": "done",
+        "t": "2026-12-23 17:38:22"
+      },
+      "extract": {
+        "status": "done",
+        "t": "2026-12-23 17:38:40"
+      },
+      "decompose": {
+        "status": "done",
+        "t": "2026-12-23 17:38:44"
+      },
+      "combos": {
+        "status": "done",
+        "t": "2026-12-23 17:38:45"
+      },
+      "partition": {
+        "status": "done",
+        "t": "2026-12-23 17:38:48"
+      },
+      "generate": {
+        "status": "done",
+        "t": "2026-12-23 17:38:57",
+        "files": 1
+      },
+      "mutate": {
+        "status": "done",
+        "t": "2026-12-23 17:44:53",
+        "dirs": 1
+      }
+    },
+    "torch.nn.utils.spectral_norm": {
+      "help": {
+        "status": "done",
+        "t": "2026-12-23 17:38:22"
+      },
+      "extract": {
+        "status": "done",
+        "t": "2026-12-23 17:38:40"
+      },
+      "decompose": {
+        "status": "done",
+        "t": "2026-12-23 17:38:44"
+      },
+      "combos": {
+        "status": "done",
+        "t": "2026-12-23 17:38:45"
+      },
+      "partition": {
+        "status": "done",
+        "t": "2026-12-23 17:38:48"
+      },
+      "generate": {
+        "status": "done",
+        "t": "2026-12-23 17:38:57",
+        "files": 4
+      },
+      "mutate": {
+        "status": "done",
+        "t": "2026-12-23 17:44:53",
+        "dirs": 4
+      }
+    },
+    "torch.ao.nn.quantized.functional.threshold": {
+      "help": {
+        "status": "done",
+        "t": "2026-12-23 17:38:22"
+      },
+      "extract": {
+        "status": "done",
+        "t": "2026-12-23 17:38:40"
+      },
+      "decompose": {
+        "status": "done",
+        "t": "2026-12-23 17:38:44"
+      },
+      "combos": {
+        "status": "done",
+        "t": "2026-12-23 17:38:45"
+      },
+      "partition": {
+        "status": "done",
+        "t": "2026-12-23 17:38:48"
+      },
+      "generate": {
+        "status": "done",
+        "t": "2026-12-23 17:38:57",
+        "files": 1
+      },
+      "mutate": {
+        "status": "done",
+        "t": "2026-12-23 17:44:53",
+        "dirs": 1
+      }
+    },
+    "torch.overrides.wrap_torch_function": {
+      "help": {
+        "status": "done",
+        "t": "2026-12-23 17:38:22"
+      },
+      "extract": {
+        "status": "done",
+        "t": "2026-12-23 17:38:40"
+      },
+      "decompose": {
+        "status": "done",
+        "t": "2026-12-23 17:38:44"
+      },
+      "combos": {
+        "status": "done",
+        "t": "2026-12-23 17:38:45"
+      },
+      "partition": {
+        "status": "done",
+        "t": "2026-12-23 17:38:48"
+      },
+      "generate": {
+        "status": "done",
+        "t": "2026-12-23 17:38:57",
+        "files": 1
+      },
+      "mutate": {
+        "status": "done",
+        "t": "2026-12-23 17:44:53",
+        "dirs": 1
+      }
+    }
+  },
+  "counters": {
+    "variants": 232
+  }
+}

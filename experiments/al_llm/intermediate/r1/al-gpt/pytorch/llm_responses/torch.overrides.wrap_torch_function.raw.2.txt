@@ -1,0 +1,71 @@
+import torch
+def first_argument(*args, **kwargs):
+    return args[0]
+wrapped = torch.overrides.wrap_torch_function(first_argument, "add")
+left = torch.tensor([1.0, 2.0])
+right = torch.tensor([3.0, 4.0])
+result = wrapped(left, right)
+assert callable(wrapped)
+assert isinstance(result, torch.Tensor)
+assert result is left
+assert torch.equal(result, left)
+assert result.shape == torch.Size([2])
+assert result.dtype == torch.float32
+assert torch.equal(wrapped(left), left)
+print("program 1 passed")
+=====PROGRAM-BOUNDARY=====
+import torch
+events = []
+class TensorProxy:
+    def __init__(self, tensor):
+        self.tensor = tensor
+    def __torch_function__(self, func, types, args=(), kwargs=None):
+        events.append((func, types, kwargs))
+        return args[0].tensor + 5
+def first_argument(*args, **kwargs):
+    return args[0]
+wrapped = torch.overrides.wrap_torch_function(first_argument, "add")
+source = torch.tensor([2.0, 4.0])
+proxy = TensorProxy(source)
+result = wrapped(proxy, scale=2)
+assert len(events) == 1
+assert TensorProxy in events[0][1]
+assert events[0][2] == {"scale": 2}
+assert torch.equal(result, source + 5)
+=====PROGRAM-BOUNDARY=====
+import torch
+calls = []
+class Alternate:
+    def __torch_function__(self, func, types, args=(), kwargs=None):
+        calls.append((func, types, args, kwargs))
+        return torch.tensor([42.0])
+def choose(*args, **kwargs):
+    return args[0]
+wrapped = torch.overrides.wrap_torch_function(choose, "add")
+plain = torch.tensor([7.0])
+result = wrapped(plain, Alternate(), mode="override")
+assert len(calls) == 1
+assert Alternate in calls[0][1]
+assert calls[0][3] == {"mode": "override"}
+assert torch.equal(result, torch.tensor([42.0]))
+assert isinstance(result, torch.Tensor)
+assert result.item() == 42.0
+=====PROGRAM-BOUNDARY=====
+import torch
+def build(value, *, offset=0):
+    return value + offset
+wrapped = torch.overrides.wrap_torch_function(build, "math")
+tensor = torch.tensor([1.0, 2.0])
+result = wrapped(tensor, offset=3)
+assert result is not tensor
+assert torch.equal(result, torch.tensor([4.0, 5.0]))
+class Recorder:
+    def __init__(self, value):
+        self.value = value
+    def __torch_function__(self, func, types, args=(), kwargs=None):
+        return self.value
+wrapped_recorder = torch.overrides.wrap_torch_function(build, "math")
+recorded = wrapped_recorder(Recorder(torch.tensor([9.0])), offset=100)
+assert torch.equal(recorded, torch.tensor([9.0]))
+assert callable(wrapped_recorder)
+print("program 4 passed")

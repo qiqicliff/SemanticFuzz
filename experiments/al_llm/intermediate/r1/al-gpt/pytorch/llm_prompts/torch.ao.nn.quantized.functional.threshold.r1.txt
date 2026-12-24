@@ -1,0 +1,20 @@
+以下是一个 API 的语义模板信息：
+API：torch.ao.nn.quantized.functional.threshold
+初始代码：
+import torch
+import torch.ao.nn.quantized.functional
+
+x = torch.randn(3, 4, dtype=torch.float32)
+x_q = torch.quantize_per_tensor(x, scale=0.1, zero_point=10, dtype=torch.qint8)
+output = torch.ao.nn.quantized.functional.threshold(x_q, threshold=0.5, value=0.0)
+
+assert output.shape == x_q.shape
+assert output.dtype == torch.qint8
+assert output.q_scale() == x_q.q_scale()
+assert output.q_zero_point() == x_q.q_zero_point()
+assert output.numel() > 0
+参数类型：{"input": "Tensor", "threshold": "float", "value": "float"}
+功能交互：对输入张量逐元素应用量化阈值函数（文档原文：Applies the quantized version of the threshold function element-wise:\n\n.. math::\n    x = \begin{cases}\n                x & \text{if~} x > \text{threshold} \\\n                \text{value} & \text{otherwise}\n            \end{cases}）
+语法约束：
+
+请生成 4 个调用该 API 的 Python 测试程序；每个程序的总行数须在 8–14 行之间（目标 11 行）；相邻程序之间用单独一行 =====PROGRAM-BOUNDARY===== 分隔；只输出可执行 Python 代码，不要解释、注释或 markdown 标记。

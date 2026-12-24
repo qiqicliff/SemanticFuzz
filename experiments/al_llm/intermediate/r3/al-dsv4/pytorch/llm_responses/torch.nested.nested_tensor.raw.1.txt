@@ -1,0 +1,66 @@
+import torch
+
+tensor_list = [
+    torch.tensor([1, 2, 3]),
+    torch.tensor([4, 5]),
+    torch.tensor([6, 7, 8, 9])
+]
+nt = torch.nested.nested_tensor(
+    tensor_list,
+    dtype=torch.float32,
+    device="cpu",
+    requires_grad=False,
+    layout=torch.jagged,
+    pin_memory=False
+)
+print(nt)
+print(nt.is_nested)
+print(nt.shape)
+=====PROGRAM-BOUNDARY=====
+import torch
+
+tensor_list = [torch.tensor([1.0, 2.0]), torch.tensor([3.0])]
+nt = torch.nested.nested_tensor(
+    tensor_list,
+    dtype=torch.float32,
+    device="cpu",
+    requires_grad=True,
+    layout=torch.jagged,
+    pin_memory=False
+)
+loss = nt.sum()
+loss.backward()
+print(loss.item())
+print(nt.grad)
+=====PROGRAM-BOUNDARY=====
+import torch
+
+tensor_list = [
+    torch.tensor([[1.0, 2.0], [3.0, 4.0]]),
+    torch.tensor([[5.0, 6.0], [7.0, 8.0]])
+]
+nt = torch.nested.nested_tensor(
+    tensor_list,
+    dtype=torch.float32,
+    device="cpu",
+    requires_grad=False,
+    layout=torch.strided,
+    pin_memory=False
+)
+print(nt.is_nested)
+print(nt.shape)
+=====PROGRAM-BOUNDARY=====
+import torch
+
+tensor_list = [torch.arange(3), torch.arange(2)]
+nt = torch.nested.nested_tensor(
+    tensor_list,
+    dtype=torch.float64,
+    device="cpu",
+    requires_grad=False,
+    layout=torch.jagged,
+    pin_memory=False
+)
+print(nt.dtype)
+print(nt.device)
+print(nt.layout)

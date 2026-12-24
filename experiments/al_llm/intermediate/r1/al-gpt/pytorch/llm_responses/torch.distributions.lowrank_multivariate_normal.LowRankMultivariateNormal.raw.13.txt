@@ -1,0 +1,53 @@
+import torch
+from torch.distributions import LowRankMultivariateNormal
+torch.manual_seed(0)
+loc = torch.tensor([1.0, 2.0, 3.0])
+cov_factor = torch.tensor([[0.5, 0.1], [0.2, 0.4], [0.3, 0.6]])
+cov_diag = torch.tensor([0.8, 0.9, 1.0])
+dist = LowRankMultivariateNormal(loc, cov_factor, cov_diag)
+sample = dist.rsample()
+assert sample.shape == loc.shape
+assert torch.isfinite(sample).all()
+assert torch.allclose(dist.mean, loc)
+assert torch.isfinite(dist.log_prob(sample))
+=====PROGRAM-BOUNDARY=====
+import torch
+from torch.distributions import LowRankMultivariateNormal
+torch.manual_seed(1)
+loc = torch.tensor([[1.0, 2.0, 3.0], [0.0, -1.0, 2.0]])
+cov_factor = torch.tensor([[[0.5], [0.1], [0.3]], [[0.2], [0.4], [0.6]]])
+cov_diag = torch.tensor([[0.8, 0.9, 1.0], [1.1, 0.7, 0.6]])
+dist = LowRankMultivariateNormal(loc, cov_factor, cov_diag)
+sample = dist.rsample((4,))
+assert sample.shape == (4, 2, 3)
+assert dist.batch_shape == torch.Size([2])
+assert dist.event_shape == torch.Size([3])
+assert torch.isfinite(dist.log_prob(sample)).all()
+=====PROGRAM-BOUNDARY=====
+import torch
+from torch.distributions import LowRankMultivariateNormal
+torch.manual_seed(2)
+loc = torch.tensor([1.0, 2.0, 3.0], requires_grad=True)
+cov_factor = torch.tensor([[0.5], [0.2], [0.3]], requires_grad=True)
+cov_diag = torch.tensor([0.8, 0.9, 1.0], requires_grad=True)
+dist = LowRankMultivariateNormal(loc, cov_factor, cov_diag)
+sample = dist.rsample((2, 3))
+assert sample.shape == (2, 3, 3)
+sample.square().mean().backward()
+assert loc.grad is not None
+assert cov_factor.grad is not None
+assert cov_diag.grad is not None
+=====PROGRAM-BOUNDARY=====
+import torch
+from torch.distributions import LowRankMultivariateNormal
+torch.manual_seed(3)
+loc = torch.tensor([1.0, 2.0, 3.0])
+cov_factor = torch.tensor([[0.5, 0.1], [0.2, 0.4], [0.3, 0.6]])
+cov_diag = torch.tensor([0.8, 0.9, 1.0])
+dist = LowRankMultivariateNormal(loc, cov_factor, cov_diag)
+expected_cov = cov_factor @ cov_factor.T + torch.diag(cov_diag)
+assert torch.allclose(dist.covariance_matrix, expected_cov)
+samples = dist.rsample((8,))
+assert samples.shape == (8, 3)
+log_probs = dist.log_prob(samples)
+assert log_probs.shape == (8,)

@@ -1,0 +1,88 @@
+import torch
+import torch.nn.functional as F
+import torch.nn.attention as attention
+
+torch.manual_seed(0)
+query = torch.randn(2, 4, 16, 32, dtype=torch.float32)
+key = torch.randn(2, 4, 16, 32, dtype=torch.float32)
+value = torch.randn(2, 4, 16, 32, dtype=torch.float32)
+backend = attention.SDPBackend.MATH
+with attention.sdpa_kernel([backend]):
+    output = F.scaled_dot_product_attention(query, key, value)
+assert output.shape == query.shape
+assert output.dtype == query.dtype
+assert output.device.type == "cpu"
+assert torch.isfinite(output).all()
+with attention.sdpa_kernel([backend]):
+    repeated = F.scaled_dot_product_attention(query, key, value)
+assert torch.allclose(output, repeated)
+del repeated
+del output
+print("basic attention test passed")
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.functional as F
+import torch.nn.attention as attention
+
+torch.manual_seed(1)
+query = torch.randn(1, 2, 12, 24, dtype=torch.float32)
+key = torch.randn(1, 2, 12, 24, dtype=torch.float32)
+value = torch.randn(1, 2, 12, 24, dtype=torch.float32)
+allowed = torch.ones((1, 1, 12, 12), dtype=torch.bool)
+allowed[..., -2:] = False
+backend = attention.SDPBackend.MATH
+with attention.sdpa_kernel([backend]):
+    output = F.scaled_dot_product_attention(query, key, value, attn_mask=allowed)
+assert output.shape == query.shape
+assert output.dtype == torch.float32
+assert torch.isfinite(output).all()
+reference = F.scaled_dot_product_attention(query, key, value, attn_mask=allowed)
+assert torch.allclose(output, reference)
+assert output.abs().sum() > 0
+print("masked attention test passed")
+del reference
+del output
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.functional as F
+import torch.nn.attention as attention
+
+torch.manual_seed(2)
+query = torch.randn(3, 2, 10, 16, dtype=torch.float32)
+key = torch.randn(3, 2, 10, 16, dtype=torch.float32)
+value = torch.randn(3, 2, 10, 16, dtype=torch.float32)
+backend = attention.SDPBackend.MATH
+with attention.sdpa_kernel([backend]):
+    output = F.scaled_dot_product_attention(query, key, value, is_causal=True)
+assert output.shape == query.shape
+assert output.dtype == query.dtype
+assert torch.isfinite(output).all()
+unrestricted = F.scaled_dot_product_attention(query, key, value)
+assert unrestricted.shape == output.shape
+assert not torch.allclose(output, unrestricted)
+assert output.device.type == "cpu"
+del unrestricted
+print("causal attention test passed")
+del output
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.functional as F
+import torch.nn.attention as attention
+
+torch.manual_seed(3)
+query = torch.randn(2, 3, 8, 16, dtype=torch.float32)
+key = torch.randn(2, 3, 8, 16, dtype=torch.float32)
+value = torch.randn(2, 3, 8, 16, dtype=torch.float32)
+scale = 0.2
+backend = attention.SDPBackend.MATH
+with attention.sdpa_kernel([backend]):
+    output = F.scaled_dot_product_attention(query, key, value, scale=scale, dropout_p=0.0)
+assert output.shape == query.shape
+assert output.dtype == torch.float32
+assert torch.isfinite(output).all()
+reference = F.scaled_dot_product_attention(query, key, value, scale=scale, dropout_p=0.0)
+assert torch.allclose(output, reference)
+assert output.abs().max() > 0
+print("scaled attention test passed")
+del reference
+del output

@@ -1,0 +1,63 @@
+import torch
+def add_values(*args, **kwargs):
+    return args[0] + args[1]
+wrapped = torch.overrides.wrap_torch_function(add_values, "add_values")
+left = torch.tensor([1.0, 2.0])
+right = torch.tensor([3.0, 4.0])
+result = wrapped(left, right)
+assert callable(wrapped)
+assert isinstance(result, torch.Tensor)
+assert result.shape == torch.Size([2])
+assert torch.equal(result, torch.tensor([4.0, 6.0]))
+assert result.dtype == torch.float32
+assert result.device == left.device
+assert result.numel() == 2
+assert not result.requires_grad
+=====PROGRAM-BOUNDARY=====
+import torch
+def scale_value(tensor, factor=1.0):
+    return tensor * factor
+wrapped = torch.overrides.wrap_torch_function(scale_value, "scale_value")
+values = torch.arange(4, dtype=torch.float32)
+result = wrapped(values, factor=2.5)
+assert callable(wrapped)
+assert isinstance(result, torch.Tensor)
+assert result.shape == values.shape
+assert torch.equal(result, torch.tensor([0.0, 2.5, 5.0, 7.5]))
+assert result.dtype == values.dtype
+assert result[0].item() == 0.0
+assert result[-1].item() == 7.5
+assert result.device == values.device
+assert result.requires_grad is False
+=====PROGRAM-BOUNDARY=====
+import torch
+def choose_first(*args, **kwargs):
+    return args[0]
+wrapped = torch.overrides.wrap_torch_function(choose_first, "choose_first")
+first = torch.tensor([[1, 2], [3, 4]], dtype=torch.int64)
+second = torch.tensor([[9, 8], [7, 6]], dtype=torch.int64)
+result = wrapped(first, second, ignored=True)
+assert callable(wrapped)
+assert isinstance(result, torch.Tensor)
+assert torch.equal(result, first)
+assert result is first
+assert result.shape == (2, 2)
+assert result.dtype == torch.int64
+assert result.ndim == 2
+assert not torch.equal(result, second)
+=====PROGRAM-BOUNDARY=====
+import torch
+def add_bias(tensor, bias=0.0):
+    return tensor + bias
+wrapped = torch.overrides.wrap_torch_function(add_bias, "add_bias")
+matrix = torch.eye(3, dtype=torch.float64)
+result = wrapped(matrix, bias=0.25)
+expected = matrix + 0.25
+assert callable(wrapped)
+assert isinstance(result, torch.Tensor)
+assert result.shape == torch.Size([3, 3])
+assert torch.allclose(result, expected)
+assert torch.allclose(result.diag(), torch.full((3,), 1.25, dtype=torch.float64))
+assert torch.allclose(result[0, 1:], torch.full((2,), 0.25, dtype=torch.float64))
+assert result.dtype == torch.float64
+assert not result.requires_grad

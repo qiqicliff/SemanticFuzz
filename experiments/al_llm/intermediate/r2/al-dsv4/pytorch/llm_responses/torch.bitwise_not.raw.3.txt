@@ -1,0 +1,67 @@
+import torch
+input_tensor = torch.tensor([1, -2, 3, 0], dtype=torch.int32)
+expected = torch.tensor([-2, 1, -4, -1], dtype=torch.int32)
+result = torch.bitwise_not(input_tensor)
+print("input:", input_tensor)
+print("expected:", expected)
+print("result:", result)
+print("dtype:", result.dtype)
+assert result.dtype == expected.dtype
+assert result.shape == expected.shape
+assert torch.equal(result, expected)
+assert torch.equal(torch.bitwise_not(input_tensor, out=result), expected)
+print("bitwise_not int32 test passed")
+result_again = torch.bitwise_not(input_tensor)
+assert result_again is not result
+print("done")
+=====PROGRAM-BOUNDARY=====
+import torch
+input_tensor = torch.tensor([True, False, True, False])
+expected = torch.tensor([False, True, False, True])
+result = torch.bitwise_not(input_tensor)
+print("input:", input_tensor)
+print("expected:", expected)
+print("result:", result)
+print("dtype:", result.dtype)
+assert result.dtype == torch.bool
+assert torch.equal(result, expected)
+scalar_input = torch.tensor(True)
+scalar_result = torch.bitwise_not(scalar_input)
+print("scalar input:", scalar_input)
+print("scalar result:", scalar_result)
+assert scalar_result.item() == False
+print("bitwise_not bool test passed")
+=====PROGRAM-BOUNDARY=====
+import torch
+input_tensor = torch.tensor([[1, 2], [3, 4]], dtype=torch.int64)
+expected = torch.tensor([[-2, -3], [-4, -5]], dtype=torch.int64)
+result = torch.empty_like(input_tensor)
+torch.bitwise_not(input_tensor, out=result)
+print("input:", input_tensor)
+print("expected:", expected)
+print("result:", result)
+print("dtype:", result.dtype)
+assert result.dtype == torch.int64
+assert torch.equal(result, expected)
+assert torch.equal(torch.bitwise_not(input_tensor, out=result), expected)
+print("out parameter test passed")
+result_again = torch.bitwise_not(input_tensor)
+assert torch.equal(result_again, expected)
+print("done")
+=====PROGRAM-BOUNDARY=====
+import torch
+input_tensor = torch.tensor([0, 127, -128], dtype=torch.int8)
+expected = torch.tensor([-1, -128, 127], dtype=torch.int8)
+result = torch.bitwise_not(input_tensor)
+print("input:", input_tensor)
+print("expected:", expected)
+print("result:", result)
+print("dtype:", result.dtype)
+assert result.dtype == torch.int8
+assert torch.equal(result, expected)
+uint_input = torch.tensor([0, 1, 255], dtype=torch.uint8)
+uint_result = torch.bitwise_not(uint_input)
+print("uint input:", uint_input)
+print("uint result:", uint_result)
+assert uint_result.dtype == torch.uint8
+assert uint_result.tolist() == [255, 254, 0]

@@ -1,0 +1,56 @@
+import torch
+import torch.nn as nn
+
+params = [torch.randn(3, 3, requires_grad=True)]
+for p in params:
+    p.grad = torch.randn(3, 3) * 2.5
+
+torch.nn.utils.clip_grad_value_(params, 1.0)
+
+for p in params:
+    assert p.grad.abs().max() <= 1.0
+
+print("ok")
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn as nn
+
+params = [torch.randn(2, 2, requires_grad=True), torch.randn(2, 2, requires_grad=True)]
+for p in params:
+    p.grad = torch.randn(2, 2) * 3.0
+
+torch.nn.utils.clip_grad_value_(params, 0.5, foreach=True)
+
+for p in params:
+    assert p.grad.abs().max() <= 0.5
+
+print("clipped")
+=====PROGRAM-BOUNDARY=====
+import torch
+from torch.nn.utils import clip_grad_value_
+
+param = torch.randn(4, 4, requires_grad=True)
+param.grad = torch.randn(4, 4) * 5.0
+before = param.grad.clone()
+
+clip_grad_value_([param], 2.0)
+
+assert param.grad.abs().max() <= 2.0
+assert not torch.equal(param.grad, before)
+
+print("in-place")
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn as nn
+
+parameters = [torch.randn(5, requires_grad=True) for _ in range(2)]
+for p in parameters:
+    p.grad = torch.randn(5) * 4.0
+
+torch.nn.utils.clip_grad_value_(parameters, 1.5, foreach=False)
+
+for p in parameters:
+    assert p.grad.max() <= 1.5
+    assert p.grad.min() >= -1.5
+
+print("done")

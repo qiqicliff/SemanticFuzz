@@ -1,0 +1,15 @@
+{"case": 0, "status": "success", "elapsed": 0.631, "detail": ""}
+{"case": 1, "status": "success", "elapsed": 0.672, "detail": ""}
+{"case": 2, "status": "success", "elapsed": 0.689, "detail": ""}
+{"case": 3, "status": "exception", "elapsed": 0.646, "detail": "ValueError: cov_factor must be at least two-dimensional, with optional leading batch dimensions"}
+{"case": 4, "status": "exception", "elapsed": 0.647, "detail": "ValueError: cov_factor must be at least two-dimensional, with optional leading batch dimensions"}
+{"case": 0, "status": "success", "elapsed": 0.601, "detail": ""}
+{"case": 1, "status": "success", "elapsed": 0.281, "detail": ""}
+{"case": 2, "status": "success", "elapsed": 0.282, "detail": ""}
+{"case": 3, "status": "exception", "elapsed": 0.276, "detail": "ValueError: cov_factor must be at least two-dimensional, with optional leading batch dimensions"}
+{"case": 4, "status": "exception", "elapsed": 0.274, "detail": "ValueError: cov_factor must be at least two-dimensional, with optional leading batch dimensions"}
+{"case": 0, "status": "success", "elapsed": 0.614, "detail": ""}
+{"case": 1, "status": "success", "elapsed": 0.292, "detail": ""}
+{"case": 2, "status": "success", "elapsed": 0.293, "detail": ""}
+{"case": 3, "status": "exception", "elapsed": 0.289, "detail": "ValueError: cov_factor must be at least two-dimensional, with optional leading batch dimensions"}
+{"case": 4, "status": "exception", "elapsed": 0.288, "detail": "ValueError: cov_factor must be at least two-dimensional, with optional leading batch dimensions"}

@@ -1,0 +1,11 @@
+import torch
+input_data = torch.tensor(3.0)
+out = torch.empty_like(input_data)
+result = torch.special.i0e(input_data, out=out)
+print("input scalar:", input_data)
+print("result:", result)
+print("out is result:", out is result)
+print("shape:", result.shape)
+print("dim:", result.dim())
+print("item:", result.item())
+print("dtype:", result.dtype)

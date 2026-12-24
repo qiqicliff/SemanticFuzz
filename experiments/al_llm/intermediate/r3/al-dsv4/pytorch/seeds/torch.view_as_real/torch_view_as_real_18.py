@@ -1,0 +1,13 @@
+import torch
+real = torch.tensor([1.0, -2.0, 3.5])
+imag = torch.tensor([0.5, 2.0, -1.0])
+input_tensor = torch.complex(real, imag)
+output_tensor = torch.view_as_real(input_tensor)
+assert output_tensor.shape == (3, 2)
+assert output_tensor[:, 0].tolist() == real.tolist()
+assert output_tensor[:, 1].tolist() == imag.tolist()
+print(output_tensor)
+print("shape:", output_tensor.shape)
+print("dtype:", output_tensor.dtype)
+print("real column:", output_tensor[:, 0])
+print("imag column:", output_tensor[:, 1])

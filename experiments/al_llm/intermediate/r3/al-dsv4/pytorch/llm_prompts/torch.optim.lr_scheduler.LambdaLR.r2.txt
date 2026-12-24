@@ -1,0 +1,15 @@
+以下是一个 API 的语义模板信息：
+API：torch.optim.lr_scheduler.LambdaLR
+初始代码：
+import torch
+import torch.optim as optim
+
+params = [torch.tensor(1.0, requires_grad=True)]
+optimizer = optim.SGD(params, lr=0.1)
+lr_lambda = lambda epoch: 0.95 ** epoch
+scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lr_lambda=lr_lambda, last_epoch=-1, verbose=False)
+参数类型：{"last_epoch": "int", "lr_lambda": "Union[Callable[[int], float], List[Callable[[int], float]]]", "verbose": "str", "optimizer": "torch.optim.optimizer.Optimizer"}
+功能交互：根据给定函数计算每个参数组的学习率（文档原文：Sets the learning rate of each parameter group to the initial lr times a given function.）
+语法约束：
+
+请生成 4 个调用该 API 的 Python 测试程序；每个程序的总行数须在 14–22 行之间（目标 18 行）；相邻程序之间用单独一行 =====PROGRAM-BOUNDARY===== 分隔；只输出可执行 Python 代码，不要解释、注释或 markdown 标记。

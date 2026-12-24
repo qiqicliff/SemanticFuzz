@@ -1,0 +1,91 @@
+import torch
+import torch.nn.attention as attention
+
+torch.manual_seed(0)
+
+batch_size = 2
+heads = 4
+sequence_length = 16
+head_dim = 32
+
+query = torch.randn(batch_size, heads, sequence_length, head_dim)
+key = torch.randn(batch_size, heads, sequence_length, head_dim)
+value = torch.randn(batch_size, heads, sequence_length, head_dim)
+
+with attention.sdpa_kernel([attention.SDPBackend.MATH]):
+    output = torch.nn.functional.scaled_dot_product_attention(query, key, value)
+
+assert output.shape == query.shape
+assert output.dtype == query.dtype
+assert torch.isfinite(output).all()
+assert output.device.type == "cpu"
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.attention as attention
+
+torch.manual_seed(1)
+
+batch_size = 2
+heads = 4
+sequence_length = 16
+head_dim = 32
+
+query = torch.randn(batch_size, heads, sequence_length, head_dim, requires_grad=True)
+key = torch.randn(batch_size, heads, sequence_length, head_dim, requires_grad=True)
+value = torch.randn(batch_size, heads, sequence_length, head_dim, requires_grad=True)
+
+with attention.sdpa_kernel([attention.SDPBackend.MATH]):
+    output = torch.nn.functional.scaled_dot_product_attention(query, key, value)
+
+loss = output.square().mean()
+loss.backward()
+
+assert output.shape == query.shape
+assert query.grad is not None
+assert key.grad is not None
+assert value.grad is not None
+assert torch.isfinite(query.grad).all() and torch.isfinite(key.grad).all() and torch.isfinite(value.grad).all()
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.attention as attention
+
+torch.manual_seed(2)
+
+batch_size = 2
+heads = 4
+sequence_length = 16
+head_dim = 32
+
+query = torch.randn(batch_size, heads, sequence_length, head_dim)
+key = torch.randn(batch_size, heads, sequence_length, head_dim)
+value = torch.randn(batch_size, heads, sequence_length, head_dim)
+
+blocked = torch.triu(torch.ones(sequence_length, sequence_length, dtype=torch.bool), diagonal=1)
+attn_mask = torch.zeros(sequence_length, sequence_length).masked_fill(blocked, float("-inf"))
+
+with attention.sdpa_kernel([attention.SDPBackend.MATH]):
+    output = torch.nn.functional.scaled_dot_product_attention(query, key, value, attn_mask=attn_mask)
+assert output.shape == query.shape
+assert torch.isfinite(output).all()
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.attention as attention
+
+torch.manual_seed(3)
+
+batch_size = 2
+heads = 4
+sequence_length = 16
+head_dim = 32
+
+query = torch.randn(batch_size, heads, sequence_length, head_dim)
+key = torch.randn(batch_size, heads, sequence_length, head_dim)
+value = torch.randn(batch_size, heads, sequence_length, head_dim)
+
+with attention.sdpa_kernel([attention.SDPBackend.MATH]):
+    output = torch.nn.functional.scaled_dot_product_attention(query, key, value, is_causal=True, scale=0.25)
+
+assert output.shape == query.shape
+assert output.dtype == query.dtype
+assert torch.isfinite(output).all()
+assert output.device.type == "cpu"

@@ -1,0 +1,40 @@
+{"case": 0, "status": "success", "elapsed": 3.735, "detail": ""}
+{"case": 1, "status": "success", "elapsed": 1.153, "detail": ""}
+{"case": 2, "status": "success", "elapsed": 0.926, "detail": ""}
+{"case": 3, "status": "success", "elapsed": 0.652, "detail": ""}
+{"case": 4, "status": "exception", "elapsed": 0.675, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 5, "status": "exception", "elapsed": 0.698, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 6, "status": "exception", "elapsed": 0.656, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 7, "status": "exception", "elapsed": 0.677, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 8, "status": "success", "elapsed": 0.689, "detail": ""}
+{"case": 9, "status": "exception", "elapsed": 0.699, "detail": "AssertionError: "}
+{"case": 10, "status": "success", "elapsed": 0.692, "detail": ""}
+{"case": 11, "status": "exception", "elapsed": 0.687, "detail": "AssertionError: "}
+{"case": 12, "status": "success", "elapsed": 0.624, "detail": ""}
+{"case": 13, "status": "success", "elapsed": 0.694, "detail": ""}
+{"case": 14, "status": "exception", "elapsed": 0.695, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 15, "status": "exception", "elapsed": 0.682, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 16, "status": "exception", "elapsed": 0.693, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 17, "status": "exception", "elapsed": 0.639, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 18, "status": "success", "elapsed": 0.684, "detail": ""}
+{"case": 19, "status": "success", "elapsed": 1.863, "detail": ""}
+{"case": 0, "status": "success", "elapsed": 0.62, "detail": ""}
+{"case": 1, "status": "success", "elapsed": 0.294, "detail": ""}
+{"case": 2, "status": "success", "elapsed": 0.294, "detail": ""}
+{"case": 3, "status": "success", "elapsed": 0.295, "detail": ""}
+{"case": 4, "status": "exception", "elapsed": 0.291, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 5, "status": "exception", "elapsed": 0.293, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 6, "status": "exception", "elapsed": 0.287, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 7, "status": "exception", "elapsed": 0.333, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 8, "status": "success", "elapsed": 0.289, "detail": ""}
+{"case": 9, "status": "exception", "elapsed": 0.293, "detail": "AssertionError: "}
+{"case": 10, "status": "success", "elapsed": 0.293, "detail": ""}
+{"case": 11, "status": "exception", "elapsed": 0.293, "detail": "AssertionError: "}
+{"case": 12, "status": "success", "elapsed": 0.288, "detail": ""}
+{"case": 13, "status": "success", "elapsed": 0.29, "detail": ""}
+{"case": 14, "status": "exception", "elapsed": 0.319, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 15, "status": "exception", "elapsed": 0.337, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 16, "status": "exception", "elapsed": 0.317, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 17, "status": "exception", "elapsed": 0.29, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 18, "status": "success", "elapsed": 0.286, "detail": ""}
+{"case": 19, "status": "success", "elapsed": 0.52, "detail": ""}

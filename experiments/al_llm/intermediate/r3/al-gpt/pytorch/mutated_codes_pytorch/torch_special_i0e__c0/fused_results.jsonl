@@ -1,0 +1,48 @@
+{"case": 0, "status": "success", "elapsed": 0.646, "detail": ""}
+{"case": 1, "status": "success", "elapsed": 0.639, "detail": ""}
+{"case": 2, "status": "success", "elapsed": 0.641, "detail": ""}
+{"case": 3, "status": "exception", "elapsed": 0.636, "detail": "AssertionError: "}
+{"case": 4, "status": "exception", "elapsed": 0.639, "detail": "AssertionError: "}
+{"case": 5, "status": "success", "elapsed": 0.643, "detail": ""}
+{"case": 6, "status": "success", "elapsed": 0.665, "detail": ""}
+{"case": 7, "status": "success", "elapsed": 0.837, "detail": ""}
+{"case": 8, "status": "success", "elapsed": 0.677, "detail": ""}
+{"case": 9, "status": "exception", "elapsed": 0.728, "detail": "AssertionError: "}
+{"case": 10, "status": "success", "elapsed": 0.632, "detail": ""}
+{"case": 11, "status": "exception", "elapsed": 0.835, "detail": "AssertionError: "}
+{"case": 12, "status": "success", "elapsed": 0.669, "detail": ""}
+{"case": 13, "status": "success", "elapsed": 0.641, "detail": ""}
+{"case": 14, "status": "success", "elapsed": 0.668, "detail": ""}
+{"case": 15, "status": "success", "elapsed": 0.694, "detail": ""}
+{"case": 16, "status": "success", "elapsed": 0.634, "detail": ""}
+{"case": 17, "status": "exception", "elapsed": 0.667, "detail": "AssertionError: "}
+{"case": 18, "status": "success", "elapsed": 0.658, "detail": ""}
+{"case": 19, "status": "success", "elapsed": 0.644, "detail": ""}
+{"case": 20, "status": "success", "elapsed": 0.724, "detail": ""}
+{"case": 21, "status": "success", "elapsed": 0.619, "detail": ""}
+{"case": 22, "status": "success", "elapsed": 0.671, "detail": ""}
+{"case": 23, "status": "success", "elapsed": 0.653, "detail": ""}
+{"case": 0, "status": "success", "elapsed": 0.739, "detail": ""}
+{"case": 1, "status": "success", "elapsed": 0.302, "detail": ""}
+{"case": 2, "status": "success", "elapsed": 0.292, "detail": ""}
+{"case": 3, "status": "exception", "elapsed": 0.298, "detail": "AssertionError: "}
+{"case": 4, "status": "exception", "elapsed": 0.287, "detail": "AssertionError: "}
+{"case": 5, "status": "success", "elapsed": 0.3, "detail": ""}
+{"case": 6, "status": "success", "elapsed": 0.29, "detail": ""}
+{"case": 7, "status": "success", "elapsed": 0.555, "detail": ""}
+{"case": 8, "status": "success", "elapsed": 0.303, "detail": ""}
+{"case": 9, "status": "exception", "elapsed": 0.301, "detail": "AssertionError: "}
+{"case": 10, "status": "success", "elapsed": 0.293, "detail": ""}
+{"case": 11, "status": "exception", "elapsed": 0.324, "detail": "AssertionError: "}
+{"case": 12, "status": "success", "elapsed": 0.299, "detail": ""}
+{"case": 13, "status": "success", "elapsed": 0.313, "detail": ""}
+{"case": 14, "status": "success", "elapsed": 0.299, "detail": ""}
+{"case": 15, "status": "success", "elapsed": 0.301, "detail": ""}
+{"case": 16, "status": "success", "elapsed": 0.302, "detail": ""}
+{"case": 17, "status": "exception", "elapsed": 0.297, "detail": "AssertionError: "}
+{"case": 18, "status": "success", "elapsed": 0.302, "detail": ""}
+{"case": 19, "status": "success", "elapsed": 0.302, "detail": ""}
+{"case": 20, "status": "success", "elapsed": 0.299, "detail": ""}
+{"case": 21, "status": "success", "elapsed": 0.31, "detail": ""}
+{"case": 22, "status": "success", "elapsed": 0.3, "detail": ""}
+{"case": 23, "status": "success", "elapsed": 0.296, "detail": ""}

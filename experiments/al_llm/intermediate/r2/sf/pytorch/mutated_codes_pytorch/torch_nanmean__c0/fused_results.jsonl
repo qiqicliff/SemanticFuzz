@@ -1,0 +1,62 @@
+{"case": 0, "status": "success", "elapsed": 0.668, "detail": ""}
+{"case": 1, "status": "success", "elapsed": 0.655, "detail": ""}
+{"case": 2, "status": "exception", "elapsed": 0.659, "detail": "AssertionError: "}
+{"case": 3, "status": "success", "elapsed": 0.602, "detail": ""}
+{"case": 4, "status": "success", "elapsed": 0.828, "detail": ""}
+{"case": 5, "status": "success", "elapsed": 0.641, "detail": ""}
+{"case": 6, "status": "exception", "elapsed": 4.516, "detail": "InternalTorchDynamoError: No module named '__fused_case__'"}
+{"case": 7, "status": "success", "elapsed": 0.654, "detail": ""}
+{"case": 8, "status": "success", "elapsed": 0.614, "detail": ""}
+{"case": 9, "status": "success", "elapsed": 0.646, "detail": ""}
+{"case": 10, "status": "success", "elapsed": 0.651, "detail": ""}
+{"case": 11, "status": "success", "elapsed": 0.625, "detail": ""}
+{"case": 12, "status": "success", "elapsed": 0.615, "detail": ""}
+{"case": 13, "status": "success", "elapsed": 0.624, "detail": ""}
+{"case": 4, "status": "success", "elapsed": 0.817, "detail": ""}
+{"case": 5, "status": "success", "elapsed": 0.641, "detail": ""}
+{"case": 6, "status": "exception", "elapsed": 4.098, "detail": "InternalTorchDynamoError: No module named '__fused_case__'"}
+{"case": 7, "status": "success", "elapsed": 0.635, "detail": ""}
+{"case": 8, "status": "success", "elapsed": 0.626, "detail": ""}
+{"case": 9, "status": "success", "elapsed": 0.657, "detail": ""}
+{"case": 10, "status": "success", "elapsed": 0.677, "detail": ""}
+{"case": 11, "status": "success", "elapsed": 0.659, "detail": ""}
+{"case": 12, "status": "success", "elapsed": 0.644, "detail": ""}
+{"case": 13, "status": "success", "elapsed": 0.652, "detail": ""}
+{"case": 14, "status": "success", "elapsed": 1.771, "detail": ""}
+{"case": 15, "status": "success", "elapsed": 0.814, "detail": ""}
+{"case": 16, "status": "success", "elapsed": 0.65, "detail": ""}
+{"case": 17, "status": "exception", "elapsed": 0.992, "detail": "AssertionError: "}
+{"case": 18, "status": "success", "elapsed": 0.666, "detail": ""}
+{"case": 19, "status": "exception", "elapsed": 0.643, "detail": "AssertionError: "}
+{"case": 20, "status": "success", "elapsed": 0.668, "detail": ""}
+{"case": 21, "status": "success", "elapsed": 0.732, "detail": ""}
+{"case": 22, "status": "exception", "elapsed": 0.667, "detail": "TypeError: nanmean(): argument 'input' (position 1) must be Tensor, not int"}
+{"case": 23, "status": "exception", "elapsed": 0.684, "detail": "TypeError: nanmean(): argument 'input' (position 1) must be Tensor, not int"}
+{"case": 24, "status": "exception", "elapsed": 0.611, "detail": "TypeError: nanmean(): argument 'dim' must be tuple of ints, not bool"}
+{"case": 25, "status": "exception", "elapsed": 0.642, "detail": "TypeError: nanmean(): argument 'input' (position 1) must be Tensor, not bool"}
+{"case": 4, "status": "success", "elapsed": 0.878, "detail": ""}
+{"case": 5, "status": "success", "elapsed": 0.279, "detail": ""}
+{"case": 6, "status": "exception", "elapsed": 3.968, "detail": "InternalTorchDynamoError: No module named '__fused_case__'"}
+{"case": 7, "status": "success", "elapsed": 0.332, "detail": ""}
+{"case": 8, "status": "success", "elapsed": 0.285, "detail": ""}
+{"case": 9, "status": "success", "elapsed": 0.288, "detail": ""}
+{"case": 10, "status": "success", "elapsed": 0.284, "detail": ""}
+{"case": 11, "status": "success", "elapsed": 0.286, "detail": ""}
+{"case": 12, "status": "success", "elapsed": 0.286, "detail": ""}
+{"case": 13, "status": "success", "elapsed": 0.288, "detail": ""}
+{"case": 14, "status": "exception", "elapsed": 0.289, "detail": "AssertionError: "}
+{"case": 15, "status": "exception", "elapsed": 0.287, "detail": "AssertionError: "}
+{"case": 16, "status": "exception", "elapsed": 0.302, "detail": "AssertionError: "}
+{"case": 17, "status": "exception", "elapsed": 0.283, "detail": "AssertionError: "}
+{"case": 18, "status": "exception", "elapsed": 0.284, "detail": "AssertionError: "}
+{"case": 19, "status": "exception", "elapsed": 0.348, "detail": "AssertionError: "}
+{"case": 20, "status": "exception", "elapsed": 0.285, "detail": "AssertionError: "}
+{"case": 21, "status": "exception", "elapsed": 0.353, "detail": "AssertionError: "}
+{"case": 0, "status": "success", "elapsed": 0.287, "detail": ""}
+{"case": 1, "status": "success", "elapsed": 0.31, "detail": ""}
+{"case": 2, "status": "exception", "elapsed": 0.304, "detail": "AssertionError: "}
+{"case": 3, "status": "success", "elapsed": 0.286, "detail": ""}
+{"case": 22, "status": "exception", "elapsed": 0.286, "detail": "TypeError: nanmean(): argument 'input' (position 1) must be Tensor, not int"}
+{"case": 23, "status": "exception", "elapsed": 0.286, "detail": "TypeError: nanmean(): argument 'input' (position 1) must be Tensor, not int"}
+{"case": 24, "status": "exception", "elapsed": 0.286, "detail": "TypeError: nanmean(): argument 'dim' must be tuple of ints, not bool"}
+{"case": 25, "status": "exception", "elapsed": 0.288, "detail": "TypeError: nanmean(): argument 'input' (position 1) must be Tensor, not bool"}

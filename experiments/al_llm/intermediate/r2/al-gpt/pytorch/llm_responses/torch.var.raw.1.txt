@@ -1,0 +1,81 @@
+import torch
+input_data = torch.tensor([[1.0, 2.0, 3.0],
+                           [4.0, 5.0, 6.0]])
+result = torch.var(input_data, dim=0, correction=1, keepdim=False)
+expected = torch.tensor([4.5, 4.5, 4.5])
+print(result)
+print(result.shape)
+assert torch.allclose(result, expected)
+assert result.shape == (3,)
+mean_values = torch.mean(input_data, dim=0)
+print(mean_values)
+assert torch.allclose(mean_values, torch.tensor([2.5, 3.5, 4.5]))
+flattened = input_data.flatten()
+overall = torch.var(flattened, correction=1)
+print(overall)
+assert torch.isclose(overall, torch.tensor(3.5))
+assert input_data.dtype == torch.float32
+print("program 1 passed")
+=====PROGRAM-BOUNDARY=====
+import torch
+input_data = torch.tensor([[2.0, 4.0],
+                           [6.0, 8.0],
+                           [10.0, 12.0]])
+result = torch.var(input_data, dim=1, correction=0, keepdim=True)
+expected = torch.tensor([[1.0], [1.0], [1.0]])
+print(result)
+print(result.shape)
+assert torch.allclose(result, expected)
+assert result.shape == (3, 1)
+row_means = torch.mean(input_data, dim=1, keepdim=True)
+print(row_means)
+assert torch.allclose(row_means, torch.tensor([[3.0], [7.0], [11.0]]))
+result_no_dim = torch.var(input_data, dim=1, correction=1)
+print(result_no_dim)
+assert torch.allclose(result_no_dim, torch.tensor([2.0, 2.0, 2.0]))
+assert result.is_contiguous()
+print("program 2 passed")
+=====PROGRAM-BOUNDARY=====
+import torch
+input_data = torch.tensor([[[1.0, 2.0], [3.0, 4.0]],
+                           [[5.0, 6.0], [7.0, 8.0]]])
+result = torch.var(input_data, dim=(0, 2), correction=1, keepdim=True)
+expected = torch.tensor([[[5.0], [5.0]]])
+print(result)
+print(result.shape)
+assert torch.allclose(result, expected)
+assert result.shape == (1, 2, 1)
+out_tensor = torch.empty((1, 2, 1))
+returned = torch.var(input_data, dim=(0, 2), correction=1,
+                     keepdim=True, out=out_tensor)
+assert returned is out_tensor
+assert torch.allclose(out_tensor, expected)
+print(out_tensor)
+all_variance = torch.var(input_data, correction=1)
+print(all_variance)
+assert torch.isclose(all_variance, torch.tensor(6.0))
+assert input_data.numel() == 8
+print("program 3 passed")
+=====PROGRAM-BOUNDARY=====
+import torch
+input_data = torch.tensor([[3.0, 7.0, 11.0, 15.0],
+                           [5.0, 9.0, 13.0, 17.0]])
+result = torch.var(input_data, dim=0, correction=0, keepdim=True)
+expected = torch.tensor([[1.0, 1.0, 1.0, 1.0]])
+print(result)
+print(result.shape)
+assert torch.allclose(result, expected)
+assert result.shape == (1, 4)
+out_tensor = torch.zeros_like(result)
+torch.var(input_data, dim=0, correction=0, keepdim=True,
+          out=out_tensor)
+assert torch.allclose(out_tensor, result)
+column_means = torch.mean(input_data, dim=0, keepdim=True)
+print(column_means)
+assert torch.allclose(column_means,
+                      torch.tensor([[4.0, 8.0, 12.0, 16.0]]))
+result_last = torch.var(input_data, dim=-1, correction=1)
+print(result_last)
+assert torch.allclose(result_last, torch.tensor([26.6667, 26.6667]),
+                      atol=1e-3)
+print("program 4 passed")

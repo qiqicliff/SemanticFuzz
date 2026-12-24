@@ -1,0 +1,87 @@
+import torch
+
+def test_cholesky_inverse_lower():
+    L = torch.tensor([[3.0, 0.0], [2.0, 1.0]], dtype=torch.float32)
+    A = L @ L.T
+    result = torch.cholesky_inverse(L)
+    expected = torch.linalg.inv(A)
+    assert torch.allclose(result, expected)
+    assert result.shape == (2, 2)
+    assert result.dtype == torch.float32
+    assert torch.allclose(result, result.T)
+    assert torch.allclose(result @ A, torch.eye(2))
+    print("Cholesky inverse lower factor test passed")
+    print("Input L:")
+    print(L)
+    print("Inverse:")
+    print(result)
+
+if __name__ == "__main__":
+    test_cholesky_inverse_lower()
+    print("done")
+=====PROGRAM-BOUNDARY=====
+import torch
+
+def test_cholesky_inverse_upper():
+    L = torch.tensor([[2.0, 1.0], [0.0, 3.0]], dtype=torch.float64)
+    A = L.T @ L
+    result = torch.cholesky_inverse(L, upper=True)
+    expected = torch.linalg.inv(A)
+    assert torch.allclose(result, expected)
+    assert result.shape == (2, 2)
+    assert result.dtype == torch.float64
+    assert torch.allclose(result, result.T)
+    assert torch.allclose(result @ A, torch.eye(2))
+    print("Upper factor passed")
+    print("L upper:")
+    print(L)
+    print("Inverse:")
+    print(result)
+
+if __name__ == "__main__":
+    test_cholesky_inverse_upper()
+    print("done")
+=====PROGRAM-BOUNDARY=====
+import torch
+
+def test_random_spd():
+    torch.manual_seed(0)
+    X = torch.randn(3, 3, dtype=torch.float64)
+    A = X @ X.T + torch.eye(3, dtype=torch.float64)
+    L = torch.linalg.cholesky(A)
+    result = torch.cholesky_inverse(L)
+    expected = torch.linalg.inv(A)
+    assert torch.allclose(result, expected)
+    assert result.shape == (3, 3)
+    assert torch.allclose(result @ A, torch.eye(3))
+    print("Random SPD test passed")
+    print("A:")
+    print(A)
+    print("Inverse:")
+    print(result)
+
+if __name__ == "__main__":
+    test_random_spd()
+    print("done")
+=====PROGRAM-BOUNDARY=====
+import torch
+
+def test_cholesky_inverse_out():
+    L = torch.tensor([[1.0, 0.0], [0.5, 2.0]], dtype=torch.float32)
+    A = L @ L.T
+    out = torch.empty(2, 2, dtype=torch.float32)
+    result = torch.cholesky_inverse(L, upper=False, out=out)
+    expected = torch.linalg.inv(A)
+    assert result is out
+    assert out.dtype == torch.float32
+    assert torch.allclose(out, expected)
+    assert torch.allclose(out @ A, torch.eye(2))
+    print("out parameter test passed")
+    print("L:")
+    print(L)
+    print("Inverse:")
+    print(out)
+
+if __name__ == "__main__":
+    test_cholesky_inverse_out()
+    print("done")

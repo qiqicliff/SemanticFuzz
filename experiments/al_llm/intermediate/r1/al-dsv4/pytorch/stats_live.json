@@ -1,0 +1,88 @@
+{
+  "dir": "/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r1/al-dsv4/pytorch",
+  "tokens": {
+    "total": 528467,
+    "prompt": 28764,
+    "completion": 499703,
+    "calls": 64,
+    "failed": 0,
+    "seconds": 7973.407999999999,
+    "by_step": {
+      "unknown": {
+        "calls": 1,
+        "failed": 0,
+        "prompt": 9,
+        "completion": 8,
+        "total": 17
+      },
+      "llm_match_gen": {
+        "calls": 63,
+        "failed": 0,
+        "prompt": 28755,
+        "completion": 499695,
+        "total": 528450
+      }
+    },
+    "by_group": {}
+  },
+  "runtime": {
+    "total_s": 1758.0,
+    "count": 1,
+    "by_stage": {
+      "llm_match": 1758.0
+    },
+    "by_api_top20": {}
+  },
+  "apis": {},
+  "progress": {
+    "method": "al-dsv4",
+    "lib": "pytorch",
+    "phase": "llm_match",
+    "apis_planned": 10,
+    "stages": {
+      "llm_match": {
+        "done": 0,
+        "failed": 0
+      },
+      "execute": {
+        "done": 10,
+        "failed": 0
+      }
+    },
+    "globals": {
+      "help": "done",
+      "extract": "done",
+      "llm_probe": "done",
+      "llm_match": "done"
+    },
+    "counters": {
+      "variants": 232
+    },
+    "updated_at": "2026-12-23 18:22:29",
+    "pid": 3057916
+  },
+  "coverage": {
+    "covered_lines": 35044,
+    "num_statements": 274742,
+    "percent": 12.76,
+    "files": 1797
+  },
+  "coverage_parts_pending": 0,
+  "events": 70,
+  "mem": {
+    "total_mb": 128773.1,
+    "available_mb": 96066.3,
+    "used_mb": 32706.8,
+    "swap_total_mb": 32768.0,
+    "swap_free_mb": 8735.6
+  },
+  "load": [
+    32.38,
+    33.75,
+    33.02
+  ],
+  "companion_cpu_s": 0.416,
+  "pid": 3115554,
+  "updated_at": "2026-12-23 18:23:29",
+  "tested_samples": 232
+}

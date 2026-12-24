@@ -1,0 +1,10 @@
+torch.bitwise_not
+torch.nn.utils.clip_grad_value_
+torch.distributions.transforms.ExpTransform
+torch.fake_quantize_per_channel_affine
+torch.ao.quantization.observer.get_observer_state_dict
+torch.nanmean
+torch.autograd.grad_mode.set_multithreading_enabled
+torch.nn.functional.softmax
+torch.var
+torch.var_mean

@@ -1,0 +1,11 @@
+import torch
+input_data = torch.tensor([0.0, 5.0, 10.0, 20.0, 30.0])
+result = torch.special.i0e(input_data)
+print("input:", input_data)
+print("result:", result)
+print("finite:", torch.isfinite(result).all())
+print("all positive:", (result > 0).all())
+print("max:", result.max())
+print("min:", result.min())
+print("dtype:", result.dtype)
+print("numel:", result.numel())

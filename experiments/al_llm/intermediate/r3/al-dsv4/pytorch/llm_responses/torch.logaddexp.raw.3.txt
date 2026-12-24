@@ -1,0 +1,96 @@
+import torch
+
+x = torch.tensor([1.0, 2.0, 3.0])
+y = torch.tensor([2.0, 3.0, 4.0])
+result = torch.logaddexp(x, y)
+print("Basic logaddexp:", result)
+
+a = torch.tensor([[1.0, 2.0], [3.0, 4.0]])
+b = torch.tensor([[4.0, 3.0], [2.0, 1.0]])
+res2 = torch.logaddexp(a, b)
+print("2D result:", res2)
+
+scalar1 = torch.tensor(0.0)
+scalar2 = torch.tensor(0.0)
+res3 = torch.logaddexp(scalar1, scalar2)
+print("Scalar zero:", res3)
+
+neg1 = torch.tensor(-100.0)
+neg2 = torch.tensor(-100.0)
+res4 = torch.logaddexp(neg1, neg2)
+print("Very negative:", res4)
+
+print("Done")
+print("Finished")
+=====PROGRAM-BOUNDARY=====
+import torch
+
+x = torch.tensor([0.0, 1.0, 2.0])
+y = torch.tensor([[0.0], [1.0], [2.0]])
+result = torch.logaddexp(x, y)
+print("Broadcast result shape:", result.shape)
+print(result)
+
+out = torch.empty(3, 3)
+torch.logaddexp(x, y, out=out)
+print("Out tensor:")
+print(out)
+
+a = torch.tensor([1.0, 2.0])
+b = torch.tensor([3.0, 4.0])
+out2 = torch.empty(2)
+torch.logaddexp(a, b, out=out2)
+print("Out2:", out2)
+
+expected = torch.logaddexp(a, b)
+print("Expected:", expected)
+print("All close:", torch.allclose(out2, expected))
+print("Done")
+=====PROGRAM-BOUNDARY=====
+import torch
+
+x = torch.tensor([-10.0, -5.0, 0.0, 5.0, 10.0])
+y = torch.full_like(x, 3.0)
+result = torch.logaddexp(x, y)
+print("Result:", result)
+
+manual = torch.log(torch.exp(x) + torch.exp(y))
+print("Manual:", manual)
+print("Close:", torch.allclose(result, manual))
+
+big = torch.tensor([1000.0, 1000.0])
+big2 = torch.tensor([1000.0, 1000.0])
+res_big = torch.logaddexp(big, big2)
+print("Big:", res_big)
+
+small = torch.tensor([-1000.0, -1000.0])
+res_small = torch.logaddexp(small, small)
+print("Small:", res_small)
+
+print("Done")
+print("All tests passed")
+print("Finished")
+=====PROGRAM-BOUNDARY=====
+import torch
+
+x = torch.tensor([0.5, 1.5, 2.5])
+y = torch.tensor([2.5, 1.5, 0.5])
+result = torch.logaddexp(x, y)
+print("Symmetric:", result)
+
+out = torch.empty(3)
+torch.logaddexp(x, y, out=out)
+print("Out matches:", torch.allclose(result, out))
+
+x2 = torch.randn(4, 4)
+y2 = torch.randn(4, 4)
+res2 = torch.logaddexp(x2, y2)
+print("Random shape:", res2.shape)
+
+x3 = torch.tensor(1.0)
+y3 = torch.tensor(2.0)
+res3 = torch.logaddexp(x3, y3)
+print("0-dim:", res3)
+
+print("Done")
+print("Finished")

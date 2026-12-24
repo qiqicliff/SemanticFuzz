@@ -1,0 +1,52 @@
+{
+ "torch.ao.nn.quantized.functional.max_pool2d": {
+  "n": 5,
+  "lines": 10,
+  "chars": 467
+ },
+ "torch.ao.nn.quantized.functional.threshold": {
+  "n": 5,
+  "lines": 11,
+  "chars": 458
+ },
+ "torch.cholesky_inverse": {
+  "n": 43,
+  "lines": 21,
+  "chars": 877
+ },
+ "torch.distributed.monitored_barrier": {
+  "n": 5,
+  "lines": 15,
+  "chars": 523
+ },
+ "torch.distributions.lowrank_multivariate_normal.LowRankMultivariateNormal": {
+  "n": 54,
+  "lines": 13,
+  "chars": 480
+ },
+ "torch.min": {
+  "n": 25,
+  "lines": 14,
+  "chars": 467
+ },
+ "torch.nn.attention.sdpa_kernel": {
+  "n": 20,
+  "lines": 21,
+  "chars": 693
+ },
+ "torch.nn.utils.spectral_norm": {
+  "n": 25,
+  "lines": 18,
+  "chars": 678
+ },
+ "torch.optim.lr_scheduler.ExponentialLR": {
+  "n": 28,
+  "lines": 16,
+  "chars": 547
+ },
+ "torch.overrides.wrap_torch_function": {
+  "n": 22,
+  "lines": 15,
+  "chars": 434
+ }
+}

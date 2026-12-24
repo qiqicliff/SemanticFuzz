@@ -1,0 +1,93 @@
+import torch
+
+L = torch.tensor([[2.0, 0.0], [1.0, 2.0]], dtype=torch.float32)
+A = L @ L.t()
+result = torch.cholesky_inverse(L, upper=False)
+expected = torch.inverse(A)
+
+print("L:")
+print(L)
+print("A:")
+print(A)
+print("result:")
+print(result)
+print("expected:")
+print(expected)
+
+print("product:")
+print(result @ A)
+
+assert result.shape == expected.shape
+assert torch.allclose(result, expected)
+assert torch.allclose(result @ A, torch.eye(2, dtype=torch.float32), atol=1e-5)
+
+=====PROGRAM-BOUNDARY=====
+import torch
+
+L = torch.tensor([[2.0, 1.0], [0.0, 2.0]], dtype=torch.float32)
+A = L.t() @ L
+out = torch.empty(2, 2, dtype=torch.float32)
+result = torch.cholesky_inverse(L, upper=True, out=out)
+expected = torch.inverse(A)
+
+print("L:")
+print(L)
+print("A:")
+print(A)
+print("result:")
+print(result)
+print("expected:")
+print(expected)
+print("out:")
+print(out)
+
+assert result is out
+assert torch.allclose(result, expected)
+assert torch.allclose(A @ result, torch.eye(2), atol=1e-5)
+
+=====PROGRAM-BOUNDARY=====
+import torch
+
+L = torch.tensor([[2.0+0.0j, 0.0+0.0j], [1.0+1.0j, 2.0+0.0j]], dtype=torch.complex64)
+A = L @ L.conj().T
+result = torch.cholesky_inverse(L)
+expected = torch.inverse(A)
+
+print("L:")
+print(L)
+print("A:")
+print(A)
+print("result:")
+print(result)
+print("expected:")
+print(expected)
+print("shape:", result.shape)
+print("residual:")
+print(result @ A)
+
+assert torch.allclose(result, expected)
+assert torch.allclose(result @ A, torch.eye(2, dtype=torch.complex64), atol=1e-5)
+
+=====PROGRAM-BOUNDARY=====
+import torch
+
+L = torch.tensor([[3.0, 1.0, 1.0],
+                  [0.0, 2.0, 1.0],
+                  [0.0, 0.0, 2.0]], dtype=torch.float32)
+A = L.t() @ L
+out = torch.empty(3, 3, dtype=torch.float32)
+result = torch.cholesky_inverse(L, upper=True, out=out)
+expected = torch.inverse(A)
+
+print("L:")
+print(L)
+print("A:")
+print(A)
+print("result:")
+print(result)
+print("expected:")
+print(expected)
+
+assert result is out
+assert torch.allclose(result, expected)
+assert torch.allclose(result @ A, torch.eye(3, dtype=torch.float32), atol=1e-5)

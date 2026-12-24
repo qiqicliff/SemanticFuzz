@@ -1,0 +1,47 @@
+import torch
+import torch.nn.functional as F
+
+input_data = torch.tensor([[-1.0, 0.0, 1.0], [0.5, -0.5, 2.0]], dtype=torch.float32)
+output = F.tanhshrink(input_data)
+print(output)
+
+assert output.shape == input_data.shape
+assert torch.allclose(output, input_data - torch.tanh(input_data))
+
+print("ok")
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.functional as F
+
+x = torch.linspace(-2.0, 2.0, 10, requires_grad=True)
+y = F.tanhshrink(x)
+y.sum().backward()
+print(x.grad)
+assert x.grad is not None
+expected_grad = torch.tanh(x).pow(2)
+assert torch.allclose(x.grad, expected_grad)
+print("grad ok")
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.functional as F
+
+input_data = torch.tensor([[[0.0, 1.0], [2.0, 3.0]], [[-1.0, -2.0], [-3.0, -4.0]]], dtype=torch.float64)
+output = F.tanhshrink(input_data)
+print(output.dtype)
+print(output)
+
+assert output.dtype == torch.float64
+assert torch.allclose(output, input_data - torch.tanh(input_data))
+print("float64 ok")
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.functional as F
+
+torch.manual_seed(0)
+input_data = torch.randn(4, 5, dtype=torch.float32)
+output = F.tanhshrink(input_data)
+print(output)
+assert output.shape == (4, 5)
+expected = input_data - torch.tanh(input_data)
+assert torch.allclose(output, expected)
+print("random ok")

@@ -1,0 +1,16 @@
+以下是一个 API 的语义模板信息：
+API：torch.autograd.grad_mode.set_multithreading_enabled
+初始代码：
+import torch
+
+x = torch.randn(3, 3, requires_grad=True)
+y = x ** 2
+z = y.sum()
+
+torch.autograd.grad_mode.set_multithreading_enabled(True)
+torch.autograd.grad_mode.set_multithreading_enabled(False)
+参数类型：{"mode": "bool"}
+功能交互：启用或禁用多线程反向传播（文档原文：set_multithreading_enabled will enable or disable multithreaded backwards based on its argument :attr:`mode`.）
+语法约束：This API does not apply to forward-mode AD.
+
+请生成 4 个调用该 API 的 Python 测试程序；每个程序的总行数须在 22–34 行之间（目标 28 行）；相邻程序之间用单独一行 =====PROGRAM-BOUNDARY===== 分隔；只输出可执行 Python 代码，不要解释、注释或 markdown 标记。

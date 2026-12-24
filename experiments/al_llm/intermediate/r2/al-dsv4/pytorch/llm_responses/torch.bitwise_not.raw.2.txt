@@ -1,0 +1,67 @@
+import torch
+
+def test_bitwise_not_int():
+    input_tensor = torch.tensor([1, -2, 3, 0], dtype=torch.int32)
+    result = torch.bitwise_not(input_tensor)
+    expected = torch.tensor([-2, 1, -4, -1], dtype=torch.int32)
+    assert torch.equal(result, expected)
+    print("Input:", input_tensor)
+    print("Result:", result)
+    print("Expected:", expected)
+    print("Dtype:", result.dtype)
+    print("Shape:", result.shape)
+    print("Device:", result.device)
+    print("Test passed")
+
+test_bitwise_not_int()
+=====PROGRAM-BOUNDARY=====
+import torch
+
+def test_bitwise_not_bool():
+    input_tensor = torch.tensor([True, False, True, False])
+    result = torch.bitwise_not(input_tensor)
+    expected = torch.tensor([False, True, False, True])
+    assert torch.equal(result, expected)
+    print("Input:", input_tensor)
+    print("Result:", result)
+    print("Expected:", expected)
+    print("Dtype:", result.dtype)
+    print("Shape:", result.shape)
+    print("Numel:", result.numel())
+    print("Logical NOT works as expected")
+
+test_bitwise_not_bool()
+=====PROGRAM-BOUNDARY=====
+import torch
+
+def test_bitwise_not_out():
+    input_tensor = torch.tensor([[1, -2], [3, 0]], dtype=torch.int64)
+    out = torch.empty_like(input_tensor)
+    result = torch.bitwise_not(input_tensor, out=out)
+    expected = torch.tensor([[-2, 1], [-4, -1]], dtype=torch.int64)
+    assert result is out
+    assert torch.equal(out, expected)
+    print("Input:\n", input_tensor)
+    print("Output:\n", out)
+    print("Expected:\n", expected)
+    print("Result is out:", result is out)
+    print("Dtype:", out.dtype)
+
+test_bitwise_not_out()
+=====PROGRAM-BOUNDARY=====
+import torch
+
+def test_bitwise_not_uint8():
+    input_tensor = torch.tensor([0, 1, 127, 128, 255], dtype=torch.uint8)
+    result = torch.bitwise_not(input_tensor)
+    expected = torch.tensor([255, 254, 128, 127, 0], dtype=torch.uint8)
+    assert torch.equal(result, expected)
+    print("Input:", input_tensor)
+    print("Result:", result)
+    print("Expected:", expected)
+    print("Dtype:", result.dtype)
+    print("Min:", result.min())
+    print("Max:", result.max())
+    print("Uint8 bitwise NOT test passed")
+
+test_bitwise_not_uint8()

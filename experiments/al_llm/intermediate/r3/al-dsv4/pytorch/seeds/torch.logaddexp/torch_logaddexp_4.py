@@ -1,0 +1,23 @@
+import torch
+x = torch.tensor([1.0, 2.0, 3.0])
+y = torch.tensor([2.0, 3.0, 4.0])
+result = torch.logaddexp(x, y)
+expected = torch.log(torch.exp(x) + torch.exp(y))
+assert torch.allclose(result, expected)
+print("x:", x)
+print("y:", y)
+print("logaddexp(x, y):", result)
+print("expected:", expected)
+print("allclose:", torch.allclose(result, expected))
+assert result.shape == x.shape
+assert result.dtype == torch.float32
+print("shape:", result.shape)
+print("dtype:", result.dtype)
+print("max:", result.max())
+print("min:", result.min())
+print("sum:", result.sum())
+x_cpu = x.cpu()
+y_cpu = y.cpu()
+result_cpu = result.cpu()
+print("cpu tensors ok")
+print("done")

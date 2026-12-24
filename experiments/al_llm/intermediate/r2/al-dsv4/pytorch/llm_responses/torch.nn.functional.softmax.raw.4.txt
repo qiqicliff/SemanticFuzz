@@ -1,0 +1,43 @@
+import torch
+import torch.nn.functional as F
+input_data = torch.tensor([[1.0, 2.0, 3.0], [2.0, 3.0, 4.0]], dtype=torch.float32)
+output = F.softmax(input_data, dim=1)
+print("Output shape:", output.shape)
+print("Row sums:", output.sum(dim=1))
+assert torch.allclose(output.sum(dim=1), torch.ones(2, dtype=torch.float32))
+assert torch.all((output >= 0) & (output <= 1))
+print("Number of elements:", output.numel())
+print(output)
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.functional as F
+x = torch.tensor([[1.0, 2.0], [3.0, 4.0], [5.0, 6.0]])
+y = F.softmax(x, dim=0, dtype=torch.float64)
+print("Softmax result:")
+print(y)
+print("Column sums:", y.sum(dim=0))
+assert torch.allclose(y.sum(dim=0), torch.ones(2, dtype=torch.float64))
+assert y.dtype == torch.float64
+print("Dtype:", y.dtype)
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.functional as F
+x = torch.randn(2, 3, 4)
+y = F.softmax(x, dim=2, _stacklevel=3)
+print("Shape:", y.shape)
+print("Slice sums:", y.sum(dim=2))
+assert torch.allclose(y.sum(dim=2), torch.ones(2, 3))
+assert torch.all((y >= 0) & (y <= 1))
+print("Min:", y.min().item())
+print(y)
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.functional as F
+x = torch.tensor([[1.0, 2.0, 3.0], [2.0, 3.0, 4.0]])
+y = F.softmax(x, dim=-1)
+print("Softmax over last dimension:")
+print(y)
+assert torch.allclose(y.sum(dim=-1), torch.ones(2))
+assert torch.all((y >= 0) & (y <= 1))
+print("Total sum:", y.sum().item())
+print("Shape:", y.shape)

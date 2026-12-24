@@ -1,0 +1,156 @@
+{
+  "method": "al-gpt",
+  "lib": "pytorch",
+  "created": "2026-12-23 21:48:46",
+  "updated": "2026-12-23 22:07:13",
+  "globals": {
+    "help": {
+      "status": "done",
+      "t": "2026-12-23 21:48:46",
+      "note": "prepopulated from /home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch"
+    },
+    "extract": {
+      "status": "done",
+      "t": "2026-12-23 21:48:46",
+      "note": "prepopulated from /home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch"
+    },
+    "llm_probe": {
+      "status": "done",
+      "t": "2026-12-23 21:54:32"
+    },
+    "llm_match": {
+      "status": "done",
+      "t": "2026-12-23 22:05:25",
+      "seconds": 652.8,
+      "variants": 271,
+      "exec_poison_skip": 0,
+      "results": {
+        "success": 237,
+        "runerror": 0,
+        "runcrash": 0,
+        "timeout": 0,
+        "exception": 34
+      }
+    },
+    "sf_pipeline": {
+      "status": "done",
+      "t": "2026-12-23 22:05:25",
+      "variants": 271
+    }
+  },
+  "apis": {
+    "torch.special.i0e": {
+      "llm_match": {
+        "status": "gen",
+        "t": "2026-12-23 21:54:34",
+        "written": 24
+      },
+      "execute": {
+        "status": "done",
+        "t": "2026-12-23 22:05:25"
+      }
+    },
+    "torch.optim.lr_scheduler.LambdaLR": {
+      "llm_match": {
+        "status": "gen",
+        "t": "2026-12-23 21:55:40",
+        "written": 29
+      },
+      "execute": {
+        "status": "done",
+        "t": "2026-12-23 22:05:25"
+      }
+    },
+    "torch.neg": {
+      "llm_match": {
+        "status": "gen",
+        "t": "2026-12-23 21:56:48",
+        "written": 22
+      },
+      "execute": {
+        "status": "done",
+        "t": "2026-12-23 22:05:25"
+      }
+    },
+    "torch.nested.nested_tensor": {
+      "llm_match": {
+        "status": "gen",
+        "t": "2026-12-23 21:58:42",
+        "written": 22
+      },
+      "execute": {
+        "status": "done",
+        "t": "2026-12-23 22:05:25"
+      }
+    },
+    "torch.logaddexp": {
+      "llm_match": {
+        "status": "gen",
+        "t": "2026-12-23 21:59:04",
+        "written": 32
+      },
+      "execute": {
+        "status": "done",
+        "t": "2026-12-23 22:05:25"
+      }
+    },
+    "torch.fx.symbolic_trace": {
+      "llm_match": {
+        "status": "gen",
+        "t": "2026-12-23 22:01:34",
+        "written": 21
+      },
+      "execute": {
+        "status": "done",
+        "t": "2026-12-23 22:05:25"
+      }
+    },
+    "torch.randn_like": {
+      "llm_match": {
+        "status": "gen",
+        "t": "2026-12-23 22:02:05",
+        "written": 30
+      },
+      "execute": {
+        "status": "done",
+        "t": "2026-12-23 22:05:25"
+      }
+    },
+    "torch.div": {
+      "llm_match": {
+        "status": "gen",
+        "t": "2026-12-23 22:02:39",
+        "written": 44
+      },
+      "execute": {
+        "status": "done",
+        "t": "2026-12-23 22:05:25"
+      }
+    },
+    "torch.nn.functional.tanhshrink": {
+      "llm_match": {
+        "status": "gen",
+        "t": "2026-12-23 22:03:18",
+        "written": 25
+      },
+      "execute": {
+        "status": "done",
+        "t": "2026-12-23 22:05:25"
+      }
+    },
+    "torch.view_as_real": {
+      "llm_match": {
+        "status": "gen",
+        "t": "2026-12-23 22:03:37",
+        "written": 22
+      },
+      "execute": {
+        "status": "done",
+        "t": "2026-12-23 22:05:25"
+      }
+    }
+  },
+  "counters": {
+    "variants": 271
+  }
+}

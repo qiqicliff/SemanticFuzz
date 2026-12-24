@@ -1,0 +1,34 @@
+import torch
+
+input_data = torch.tensor([[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]], dtype=torch.float16)
+result = torch.var(input_data, dim=0, correction=1, keepdim=False)
+assert result.shape == (3,)
+assert result.dtype == torch.float16
+assert not torch.isnan(result).any()
+assert (result >= 0).all()
+
+result_keepdim = torch.var(input_data, dim=0, correction=1, keepdim=True)
+assert result_keepdim.shape == (1, 3)
+
+result_all_dim = torch.var(input_data, correction=1)
+assert result_all_dim.shape == ()
+
+result_no_dim = torch.var(input_data, dim=None, correction=1)
+assert result_no_dim.shape == ()
+
+result_out = torch.empty(3, dtype=torch.float16)
+torch.var(input_data, dim=0, correction=1, keepdim=False, out=result_out)
+assert result_out.shape == (3,)
+assert result_out.dtype == torch.float16
+
+try:
+    torch.var(input_data, dim=5)
+    assert False, "Expected IndexError for out-of-bounds dim"
+except IndexError:
+    pass
+
+try:
+    torch.var(input_data, correction=-1)
+    assert False, "Expected ValueError for negative correction"
+except ValueError:
+    pass

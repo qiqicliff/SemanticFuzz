@@ -1,0 +1,75 @@
+import torch
+import torch.nn as nn
+torch.manual_seed(0)
+module = nn.Conv2d(4, 8, kernel_size=3, bias=False)
+input_tensor = torch.randn(2, 4, 8, 8)
+result = torch.nn.utils.spectral_norm(
+    module,
+    n_power_iterations=1,
+    eps=1e-12,
+    dim=0,
+    name="weight",
+)
+output = result(input_tensor)
+assert result is module
+assert output.shape == (2, 8, 6, 6)
+assert hasattr(module, "weight_u")
+assert hasattr(module, "weight_orig")
+assert torch.isfinite(output).all()
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn as nn
+torch.manual_seed(1)
+module = nn.Linear(16, 7, bias=True)
+input_tensor = torch.randn(5, 16)
+result = torch.nn.utils.spectral_norm(
+    module,
+    n_power_iterations=3,
+    eps=1e-6,
+    dim=0,
+    name="weight",
+)
+output_first = result(input_tensor)
+output_second = result(input_tensor)
+assert result is module
+assert output_first.shape == (5, 7)
+assert output_second.shape == (5, 7)
+assert torch.isfinite(output_first).all() and torch.isfinite(output_second).all()
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn as nn
+torch.manual_seed(2)
+module = nn.ConvTranspose2d(4, 6, 3, stride=2, padding=1, output_padding=1, bias=False)
+input_tensor = torch.randn(2, 4, 5, 5)
+result = torch.nn.utils.spectral_norm(
+    module,
+    n_power_iterations=2,
+    eps=1e-6,
+    dim=1,
+    name="weight",
+)
+output = result(input_tensor)
+assert result is module
+assert output.shape == (2, 6, 10, 10)
+assert hasattr(module, "weight_u")
+assert module.weight_u.numel() == 6
+assert torch.isfinite(output).all()
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn as nn
+torch.manual_seed(3)
+module = nn.Conv1d(3, 5, kernel_size=5, bias=True)
+input_tensor = torch.randn(4, 3, 12)
+result = torch.nn.utils.spectral_norm(
+    module,
+    n_power_iterations=1,
+    eps=1e-5,
+    dim=0,
+    name="weight",
+)
+output = result(input_tensor)
+assert result is module
+assert output.shape == (4, 5, 8)
+assert module.weight_orig.shape == module.weight.shape
+assert module.weight_u.shape == (5,)
+assert torch.isfinite(output).all() and torch.isfinite(module.weight).all()

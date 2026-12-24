@@ -1,0 +1,73 @@
+{
+  "torch.bitwise_not": {
+    "generated": [
+      "0v0",
+      "1v0",
+      "2v0"
+    ]
+  },
+  "torch.distributions.transforms.ExpTransform": {
+    "generated": [
+      "0v0",
+      "1v0",
+      "2v0",
+      "3v0",
+      "4v0"
+    ]
+  },
+  "torch.autograd.grad_mode.set_multithreading_enabled": {
+    "generated": [
+      "0v0",
+      "1v0"
+    ]
+  },
+  "torch.fake_quantize_per_channel_affine": {
+    "generated": [
+      "0v0",
+      "1v0",
+      "2v0"
+    ]
+  },
+  "torch.nn.functional.softmax": {
+    "generated": [
+      "0v0"
+    ]
+  },
+  "torch.nanmean": {
+    "generated": [
+      "0v0",
+      "1v0",
+      "2v0",
+      "3v0",
+      "4v0",
+      "5v0"
+    ]
+  },
+  "torch.ao.quantization.observer.get_observer_state_dict": {
+    "generated": [
+      "0v0",
+      "1v0"
+    ]
+  },
+  "torch.var_mean": {
+    "generated": [
+      "0v0",
+      "1v0",
+      "2v0",
+      "3v0"
+    ]
+  },
+  "torch.var": {
+    "generated": [
+      "0v0",
+      "1v0",
+      "2v0",
+      "3v0"
+    ]
+  },
+  "torch.nn.utils.clip_grad_value_": {
+    "generated": [
+      "0v0"
+    ]
+  }
+}

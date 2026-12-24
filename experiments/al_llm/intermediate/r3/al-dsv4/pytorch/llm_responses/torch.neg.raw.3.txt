@@ -1,0 +1,38 @@
+import torch
+input_tensor = torch.tensor([1.0, -2.0, 3.5, -4.2])
+output_tensor = torch.neg(input_tensor)
+expected = torch.tensor([-1.0, 2.0, -3.5, 4.2])
+assert torch.equal(output_tensor, expected)
+print("neg result:", output_tensor)
+print("shape:", output_tensor.shape)
+print("dtype:", output_tensor.dtype)
+=====PROGRAM-BOUNDARY=====
+import torch
+input_tensor = torch.tensor([[1, -2], [3, -4]])
+output_tensor = torch.empty_like(input_tensor)
+torch.neg(input_tensor, out=output_tensor)
+expected = torch.tensor([[-1, 2], [-3, 4]])
+assert torch.equal(output_tensor, expected)
+print("neg with out:", output_tensor)
+print("shape:", output_tensor.shape)
+print("dtype:", output_tensor.dtype)
+=====PROGRAM-BOUNDARY=====
+import torch
+input_tensor = torch.arange(6, dtype=torch.float32).reshape(2, 3)
+output_tensor = torch.neg(input_tensor)
+expected = -input_tensor
+assert torch.equal(output_tensor, expected)
+print("input:", input_tensor)
+print("output:", output_tensor)
+print("shape:", output_tensor.shape)
+print("dtype:", output_tensor.dtype)
+=====PROGRAM-BOUNDARY=====
+import torch
+input_tensor = torch.tensor(5)
+output_tensor = torch.neg(input_tensor)
+assert output_tensor.item() == -5
+print("input:", input_tensor.item())
+print("output:", output_tensor.item())
+print("shape:", output_tensor.shape)
+print("dtype:", output_tensor.dtype)
+print("neg scalar done")

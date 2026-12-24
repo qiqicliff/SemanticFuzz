@@ -1,0 +1,15 @@
+{"case": 0, "status": "success", "elapsed": 2.33, "detail": ""}
+{"case": 1, "status": "exception", "elapsed": 0.624, "detail": "RuntimeError: Storage size calculation overflowed with sizes=[9223372036854775807, 3, 10, 10]"}
+{"case": 2, "status": "exception", "elapsed": 0.631, "detail": "RuntimeError: [enforce fail at alloc_cpu.cpp:117] err == 0. DefaultCPUAllocator: can't allocate memory: you tried to allocate 2576980376400 bytes. Error code 12 (Cannot allocate memory)"}
+{"case": 3, "status": "exception", "elapsed": 0.648, "detail": "AssertionError: "}
+{"case": 4, "status": "exception", "elapsed": 0.634, "detail": "RuntimeError: Trying to create tensor with negative dimension -36028797018963968: [-36028797018963968, 3, 10, 10]"}
+{"case": 0, "status": "success", "elapsed": 0.618, "detail": ""}
+{"case": 1, "status": "exception", "elapsed": 0.289, "detail": "RuntimeError: Storage size calculation overflowed with sizes=[9223372036854775807, 3, 10, 10]"}
+{"case": 2, "status": "exception", "elapsed": 0.284, "detail": "RuntimeError: [enforce fail at alloc_cpu.cpp:117] err == 0. DefaultCPUAllocator: can't allocate memory: you tried to allocate 2576980376400 bytes. Error code 12 (Cannot allocate memory)"}
+{"case": 3, "status": "exception", "elapsed": 0.325, "detail": "AssertionError: "}
+{"case": 4, "status": "exception", "elapsed": 0.294, "detail": "RuntimeError: Trying to create tensor with negative dimension -36028797018963968: [-36028797018963968, 3, 10, 10]"}
+{"case": 0, "status": "success", "elapsed": 1.17, "detail": ""}
+{"case": 1, "status": "exception", "elapsed": 0.285, "detail": "RuntimeError: Storage size calculation overflowed with sizes=[9223372036854775807, 3, 10, 10]"}
+{"case": 2, "status": "exception", "elapsed": 0.28, "detail": "RuntimeError: [enforce fail at alloc_cpu.cpp:117] err == 0. DefaultCPUAllocator: can't allocate memory: you tried to allocate 2576980376400 bytes. Error code 12 (Cannot allocate memory)"}
+{"case": 3, "status": "exception", "elapsed": 0.28, "detail": "AssertionError: "}
+{"case": 4, "status": "exception", "elapsed": 0.281, "detail": "RuntimeError: Trying to create tensor with negative dimension -36028797018963968: [-36028797018963968, 3, 10, 10]"}

@@ -1,0 +1,70 @@
+{"case": 0, "status": "exception", "elapsed": 1.241, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 1, "status": "exception", "elapsed": 0.755, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 2, "status": "exception", "elapsed": 0.906, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 3, "status": "exception", "elapsed": 0.639, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 4, "status": "exception", "elapsed": 4.267, "detail": "InternalTorchDynamoError: module 'torch.nn.attention' has no attribute '_SDPBackend'\n\nfrom user code:\n   File \"/home/zhourongkui/work/2025/DLF/cov0717/torch240/.venv/lib/python3.9/site-packages/torch/"}
+{"case": 5, "status": "exception", "elapsed": 0.625, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 2, "status": "exception", "elapsed": 0.864, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 6, "status": "exception", "elapsed": 0.645, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 3, "status": "exception", "elapsed": 0.682, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 7, "status": "success", "elapsed": 0.656, "detail": ""}
+{"case": 8, "status": "exception", "elapsed": 0.653, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 9, "status": "exception", "elapsed": 0.693, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 10, "status": "exception", "elapsed": 0.733, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 4, "status": "exception", "elapsed": 4.357, "detail": "InternalTorchDynamoError: module 'torch.nn.attention' has no attribute '_SDPBackend'\n\nfrom user code:\n   File \"/home/zhourongkui/work/2025/DLF/cov0717/torch240/.venv/lib/python3.9/site-packages/torch/"}
+{"case": 11, "status": "exception", "elapsed": 0.641, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 5, "status": "exception", "elapsed": 0.665, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 6, "status": "exception", "elapsed": 0.661, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 7, "status": "success", "elapsed": 0.702, "detail": ""}
+{"case": 8, "status": "exception", "elapsed": 0.722, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 9, "status": "exception", "elapsed": 0.74, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 10, "status": "exception", "elapsed": 0.636, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 11, "status": "exception", "elapsed": 0.65, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 12, "status": "exception", "elapsed": 1.718, "detail": "NameError: name 'output' is not defined"}
+{"case": 13, "status": "exception", "elapsed": 0.677, "detail": "NameError: name 'output' is not defined"}
+{"case": 14, "status": "exception", "elapsed": 0.619, "detail": "NameError: name 'output' is not defined"}
+{"case": 15, "status": "exception", "elapsed": 0.834, "detail": "NameError: name 'output' is not defined"}
+{"case": 16, "status": "exception", "elapsed": 0.645, "detail": "NameError: name 'output' is not defined"}
+{"case": 17, "status": "exception", "elapsed": 0.914, "detail": "NameError: name 'output1' is not defined"}
+{"case": 18, "status": "exception", "elapsed": 0.82, "detail": "NameError: name 'output' is not defined"}
+{"case": 19, "status": "exception", "elapsed": 0.662, "detail": "NameError: name 'output' is not defined"}
+{"case": 2, "status": "exception", "elapsed": 0.85, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 3, "status": "exception", "elapsed": 0.274, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 4, "status": "exception", "elapsed": 4.134, "detail": "InternalTorchDynamoError: module 'torch.nn.attention' has no attribute '_SDPBackend'\n\nfrom user code:\n   File \"/home/zhourongkui/work/2025/DLF/cov0717/torch240/.venv/lib/python3.9/site-packages/torch/"}
+{"case": 5, "status": "exception", "elapsed": 0.297, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 6, "status": "exception", "elapsed": 0.296, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 7, "status": "success", "elapsed": 0.297, "detail": ""}
+{"case": 8, "status": "exception", "elapsed": 0.292, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 9, "status": "exception", "elapsed": 0.289, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 10, "status": "exception", "elapsed": 0.294, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 11, "status": "exception", "elapsed": 0.335, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 12, "status": "exception", "elapsed": 0.29, "detail": "NameError: name 'output' is not defined"}
+{"case": 13, "status": "exception", "elapsed": 0.289, "detail": "NameError: name 'output' is not defined"}
+{"case": 14, "status": "exception", "elapsed": 0.294, "detail": "NameError: name 'output' is not defined"}
+{"case": 15, "status": "exception", "elapsed": 0.294, "detail": "NameError: name 'output' is not defined"}
+{"case": 16, "status": "exception", "elapsed": 0.292, "detail": "NameError: name 'output' is not defined"}
+{"case": 17, "status": "exception", "elapsed": 0.296, "detail": "NameError: name 'output1' is not defined"}
+{"case": 18, "status": "exception", "elapsed": 0.29, "detail": "NameError: name 'output' is not defined"}
+{"case": 19, "status": "exception", "elapsed": 0.296, "detail": "NameError: name 'output' is not defined"}
+{"case": 0, "status": "exception", "elapsed": 0.287, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 1, "status": "exception", "elapsed": 0.291, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 2, "status": "exception", "elapsed": 0.798, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 3, "status": "exception", "elapsed": 0.285, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 4, "status": "exception", "elapsed": 4.089, "detail": "InternalTorchDynamoError: module 'torch.nn.attention' has no attribute '_SDPBackend'\n\nfrom user code:\n   File \"/home/zhourongkui/work/2025/DLF/cov0717/torch240/.venv/lib/python3.9/site-packages/torch/"}
+{"case": 5, "status": "exception", "elapsed": 0.284, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 6, "status": "exception", "elapsed": 0.434, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 7, "status": "success", "elapsed": 0.286, "detail": ""}
+{"case": 8, "status": "exception", "elapsed": 0.28, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 9, "status": "exception", "elapsed": 0.289, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 10, "status": "exception", "elapsed": 0.288, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 11, "status": "exception", "elapsed": 0.281, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 12, "status": "exception", "elapsed": 0.331, "detail": "NameError: name 'output' is not defined"}
+{"case": 13, "status": "exception", "elapsed": 0.282, "detail": "NameError: name 'output' is not defined"}
+{"case": 14, "status": "exception", "elapsed": 0.283, "detail": "NameError: name 'output' is not defined"}
+{"case": 15, "status": "exception", "elapsed": 0.293, "detail": "NameError: name 'output' is not defined"}
+{"case": 16, "status": "exception", "elapsed": 0.287, "detail": "NameError: name 'output' is not defined"}
+{"case": 17, "status": "exception", "elapsed": 0.289, "detail": "NameError: name 'output1' is not defined"}
+{"case": 18, "status": "exception", "elapsed": 0.285, "detail": "NameError: name 'output' is not defined"}
+{"case": 19, "status": "exception", "elapsed": 0.287, "detail": "NameError: name 'output' is not defined"}
+{"case": 0, "status": "exception", "elapsed": 0.283, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}
+{"case": 1, "status": "exception", "elapsed": 0.284, "detail": "AttributeError: module 'torch.nn.attention' has no attribute '_SDPBackend'"}

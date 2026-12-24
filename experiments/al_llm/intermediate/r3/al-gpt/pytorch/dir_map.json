@@ -1,0 +1,12 @@
+{
+  "torch_div__c0": "torch.div",
+  "torch_special_i0e__c0": "torch.special.i0e",
+  "torch_optim_lr_scheduler_LambdaLR__c0": "torch.optim.lr_scheduler.LambdaLR",
+  "torch_logaddexp__c0": "torch.logaddexp",
+  "torch_neg__c0": "torch.neg",
+  "torch_nested_nested_tensor__c0": "torch.nested.nested_tensor",
+  "torch_randn_like__c0": "torch.randn_like",
+  "torch_fx_symbolic_trace__c0": "torch.fx.symbolic_trace",
+  "torch_nn_functional_tanhshrink__c0": "torch.nn.functional.tanhshrink",
+  "torch_view_as_real__c0": "torch.view_as_real"
+}

@@ -1,0 +1,95 @@
+import torch
+input_tensor = torch.tensor([7.0, -7.0, 8.5, -8.5])
+other_tensor = torch.tensor([2.0, 2.0, 2.0, 2.0])
+default_result = torch.div(input_tensor, other_tensor)
+trunc_result = torch.div(input_tensor, other_tensor, rounding_mode="trunc")
+expected_default = torch.tensor([3.5, -3.5, 4.25, -4.25])
+expected_trunc = torch.tensor([3.0, -3.0, 4.0, -4.0])
+assert torch.allclose(default_result, expected_default)
+assert torch.equal(trunc_result, expected_trunc)
+assert trunc_result.dtype == torch.float32
+assert default_result.shape == input_tensor.shape
+for actual, expected in zip(trunc_result.tolist(), expected_trunc.tolist()):
+    assert actual == expected
+positive_values = input_tensor[input_tensor > 0]
+negative_values = input_tensor[input_tensor < 0]
+assert positive_values.numel() == 2
+assert negative_values.numel() == 2
+print(default_result)
+print(trunc_result)
+print("truncation behavior verified")
+
+=====PROGRAM-BOUNDARY=====
+
+import torch
+numerators = torch.tensor([9, -9, 10, -10], dtype=torch.int32)
+denominators = torch.tensor([4, 4, 3, 3], dtype=torch.int32)
+output = torch.empty_like(numerators)
+returned = torch.div(
+    numerators,
+    denominators,
+    rounding_mode="trunc",
+    out=output,
+)
+expected = torch.tensor([2, -2, 3, -3], dtype=torch.int32)
+assert returned is output
+assert torch.equal(output, expected)
+assert torch.equal(returned, expected)
+assert output.dtype == torch.int32
+assert output.device == numerators.device
+assert output.shape == numerators.shape
+for index in range(output.numel()):
+    assert output[index].item() == expected[index].item()
+second_output = torch.empty_like(numerators)
+torch.div(numerators, denominators, rounding_mode="trunc", out=second_output)
+assert torch.equal(second_output, expected)
+print(output)
+print("out tensor behavior verified")
+
+=====PROGRAM-BOUNDARY=====
+
+import torch
+numerators = torch.tensor([-11, -10, -9, 9, 10, 11], dtype=torch.int64)
+denominators = torch.tensor([4, 4, 4, 4, 4, 4], dtype=torch.int64)
+floor_result = torch.div(numerators, denominators, rounding_mode="floor")
+trunc_result = torch.div(numerators, denominators, rounding_mode="trunc")
+expected_floor = torch.tensor([-3, -3, -3, 2, 2, 2], dtype=torch.int64)
+expected_trunc = torch.tensor([-2, -2, -2, 2, 2, 2], dtype=torch.int64)
+assert torch.equal(floor_result, expected_floor)
+assert torch.equal(trunc_result, expected_trunc)
+assert floor_result[0].item() < trunc_result[0].item()
+assert floor_result[1].item() < trunc_result[1].item()
+assert floor_result[2].item() < trunc_result[2].item()
+assert torch.equal(floor_result[3:], trunc_result[3:])
+for index in range(3):
+    assert trunc_result[index].item() == int(numerators[index].item() / denominators[index].item())
+for index in range(3, 6):
+    assert trunc_result[index].item() == numerators[index].item() // denominators[index].item()
+print(floor_result)
+print(trunc_result)
+print("floor and trunc comparison verified")
+
+=====PROGRAM-BOUNDARY=====
+
+import torch
+input_tensor = torch.tensor([[5.9, -5.9], [8.1, -8.1]], dtype=torch.float64)
+other_tensor = torch.tensor([2.0, 4.0], dtype=torch.float64)
+trunc_result = torch.div(input_tensor, other_tensor, rounding_mode="trunc")
+floor_result = torch.div(input_tensor, other_tensor, rounding_mode="floor")
+expected_trunc = torch.tensor([[2.0, -1.0], [4.0, -2.0]], dtype=torch.float64)
+expected_floor = torch.tensor([[2.0, -2.0], [4.0, -3.0]], dtype=torch.float64)
+assert torch.equal(trunc_result, expected_trunc)
+assert torch.equal(floor_result, expected_floor)
+assert trunc_result.shape == (2, 2)
+assert trunc_result.dtype == torch.float64
+assert torch.equal(trunc_result[:, 0], torch.tensor([2.0, 4.0], dtype=torch.float64))
+assert torch.equal(trunc_result[:, 1], torch.tensor([-1.0, -2.0], dtype=torch.float64))
+assert floor_result[0, 1].item() == -2.0
+assert trunc_result[0, 1].item() == -1.0
+assert floor_result[1, 1].item() == -3.0
+assert trunc_result[1, 1].item() == -2.0
+print(input_tensor)
+print(other_tensor)
+print(trunc_result)
+print(floor_result)
+print("broadcasting and truncation verified")

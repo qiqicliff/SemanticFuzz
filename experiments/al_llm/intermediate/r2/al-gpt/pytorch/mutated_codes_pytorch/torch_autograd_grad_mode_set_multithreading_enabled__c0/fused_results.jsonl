@@ -1,0 +1,46 @@
+{"case": 0, "status": "exception", "elapsed": 1.978, "detail": "AssertionError: "}
+{"case": 1, "status": "exception", "elapsed": 1.383, "detail": "RuntimeError: Trying to backward through the graph a second time (or directly access saved tensors after they have already been freed). Saved intermediate values of the graph are freed when you call ."}
+{"case": 2, "status": "success", "elapsed": 0.944, "detail": ""}
+{"case": 3, "status": "success", "elapsed": 0.872, "detail": ""}
+{"case": 4, "status": "success", "elapsed": 0.831, "detail": ""}
+{"case": 5, "status": "success", "elapsed": 2.264, "detail": ""}
+{"case": 6, "status": "success", "elapsed": 0.845, "detail": ""}
+{"case": 7, "status": "success", "elapsed": 0.823, "detail": ""}
+{"case": 8, "status": "success", "elapsed": 0.864, "detail": ""}
+{"case": 9, "status": "success", "elapsed": 0.875, "detail": ""}
+{"case": 10, "status": "success", "elapsed": 0.837, "detail": ""}
+{"case": 11, "status": "success", "elapsed": 0.841, "detail": ""}
+{"case": 12, "status": "exception", "elapsed": 0.879, "detail": "RuntimeError: Trying to backward through the graph a second time (or directly access saved tensors after they have already been freed). Saved intermediate values of the graph are freed when you call ."}
+{"case": 13, "status": "exception", "elapsed": 0.824, "detail": "AssertionError: "}
+{"case": 14, "status": "success", "elapsed": 0.867, "detail": ""}
+{"case": 15, "status": "exception", "elapsed": 0.623, "detail": "AttributeError: module 'torch.autograd.grad_mode' has no attribute 'get_multithreading_enabled'"}
+{"case": 16, "status": "success", "elapsed": 0.83, "detail": ""}
+{"case": 17, "status": "success", "elapsed": 0.864, "detail": ""}
+{"case": 18, "status": "success", "elapsed": 0.91, "detail": ""}
+{"case": 19, "status": "exception", "elapsed": 0.87, "detail": "RuntimeError: Trying to backward through the graph a second time (or directly access saved tensors after they have already been freed). Saved intermediate values of the graph are freed when you call ."}
+{"case": 20, "status": "success", "elapsed": 0.835, "detail": ""}
+{"case": 21, "status": "success", "elapsed": 0.804, "detail": ""}
+{"case": 22, "status": "success", "elapsed": 0.897, "detail": ""}
+{"case": 0, "status": "exception", "elapsed": 1.438, "detail": "AssertionError: "}
+{"case": 1, "status": "exception", "elapsed": 0.284, "detail": "RuntimeError: Trying to backward through the graph a second time (or directly access saved tensors after they have already been freed). Saved intermediate values of the graph are freed when you call ."}
+{"case": 2, "status": "success", "elapsed": 0.287, "detail": ""}
+{"case": 3, "status": "success", "elapsed": 0.289, "detail": ""}
+{"case": 4, "status": "success", "elapsed": 0.287, "detail": ""}
+{"case": 5, "status": "success", "elapsed": 1.03, "detail": ""}
+{"case": 6, "status": "success", "elapsed": 0.284, "detail": ""}
+{"case": 7, "status": "success", "elapsed": 0.285, "detail": ""}
+{"case": 8, "status": "success", "elapsed": 0.288, "detail": ""}
+{"case": 9, "status": "success", "elapsed": 0.284, "detail": ""}
+{"case": 10, "status": "success", "elapsed": 0.291, "detail": ""}
+{"case": 11, "status": "success", "elapsed": 0.295, "detail": ""}
+{"case": 12, "status": "exception", "elapsed": 0.289, "detail": "RuntimeError: Trying to backward through the graph a second time (or directly access saved tensors after they have already been freed). Saved intermediate values of the graph are freed when you call ."}
+{"case": 13, "status": "exception", "elapsed": 0.294, "detail": "AssertionError: "}
+{"case": 14, "status": "success", "elapsed": 0.296, "detail": ""}
+{"case": 15, "status": "exception", "elapsed": 0.285, "detail": "AttributeError: module 'torch.autograd.grad_mode' has no attribute 'get_multithreading_enabled'"}
+{"case": 16, "status": "success", "elapsed": 0.288, "detail": ""}
+{"case": 17, "status": "success", "elapsed": 0.286, "detail": ""}
+{"case": 18, "status": "success", "elapsed": 0.289, "detail": ""}
+{"case": 19, "status": "exception", "elapsed": 0.29, "detail": "RuntimeError: Trying to backward through the graph a second time (or directly access saved tensors after they have already been freed). Saved intermediate values of the graph are freed when you call ."}
+{"case": 20, "status": "success", "elapsed": 0.29, "detail": ""}
+{"case": 21, "status": "success", "elapsed": 0.299, "detail": ""}
+{"case": 22, "status": "success", "elapsed": 0.288, "detail": ""}

@@ -1,0 +1,66 @@
+{
+ "replacements": [
+  {
+   "at": "2026-12-23 21:40:22",
+   "round": 2,
+   "replaced": "torch.mps.profiler.start",
+   "reason": "unavailable_backend_prefix",
+   "replacement": "torch.nn.functional.softmax",
+   "replacement_type": "function"
+  },
+  {
+   "at": "2026-12-23 21:40:22",
+   "round": 2,
+   "replaced": null,
+   "skipped_candidate": "torch.distributed.irecv",
+   "reason": "unavailable_backend_prefix"
+  },
+  {
+   "at": "2026-12-23 21:40:25",
+   "round": 2,
+   "replaced": "torch.nn.parallel.data_parallel",
+   "reason": "unavailable_backend_prefix",
+   "replacement": "torch.distributions.transforms.ExpTransform",
+   "replacement_type": "type"
+  },
+  {
+   "at": "2026-12-23 21:40:27",
+   "round": 3,
+   "replaced": "torch.ao.quantization.pt2e.export_utils",
+   "reason": "not_callable:module",
+   "replacement": "torch.view_as_real",
+   "replacement_type": "builtin_function_or_method"
+  },
+  {
+   "at": "2026-12-23 21:40:29",
+   "round": 3,
+   "replaced": "torch.autograd.anomaly_mode",
+   "reason": "not_callable:module",
+   "replacement": "torch.special.i0e",
+   "replacement_type": "builtin_function_or_method"
+  },
+  {
+   "at": "2026-12-23 21:40:31",
+   "round": 3,
+   "replaced": "torch.distributed.rpc.remote",
+   "reason": "unavailable_backend_prefix",
+   "replacement": "torch.fx.symbolic_trace",
+   "replacement_type": "function"
+  },
+  {
+   "at": "2026-12-23 21:40:31",
+   "round": 3,
+   "replaced": null,
+   "skipped_candidate": "torch.distributed.autograd.get_gradients",
+   "reason": "unavailable_backend_prefix"
+  },
+  {
+   "at": "2026-12-23 21:40:34",
+   "round": 3,
+   "replaced": "torch.distributions.weibull",
+   "reason": "not_callable:module",
+   "replacement": "torch.optim.lr_scheduler.LambdaLR",
+   "replacement_type": "type"
+  }
+ ]
+}

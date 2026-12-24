@@ -1,0 +1,173 @@
+{
+ "covered_lines_by_api": {
+  "rr1": {
+   "torch.ao.nn.quantized.functional.max_pool2d": {
+    "sf": 35749,
+    "al-dsv4": 35953,
+    "al-gpt": 35749
+   },
+   "torch.ao.nn.quantized.functional.threshold": {
+    "sf": 35743,
+    "al-dsv4": 35743,
+    "al-gpt": 35743
+   },
+   "torch.cholesky_inverse": {
+    "sf": 83331,
+    "al-dsv4": 36004,
+    "al-gpt": 36121
+   },
+   "torch.distributed.monitored_barrier": {
+    "sf": 35737,
+    "al-dsv4": 35737,
+    "al-gpt": 35737
+   },
+   "torch.distributions.lowrank_multivariate_normal.LowRankMultivariateNormal": {
+    "sf": 84957,
+    "al-dsv4": 36219,
+    "al-gpt": 37576
+   },
+   "torch.min": {
+    "sf": 82423,
+    "al-dsv4": 36002,
+    "al-gpt": 37072
+   },
+   "torch.nn.attention.sdpa_kernel": {
+    "sf": 81080,
+    "al-dsv4": 35771,
+    "al-gpt": 35979
+   },
+   "torch.nn.utils.spectral_norm": {
+    "sf": 83271,
+    "al-dsv4": 36405,
+    "al-gpt": 36234
+   },
+   "torch.optim.lr_scheduler.ExponentialLR": {
+    "sf": 85498,
+    "al-dsv4": 51935,
+    "al-gpt": 52145
+   },
+   "torch.overrides.wrap_torch_function": {
+    "sf": 80973,
+    "al-dsv4": 35737,
+    "al-gpt": 35737
+   }
+  },
+  "rr2": {
+   "torch.ao.quantization.observer.get_observer_state_dict": {
+    "sf": 36436,
+    "al-dsv4": 35942,
+    "al-gpt": 35929
+   },
+   "torch.autograd.grad_mode.set_multithreading_enabled": {
+    "sf": 82365,
+    "al-dsv4": 51937,
+    "al-gpt": 38268
+   },
+   "torch.bitwise_not": {
+    "sf": 85051,
+    "al-dsv4": 35927,
+    "al-gpt": 35958
+   },
+   "torch.distributions.transforms.ExpTransform": {
+    "sf": 83571,
+    "al-dsv4": 36036,
+    "al-gpt": 35987
+   },
+   "torch.fake_quantize_per_channel_affine": {
+    "sf": 35737,
+    "al-dsv4": 35946,
+    "al-gpt": 35989
+   },
+   "torch.nanmean": {
+    "sf": 82005,
+    "al-dsv4": 35956,
+    "al-gpt": 35953
+   },
+   "torch.nn.functional.softmax": {
+    "sf": 83468,
+    "al-dsv4": 36021,
+    "al-gpt": 35971
+   },
+   "torch.nn.utils.clip_grad_value_": {
+    "sf": 82464,
+    "al-dsv4": 36099,
+    "al-gpt": 36203
+   },
+   "torch.var": {
+    "sf": 83400,
+    "al-dsv4": 35950,
+    "al-gpt": 36001
+   },
+   "torch.var_mean": {
+    "sf": 84889,
+    "al-dsv4": 35976,
+    "al-gpt": 35988
+   }
+  },
+  "rr3": {
+   "torch.div": {
+    "sf": 83636,
+    "al-dsv4": 37135,
+    "al-gpt": 36088
+   },
+   "torch.fx.symbolic_trace": {
+    "sf": 37891,
+    "al-dsv4": 38028,
+    "al-gpt": 38238
+   },
+   "torch.logaddexp": {
+    "sf": 83379,
+    "al-dsv4": 37181,
+    "al-gpt": 35944
+   },
+   "torch.neg": {
+    "sf": 90698,
+    "al-dsv4": 36006,
+    "al-gpt": 35943
+   },
+   "torch.nested.nested_tensor": {
+    "sf": 84463,
+    "al-dsv4": 52105,
+    "al-gpt": 52067
+   },
+   "torch.nn.functional.tanhshrink": {
+    "sf": 83502,
+    "al-dsv4": 37206,
+    "al-gpt": 35992
+   },
+   "torch.optim.lr_scheduler.LambdaLR": {
+    "sf": 82810,
+    "al-dsv4": 51746,
+    "al-gpt": 51761
+   },
+   "torch.randn_like": {
+    "sf": 90671,
+    "al-dsv4": 36025,
+    "al-gpt": 36031
+   },
+   "torch.special.i0e": {
+    "sf": 85026,
+    "al-dsv4": 36011,
+    "al-gpt": 36117
+   },
+   "torch.view_as_real": {
+    "sf": 82932,
+    "al-dsv4": 35995,
+    "al-gpt": 35960
+   }
+  }
+ },
+ "wins": {
+  "sf_vs_dsv4": {
+   "win": 25,
+   "tie": 2,
+   "loss": 3
+  },
+  "sf_vs_gpt": {
+   "win": 25,
+   "tie": 3,
+   "loss": 2
+  }
+ },
+ "note": "Per-API union of replayed executed lines across all directories belonging to the API; shared import baseline (~35,737 lines) included. Ties correspond to baseline-only coverage."
+}

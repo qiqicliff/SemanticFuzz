@@ -1,0 +1,52 @@
+{
+ "torch.autograd.grad_mode.set_multithreading_enabled": {
+  "n": 23,
+  "lines": 28,
+  "chars": 646
+ },
+ "torch.bitwise_not": {
+  "n": 31,
+  "lines": 16,
+  "chars": 614
+ },
+ "torch.distributions.transforms.ExpTransform": {
+  "n": 35,
+  "lines": 12,
+  "chars": 406
+ },
+ "torch.fake_quantize_per_channel_affine": {
+  "n": 15,
+  "lines": 10,
+  "chars": 459
+ },
+ "torch.nanmean": {
+  "n": 50,
+  "lines": 21,
+  "chars": 893
+ },
+ "torch.nn.functional.softmax": {
+  "n": 26,
+  "lines": 11,
+  "chars": 388
+ },
+ "torch.nn.utils.clip_grad_value_": {
+  "n": 25,
+  "lines": 13,
+  "chars": 336
+ },
+ "torch.var": {
+  "n": 37,
+  "lines": 20,
+  "chars": 677
+ },
+ "torch.var_mean": {
+  "n": 25,
+  "lines": 20,
+  "chars": 963
+ },
+ "torch.ao.quantization.observer.get_observer_state_dict": {
+  "n": 2,
+  "lines": 15,
+  "chars": 546
+ }
+}

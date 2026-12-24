@@ -1,0 +1,11 @@
+import torch
+input_data = torch.tensor([[0.0, -0.5, 1.5], [2.0, -2.0, 3.0]])
+out = torch.empty_like(input_data)
+result = torch.special.i0e(input_data, out=out)
+print("result:", result)
+print("out is result:", out is result)
+print("min:", torch.min(result))
+print("max:", torch.max(result))
+print("shape:", result.shape)
+print("dtype:", result.dtype)
+print("sum:", torch.sum(result))

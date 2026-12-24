@@ -1,0 +1,75 @@
+import torch
+import torch.nn as nn
+
+torch.manual_seed(1)
+module = nn.Conv2d(4, 8, 3)
+
+torch.nn.utils.spectral_norm(module, n_power_iterations=1, eps=1e-12, dim=0, name='weight')
+
+input_tensor = torch.randn(3, 4, 5, 6)
+output = module(input_tensor)
+
+print(output.shape)
+print(module.weight_orig.shape)
+print(module.weight.shape)
+print(module.weight_orig is not module.weight)
+print(module.weight_orig.requires_grad)
+print(module.weight.requires_grad)
+print(output.requires_grad)
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn as nn
+
+torch.manual_seed(2)
+linear = nn.Linear(10, 20)
+
+returned = torch.nn.utils.spectral_norm(linear, n_power_iterations=5, eps=1e-12, dim=0, name='weight')
+
+x = torch.randn(4, 10)
+y = returned(x)
+
+print(returned is linear)
+print(returned.weight_orig.shape)
+print(returned.weight.shape)
+print(y.shape)
+print(returned.weight_orig.requires_grad)
+print(returned.weight.requires_grad)
+print(returned.weight_orig.dtype)
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn as nn
+
+torch.manual_seed(3)
+conv = nn.Conv2d(3, 6, 3, padding=1)
+
+torch.nn.utils.spectral_norm(conv, n_power_iterations=2, eps=1e-8, dim=0, name='weight')
+
+x = torch.randn(2, 3, 8, 8)
+y = conv(x)
+loss = y.sum()
+loss.backward()
+
+print(conv.weight_orig.shape)
+print(conv.weight.shape)
+print(conv.weight_orig.grad is not None)
+print(conv.bias.grad is not None)
+print(conv.weight_orig.requires_grad)
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn as nn
+
+torch.manual_seed(4)
+conv_t = nn.ConvTranspose2d(4, 8, 3)
+
+torch.nn.utils.spectral_norm(conv_t, n_power_iterations=3, eps=1e-12, dim=1, name='weight')
+
+x = torch.randn(2, 4, 6, 6)
+y = conv_t(x)
+
+print(conv_t.weight_orig.shape)
+print(conv_t.weight.shape)
+print(y.shape)
+print(conv_t.weight_orig.requires_grad)
+print(conv_t.weight.requires_grad)
+print(conv_t.weight_orig.dtype)
+print(conv_t.weight.dtype)

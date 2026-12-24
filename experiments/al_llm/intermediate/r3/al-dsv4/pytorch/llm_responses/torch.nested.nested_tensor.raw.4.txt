@@ -1,0 +1,63 @@
+import torch
+
+tensor_list = [torch.tensor([1, 2, 3]), torch.tensor([4, 5]), torch.tensor([6, 7, 8, 9])]
+nt = torch.nested.nested_tensor(tensor_list, dtype=torch.float32, device="cpu", requires_grad=False, layout=torch.jagged, pin_memory=False)
+
+print("nt:", nt)
+print("shape:", nt.shape)
+print("dtype:", nt.dtype)
+print("device:", nt.device)
+print("layout:", nt.layout)
+print("requires_grad:", nt.requires_grad)
+print("is_leaf:", nt.is_leaf)
+print("is_nested:", nt.is_nested)
+print("length:", len(nt))
+print("dim:", nt.dim())
+=====PROGRAM-BOUNDARY=====
+import torch
+
+tensor_list = [torch.tensor([1.0, 2.0, 3.0]), torch.tensor([4.0, 5.0]), torch.tensor([6.0, 7.0, 8.0, 9.0])]
+nt = torch.nested.nested_tensor(tensor_list, dtype=torch.float64, device="cpu", requires_grad=True, layout=torch.jagged, pin_memory=False)
+print("nt:", nt)
+print("shape:", nt.shape)
+print("dtype:", nt.dtype)
+print("requires_grad:", nt.requires_grad)
+print("is_leaf:", nt.is_leaf)
+print("grad_fn:", nt.grad_fn)
+print("layout:", nt.layout)
+print("device:", nt.device)
+print("is_nested:", nt.is_nested)
+print("dim:", nt.dim())
+print("size(0):", nt.size(0))
+=====PROGRAM-BOUNDARY=====
+import torch
+
+tensor_list = [torch.tensor([1, 2]), torch.tensor([3, 4, 5]), torch.tensor([6])]
+nt = torch.nested.nested_tensor(tensor_list, dtype=torch.float32, device="cpu", requires_grad=False, layout=torch.jagged, pin_memory=True)
+print("nt:", nt)
+print("shape:", nt.shape)
+print("dtype:", nt.dtype)
+print("layout:", nt.layout)
+print("device:", nt.device)
+print("pin_memory:", nt.is_pinned())
+print("is_nested:", nt.is_nested)
+print("requires_grad:", nt.requires_grad)
+print("is_leaf:", nt.is_leaf)
+print("dim:", nt.dim())
+print("size(0):", nt.size(0))
+=====PROGRAM-BOUNDARY=====
+import torch
+
+tensor_list = [torch.arange(n) for n in (3, 5, 2)]
+nt = torch.nested.nested_tensor(tensor_list, dtype=torch.float32, device="cpu", requires_grad=False, layout=torch.jagged, pin_memory=False)
+print("nt:", nt)
+print("shape:", nt.shape)
+print("dtype:", nt.dtype)
+print("device:", nt.device)
+print("layout:", nt.layout)
+print("requires_grad:", nt.requires_grad)
+print("is_nested:", nt.is_nested)
+print("dim:", nt.dim())
+print("size(0):", nt.size(0))
+print("is_leaf:", nt.is_leaf)
+print("len:", len(nt))

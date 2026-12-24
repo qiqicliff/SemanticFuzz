@@ -1,0 +1,75 @@
+import torch
+import torch.optim as optim
+
+params = [torch.tensor(1.0, requires_grad=True)]
+optimizer = optim.SGD(params, lr=0.1)
+lr_lambda = lambda epoch: 0.95 ** epoch
+scheduler = torch.optim.lr_scheduler.LambdaLR(
+    optimizer,
+    lr_lambda=lr_lambda,
+    last_epoch=-1,
+    verbose=False
+)
+
+for epoch in range(3):
+    optimizer.step()
+    scheduler.step()
+    current_lr = scheduler.get_last_lr()[0]
+    print(f"epoch {epoch}: lr={current_lr:.6f}")
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.optim as optim
+params1 = [torch.tensor(1.0, requires_grad=True)]
+params2 = [torch.tensor(2.0, requires_grad=True)]
+optimizer = optim.SGD([
+    {'params': params1, 'lr': 0.1},
+    {'params': params2, 'lr': 0.2}
+])
+lambdas = [lambda epoch: 0.9 ** epoch, lambda epoch: 0.8 ** epoch]
+scheduler = torch.optim.lr_scheduler.LambdaLR(
+    optimizer,
+    lr_lambda=lambdas,
+    last_epoch=-1,
+    verbose=False
+)
+for epoch in range(3):
+    optimizer.step(); scheduler.step()
+    print(scheduler.get_last_lr())
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.optim as optim
+params = [torch.tensor(1.0, requires_grad=True)]
+optimizer = optim.SGD(params, lr=0.1)
+
+def lr_lambda(epoch):
+    return 0.95 ** epoch
+scheduler = torch.optim.lr_scheduler.LambdaLR(
+    optimizer,
+    lr_lambda=lr_lambda,
+    last_epoch=-1,
+    verbose=False
+)
+
+for epoch in range(3):
+    optimizer.step()
+    scheduler.step()
+    print(scheduler.get_last_lr()[0])
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.optim as optim
+
+params = [torch.tensor(1.0, requires_grad=True)]
+optimizer = optim.SGD(params, lr=0.1)
+lr_lambda = lambda epoch: 1.0 / (1.0 + epoch)
+scheduler = torch.optim.lr_scheduler.LambdaLR(
+    optimizer,
+    lr_lambda=lr_lambda,
+    last_epoch=-1,
+    verbose=False
+)
+
+for epoch in range(3):
+    optimizer.step()
+    scheduler.step()
+    current_lr = scheduler.get_last_lr()[0]
+    print(f"epoch {epoch}: {current_lr:.4f}")

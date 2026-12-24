@@ -1,0 +1,25 @@
+以下是一个 API 的语义模板信息：
+API：torch.distributions.lowrank_multivariate_normal.LowRankMultivariateNormal
+初始代码：
+import torch
+from torch.distributions import LowRankMultivariateNormal
+
+loc = torch.tensor([1.0, 2.0, 3.0])
+cov_factor = torch.tensor([[0.5, 0.1], [0.2, 0.4], [0.3, 0.6]])
+cov_diag = torch.tensor([0.8, 0.9, 1.0])
+
+dist = LowRankMultivariateNormal(loc, cov_factor, cov_diag)
+参数类型：{"cov_factor": "Tensor", "validate_args": "默认", "cov_diag": "Tensor", "loc": "Tensor"}
+功能交互：生成重参数化样本（文档原文：Generates a sample_shape shaped reparameterized sample or sample_shape
+    shaped batch of reparameterized samples if the distribution parameters
+    are batched.）
+语法约束：The computation for determinant and inverse of covariance matrix is avoided when
+cov_factor.shape[1] << cov_factor.shape[0] thanks to `Woodbury matrix identity
+<https://en.wikipedia.org/wiki/Woodbury_matrix_identity>`_ and
+`matrix determinant lemma <https://en.wikipedia.org/wiki/Matrix_determinant_lemma>`_.
+Thanks to these formulas, we just need to compute the determinant and inverse of
+the small size "capacitance" matrix::
+
+    capacitance = I + cov_factor.T @ inv(cov_diag) @ cov_factor
+
+请生成 4 个调用该 API 的 Python 测试程序；每个程序的总行数须在 10–16 行之间（目标 13 行）；相邻程序之间用单独一行 =====PROGRAM-BOUNDARY===== 分隔；只输出可执行 Python 代码，不要解释、注释或 markdown 标记。

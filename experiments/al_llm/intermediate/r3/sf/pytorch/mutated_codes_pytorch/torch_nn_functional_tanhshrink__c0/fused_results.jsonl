@@ -1,0 +1,60 @@
+{"case": 0, "status": "success", "elapsed": 0.614, "detail": ""}
+{"case": 1, "status": "exception", "elapsed": 0.902, "detail": "AssertionError: "}
+{"case": 2, "status": "success", "elapsed": 0.654, "detail": ""}
+{"case": 3, "status": "success", "elapsed": 0.698, "detail": ""}
+{"case": 4, "status": "success", "elapsed": 0.823, "detail": ""}
+{"case": 5, "status": "success", "elapsed": 0.653, "detail": ""}
+{"case": 6, "status": "success", "elapsed": 4.353, "detail": ""}
+{"case": 7, "status": "success", "elapsed": 0.675, "detail": ""}
+{"case": 8, "status": "success", "elapsed": 0.676, "detail": ""}
+{"case": 9, "status": "success", "elapsed": 0.696, "detail": ""}
+{"case": 10, "status": "success", "elapsed": 0.646, "detail": ""}
+{"case": 11, "status": "success", "elapsed": 0.703, "detail": ""}
+{"case": 12, "status": "success", "elapsed": 0.677, "detail": ""}
+{"case": 13, "status": "success", "elapsed": 0.705, "detail": ""}
+{"case": 4, "status": "success", "elapsed": 0.85, "detail": ""}
+{"case": 5, "status": "success", "elapsed": 0.675, "detail": ""}
+{"case": 6, "status": "success", "elapsed": 4.231, "detail": ""}
+{"case": 7, "status": "success", "elapsed": 0.629, "detail": ""}
+{"case": 8, "status": "success", "elapsed": 0.672, "detail": ""}
+{"case": 9, "status": "success", "elapsed": 0.644, "detail": ""}
+{"case": 10, "status": "success", "elapsed": 0.663, "detail": ""}
+{"case": 11, "status": "success", "elapsed": 0.657, "detail": ""}
+{"case": 12, "status": "success", "elapsed": 0.65, "detail": ""}
+{"case": 13, "status": "success", "elapsed": 0.633, "detail": ""}
+{"case": 14, "status": "success", "elapsed": 1.802, "detail": ""}
+{"case": 15, "status": "success", "elapsed": 0.86, "detail": ""}
+{"case": 16, "status": "success", "elapsed": 0.738, "detail": ""}
+{"case": 17, "status": "success", "elapsed": 0.862, "detail": ""}
+{"case": 18, "status": "success", "elapsed": 0.636, "detail": ""}
+{"case": 19, "status": "success", "elapsed": 0.65, "detail": ""}
+{"case": 20, "status": "success", "elapsed": 0.66, "detail": ""}
+{"case": 21, "status": "exception", "elapsed": 0.656, "detail": "AssertionError: "}
+{"case": 22, "status": "success", "elapsed": 0.618, "detail": ""}
+{"case": 23, "status": "exception", "elapsed": 0.653, "detail": "AttributeError: 'str' object has no attribute 'tanh'"}
+{"case": 24, "status": "exception", "elapsed": 0.637, "detail": "AttributeError: 'str' object has no attribute 'tanh'"}
+{"case": 4, "status": "success", "elapsed": 1.076, "detail": ""}
+{"case": 5, "status": "success", "elapsed": 0.301, "detail": ""}
+{"case": 6, "status": "success", "elapsed": 4.244, "detail": ""}
+{"case": 7, "status": "success", "elapsed": 0.3, "detail": ""}
+{"case": 8, "status": "success", "elapsed": 0.297, "detail": ""}
+{"case": 9, "status": "success", "elapsed": 0.299, "detail": ""}
+{"case": 10, "status": "success", "elapsed": 0.294, "detail": ""}
+{"case": 11, "status": "success", "elapsed": 0.308, "detail": ""}
+{"case": 12, "status": "success", "elapsed": 0.302, "detail": ""}
+{"case": 13, "status": "success", "elapsed": 0.385, "detail": ""}
+{"case": 14, "status": "success", "elapsed": 0.392, "detail": ""}
+{"case": 15, "status": "success", "elapsed": 0.304, "detail": ""}
+{"case": 16, "status": "success", "elapsed": 0.303, "detail": ""}
+{"case": 17, "status": "success", "elapsed": 0.302, "detail": ""}
+{"case": 18, "status": "success", "elapsed": 0.895, "detail": ""}
+{"case": 19, "status": "success", "elapsed": 0.302, "detail": ""}
+{"case": 20, "status": "success", "elapsed": 0.295, "detail": ""}
+{"case": 0, "status": "success", "elapsed": 0.297, "detail": ""}
+{"case": 1, "status": "exception", "elapsed": 0.297, "detail": "AssertionError: "}
+{"case": 2, "status": "success", "elapsed": 0.297, "detail": ""}
+{"case": 3, "status": "success", "elapsed": 0.297, "detail": ""}
+{"case": 21, "status": "exception", "elapsed": 0.289, "detail": "AssertionError: "}
+{"case": 22, "status": "success", "elapsed": 0.291, "detail": ""}
+{"case": 23, "status": "exception", "elapsed": 0.293, "detail": "AttributeError: 'str' object has no attribute 'tanh'"}
+{"case": 24, "status": "exception", "elapsed": 0.29, "detail": "AttributeError: 'str' object has no attribute 'tanh'"}

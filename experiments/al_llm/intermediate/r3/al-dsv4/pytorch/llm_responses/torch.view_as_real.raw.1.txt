@@ -1,0 +1,55 @@
+import torch
+input_tensor = torch.complex(torch.randn(3, 4), torch.randn(3, 4))
+output_tensor = torch.view_as_real(input_tensor)
+print("shape:", output_tensor.shape)
+print("dtype:", output_tensor.dtype)
+assert output_tensor.shape == (3, 4, 2)
+assert output_tensor.dtype == torch.float32
+assert output_tensor.shape[-1] == 2
+manual = torch.stack((input_tensor.real, input_tensor.imag), dim=-1)
+assert torch.equal(output_tensor, manual)
+assert output_tensor.is_contiguous()
+assert output_tensor.data_ptr() == input_tensor.data_ptr()
+print("test1 passed")
+=====PROGRAM-BOUNDARY=====
+import torch
+x = torch.complex(torch.randn(2, 5), torch.randn(2, 5))
+x = x.to(torch.complex64)
+y = torch.view_as_real(x)
+assert y.shape == (2, 5, 2)
+assert y.dtype == torch.float32
+assert y.is_contiguous()
+r = x.real
+i = x.imag
+assert torch.equal(y[..., 0], r)
+assert torch.equal(y[..., 1], i)
+print("shape:", y.shape)
+print("test2 passed")
+=====PROGRAM-BOUNDARY=====
+import torch
+real = torch.randn(4, 6, 2)
+complex_tensor = torch.view_as_complex(real)
+output_tensor = torch.view_as_real(complex_tensor)
+assert output_tensor.shape == real.shape
+assert output_tensor.dtype == real.dtype
+assert torch.equal(output_tensor, real)
+assert output_tensor.data_ptr() == real.data_ptr()
+assert output_tensor.stride() == real.stride()
+assert output_tensor.shape[-1] == 2
+print("roundtrip shape:", output_tensor.shape)
+print("roundtrip dtype:", output_tensor.dtype)
+print("test3 passed")
+=====PROGRAM-BOUNDARY=====
+import torch
+input_tensor = torch.complex(torch.randn(2, 3, 4), torch.randn(2, 3, 4))
+input_tensor = input_tensor.to(torch.complex128)
+output_tensor = torch.view_as_real(input_tensor)
+assert output_tensor.shape == (2, 3, 4, 2)
+assert output_tensor.dtype == torch.float64
+assert output_tensor.size(-1) == 2
+assert torch.equal(output_tensor[..., 0], input_tensor.real)
+assert torch.equal(output_tensor[..., 1], input_tensor.imag)
+assert output_tensor.is_contiguous()
+print("shape:", output_tensor.shape)
+print("dtype:", output_tensor.dtype)
+print("test4 passed")

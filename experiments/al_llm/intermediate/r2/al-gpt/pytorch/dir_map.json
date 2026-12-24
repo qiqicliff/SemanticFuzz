@@ -1,0 +1,12 @@
+{
+  "torch_bitwise_not__c0": "torch.bitwise_not",
+  "torch_nn_utils_clip_grad_value___c0": "torch.nn.utils.clip_grad_value_",
+  "torch_distributions_transforms_ExpTransform__c0": "torch.distributions.transforms.ExpTransform",
+  "torch_fake_quantize_per_channel_affine__c0": "torch.fake_quantize_per_channel_affine",
+  "torch_ao_quantization_observer_get_observer_state_dict__c0": "torch.ao.quantization.observer.get_observer_state_dict",
+  "torch_nanmean__c0": "torch.nanmean",
+  "torch_autograd_grad_mode_set_multithreading_enabled__c0": "torch.autograd.grad_mode.set_multithreading_enabled",
+  "torch_nn_functional_softmax__c0": "torch.nn.functional.softmax",
+  "torch_var__c0": "torch.var",
+  "torch_var_mean__c0": "torch.var_mean"
+}

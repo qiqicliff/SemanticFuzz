@@ -1,0 +1,60 @@
+import torch
+from torch.distributions import LowRankMultivariateNormal
+loc = torch.tensor([1.0, 2.0, 3.0])
+cov_factor = torch.tensor([[0.5, 0.1], [0.2, 0.4], [0.3, 0.6]])
+cov_diag = torch.tensor([0.8, 0.9, 1.0])
+dist = LowRankMultivariateNormal(loc, cov_factor, cov_diag)
+expected = cov_factor @ cov_factor.T + torch.diag(cov_diag)
+assert torch.allclose(dist.covariance_matrix, expected)
+assert dist.event_shape == torch.Size([3])
+value = torch.tensor([1.2, 1.8, 3.1])
+log_prob = dist.log_prob(value)
+assert log_prob.shape == torch.Size([])
+assert torch.isfinite(log_prob)
+=====PROGRAM-BOUNDARY=====
+import torch
+from torch.distributions import LowRankMultivariateNormal
+torch.manual_seed(0)
+loc = torch.tensor([1.0, 2.0, 3.0])
+cov_factor = torch.tensor([[0.5, 0.1], [0.2, 0.4], [0.3, 0.6]])
+cov_diag = torch.tensor([0.8, 0.9, 1.0])
+dist = LowRankMultivariateNormal(loc, cov_factor, cov_diag)
+samples = dist.rsample((5,))
+assert samples.shape == torch.Size([5, 3])
+assert torch.isfinite(samples).all()
+assert torch.allclose(dist.mean, loc)
+expected_variance = cov_factor.square().sum(dim=-1) + cov_diag
+assert torch.allclose(dist.variance, expected_variance)
+assert dist.batch_shape == torch.Size([])
+=====PROGRAM-BOUNDARY=====
+import torch
+from torch.distributions import LowRankMultivariateNormal
+loc = torch.tensor([[1.0, 2.0, 3.0], [0.0, -1.0, 2.0]])
+cov_factor = torch.tensor([[[0.5], [0.2], [0.3]], [[0.1], [0.4], [0.6]]])
+cov_diag = torch.tensor([[0.8, 0.9, 1.0], [1.1, 0.7, 0.6]])
+dist = LowRankMultivariateNormal(loc, cov_factor, cov_diag)
+assert dist.batch_shape == torch.Size([2])
+assert dist.event_shape == torch.Size([3])
+assert torch.allclose(dist.mean, loc)
+assert dist.covariance_matrix.shape == torch.Size([2, 3, 3])
+values = loc + 0.1
+log_probs = dist.log_prob(values)
+assert log_probs.shape == torch.Size([2])
+samples = dist.rsample((4,))
+assert samples.shape == torch.Size([4, 2, 3])
+assert torch.isfinite(samples).all()
+=====PROGRAM-BOUNDARY=====
+import torch
+from torch.distributions import LowRankMultivariateNormal
+loc = torch.tensor([1.0, 2.0, 3.0])
+cov_factor = torch.tensor([[0.5], [0.2], [0.3]])
+cov_diag = torch.tensor([0.8, 0.9, 1.0])
+dist = LowRankMultivariateNormal(loc, cov_factor, cov_diag)
+assert dist.support.check(loc).all()
+sample = dist.sample()
+assert sample.shape == torch.Size([3])
+assert dist.support.check(sample).all()
+assert torch.isfinite(dist.log_prob(sample))
+assert torch.isfinite(dist.entropy())
+assert torch.allclose(dist.covariance_matrix.diagonal(), dist.variance)
+assert torch.allclose(dist.mean, loc)

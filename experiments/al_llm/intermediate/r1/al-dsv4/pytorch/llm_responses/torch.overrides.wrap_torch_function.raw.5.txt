@@ -1,0 +1,63 @@
+import torch
+
+def dummy_func(*args, **kwargs):
+    return args[0]
+
+wrapped_func = torch.overrides.wrap_torch_function(dummy_func, "add")
+tensor_a = torch.tensor([1.0])
+tensor_b = torch.tensor([2.0])
+result = wrapped_func(tensor_a, tensor_b)
+assert callable(wrapped_func)
+assert isinstance(result, torch.Tensor)
+assert torch.equal(result, tensor_a)
+assert result.shape == (1,)
+assert result.dtype == torch.float32
+assert result.device.type == "cpu"
+=====PROGRAM-BOUNDARY=====
+import torch
+
+def multiply_func(*args, **kwargs):
+    return args[0] * args[1]
+
+wrapped_func = torch.overrides.wrap_torch_function(multiply_func, "mul")
+x = torch.tensor([3.0])
+y = torch.tensor([4.0])
+result = wrapped_func(x, y)
+expected = x * y
+assert callable(wrapped_func)
+assert isinstance(result, torch.Tensor)
+assert torch.equal(result, expected)
+assert result.item() == 12.0
+assert result.shape == (1,)
+=====PROGRAM-BOUNDARY=====
+import torch
+
+def custom_matmul(*args, **kwargs):
+    return args[0] + args[1]
+
+wrapped_func = torch.overrides.wrap_torch_function(custom_matmul, "matmul")
+matrix_a = torch.ones(2, 2)
+matrix_b = torch.ones(2, 2)
+result = wrapped_func(matrix_a, matrix_b)
+assert callable(wrapped_func)
+assert isinstance(result, torch.Tensor)
+assert torch.all(result == 2.0)
+assert result.shape == (2, 2)
+assert result.dtype == torch.float32
+assert result.device.type == "cpu"
+=====PROGRAM-BOUNDARY=====
+import torch
+
+def double_func(*args, **kwargs):
+    return args[0] * 2
+
+wrapped_func = torch.overrides.wrap_torch_function(double_func, "relu")
+input_tensor = torch.tensor([5.0])
+result = wrapped_func(input_tensor)
+assert callable(wrapped_func)
+assert isinstance(result, torch.Tensor)
+assert torch.equal(result, torch.tensor([10.0]))
+assert result.item() == 10.0
+assert result.shape == (1,)
+assert result.dtype == torch.float32
+assert result.device.type == "cpu"

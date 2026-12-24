@@ -1,0 +1,59 @@
+import torch
+input_tensor = torch.tensor([[3.0, 1.0, 4.0], [2.0, 5.0, 0.0]])
+result = torch.min(input_tensor, dim=1, keepdim=False)
+values = result.values
+indices = result.indices
+print("input:", input_tensor)
+print("shape:", input_tensor.shape)
+print("min_values:", values)
+print("min_indices:", indices)
+print("values shape:", values.shape)
+print("indices shape:", indices.shape)
+assert values.shape == (2,)
+assert indices.shape == (2,)
+print("program1 done")
+=====PROGRAM-BOUNDARY=====
+import torch
+input_tensor = torch.tensor([[1.0, 8.0], [4.0, 3.0], [2.0, 5.0]])
+result = torch.min(input_tensor, dim=0, keepdim=True)
+min_values = result.values
+min_indices = result.indices
+print("input:", input_tensor)
+print("dim=0 keepdim=True")
+print("min_values:", min_values)
+print("min_indices:", min_indices)
+print("values shape:", min_values.shape)
+print("indices shape:", min_indices.shape)
+assert min_values.shape == (1, 2)
+assert min_indices.shape == (1, 2)
+print("program2 done")
+=====PROGRAM-BOUNDARY=====
+import torch
+input_tensor = torch.tensor([5.0, -2.0, 3.0, 1.0])
+result = torch.min(input_tensor, dim=0, keepdim=False)
+values = result.values
+indices = result.indices
+print("input:", input_tensor)
+print("min value:", values.item())
+print("min index:", indices.item())
+print("values:", values)
+print("values shape:", values.shape)
+print("indices shape:", indices.shape)
+assert values.shape == ()
+assert indices.shape == ()
+print("program3 done")
+=====PROGRAM-BOUNDARY=====
+import torch
+input_tensor = torch.tensor([2.0, 4.0, 1.0, 3.0], requires_grad=True)
+result = torch.min(input_tensor, dim=0, keepdim=True)
+min_value = result.values
+min_index = result.indices
+print("input:", input_tensor)
+print("min_value:", min_value)
+print("min_index:", min_index)
+min_value.sum().backward()
+print("gradient:", input_tensor.grad)
+print("values shape:", min_value.shape)
+assert min_value.shape == (1,)
+assert min_index.shape == (1,)
+print("program4 done")

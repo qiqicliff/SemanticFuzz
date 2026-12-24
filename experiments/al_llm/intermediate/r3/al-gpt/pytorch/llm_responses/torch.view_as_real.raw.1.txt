@@ -1,0 +1,56 @@
+import torch
+
+real = torch.randn(2, 3, dtype=torch.float64)
+imag = torch.randn(2, 3, dtype=torch.float64)
+input_tensor = torch.complex(real, imag)
+output_tensor = torch.view_as_real(input_tensor)
+assert output_tensor.shape == (2, 3, 2)
+assert torch.equal(output_tensor[..., 0], real)
+assert torch.equal(output_tensor[..., 1], imag)
+assert output_tensor.dtype == torch.float64
+assert output_tensor.data_ptr() == input_tensor.data_ptr()
+output_tensor[0, 0, 0] = 5
+assert input_tensor[0, 0].real == 5
+print(output_tensor.shape)
+=====PROGRAM-BOUNDARY=====
+import torch
+
+input_tensor = torch.tensor([1 + 2j, -3 + 4j, 0 - 1j], dtype=torch.complex64)
+output_tensor = torch.view_as_real(input_tensor)
+expected = torch.tensor([[1, 2], [-3, 4], [0, -1]], dtype=torch.float32)
+assert output_tensor.shape == (3, 2)
+assert output_tensor.dtype == torch.float32
+assert torch.allclose(output_tensor, expected)
+assert torch.equal(torch.view_as_real(input_tensor), output_tensor)
+assert output_tensor.is_contiguous()
+output_tensor[1, 1] = 8
+assert input_tensor[1].imag == 8
+print(output_tensor)
+=====PROGRAM-BOUNDARY=====
+import torch
+
+real = torch.arange(12, dtype=torch.float32).reshape(3, 4)
+imag = torch.full((3, 4), -2.0)
+input_tensor = torch.complex(real, imag)
+output_tensor = torch.view_as_real(input_tensor)
+assert output_tensor.shape == (3, 4, 2)
+assert output_tensor.stride() == (8, 2, 1)
+assert torch.equal(output_tensor[..., 0], real)
+assert torch.equal(output_tensor[..., 1], imag)
+assert output_tensor.storage_offset() == input_tensor.storage_offset()
+assert torch.all(output_tensor[..., 1] == -2)
+print(output_tensor.shape, output_tensor.stride())
+=====PROGRAM-BOUNDARY=====
+import torch
+
+input_tensor = torch.empty((2, 0, 5), dtype=torch.complex128)
+output_tensor = torch.view_as_real(input_tensor)
+assert output_tensor.shape == (2, 0, 5, 2)
+assert output_tensor.dtype == torch.float64
+assert output_tensor.numel() == 0
+assert output_tensor.size(-1) == 2
+sample = torch.complex(torch.tensor([[1.5, -2.0]]), torch.tensor([[3.0, 4.5]]))
+sample_view = torch.view_as_real(sample)
+assert sample_view.shape == (1, 2, 2)
+assert torch.allclose(sample_view[0, 1], torch.tensor([-2.0, 4.5]))
+print(output_tensor.shape, sample_view)

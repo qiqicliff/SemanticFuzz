@@ -1,0 +1,74 @@
+{
+  "torch.min": {
+    "generated": [
+      "0v0"
+    ]
+  },
+  "torch.cholesky_inverse": {
+    "generated": [
+      "0v0",
+      "1v0",
+      "2v0",
+      "3v0",
+      "4v0"
+    ]
+  },
+  "torch.distributions.lowrank_multivariate_normal.LowRankMultivariateNormal": {
+    "generated": [
+      "0v0",
+      "1v0",
+      "2v0",
+      "3v0",
+      "4v0",
+      "5v0",
+      "6v0",
+      "7v0"
+    ]
+  },
+  "torch.nn.utils.spectral_norm": {
+    "generated": [
+      "0v0",
+      "1v0",
+      "2v0",
+      "3v0"
+    ]
+  },
+  "torch.optim.lr_scheduler.ExponentialLR": {
+    "generated": [
+      "0v0",
+      "1v0"
+    ]
+  },
+  "torch.distributed.monitored_barrier": {
+    "generated": [
+      "0v0",
+      "1v0",
+      "2v0",
+      "3v0",
+      "4v0",
+      "5v0",
+      "6v0",
+      "7v0"
+    ]
+  },
+  "torch.overrides.wrap_torch_function": {
+    "generated": [
+      "0v0"
+    ]
+  },
+  "torch.ao.nn.quantized.functional.threshold": {
+    "generated": [
+      "0v0"
+    ]
+  },
+  "torch.nn.attention.sdpa_kernel": {
+    "generated": [
+      "0v0"
+    ]
+  },
+  "torch.ao.nn.quantized.functional.max_pool2d": {
+    "generated": [
+      "0v0"
+    ]
+  }
+}

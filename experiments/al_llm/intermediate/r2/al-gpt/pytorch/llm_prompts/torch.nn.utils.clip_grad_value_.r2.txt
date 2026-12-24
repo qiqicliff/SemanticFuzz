@@ -1,0 +1,15 @@
+以下是一个 API 的语义模板信息：
+API：torch.nn.utils.clip_grad_value_
+初始代码：
+import torch
+import torch.nn as nn
+
+params = [torch.randn(3, 3, requires_grad=True)]
+for p in params:
+    p.grad = torch.randn(3, 3) * 2.5
+torch.nn.utils.clip_grad_value_(params, 1.0)
+参数类型：{"parameters": "Tensor", "foreach": "bool", "clip_value": "float"}
+功能交互：梯度被原地修改（文档原文：Gradients are modified in-place.）
+语法约束：
+
+请生成 1 个调用该 API 的 Python 测试程序；每个程序的总行数须在 10–16 行之间（目标 13 行）；相邻程序之间用单独一行 =====PROGRAM-BOUNDARY===== 分隔；只输出可执行 Python 代码，不要解释、注释或 markdown 标记。

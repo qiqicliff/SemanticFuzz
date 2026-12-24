@@ -1,0 +1,15 @@
+import torch
+tensor_list = [torch.tensor([1, 2, 3]), torch.tensor([4, 5]), torch.tensor([6, 7, 8, 9])]
+nt = torch.nested.nested_tensor(tensor_list, dtype=torch.float32, device="cpu", requires_grad=False, layout=torch.jagged, pin_memory=False)
+print("nt:", nt)
+print("dtype:", nt.dtype)
+print("device:", nt.device)
+print("layout:", nt.layout)
+print("requires_grad:", nt.requires_grad)
+print("dim:", nt.dim())
+print("numel:", nt.numel())
+print("expected_numel:", sum(t.numel() for t in tensor_list))
+print("shape:", nt.shape)
+print("padded:", nt.to_padded_tensor(padding=0))
+print("size0:", nt.size(0))
+print("done")

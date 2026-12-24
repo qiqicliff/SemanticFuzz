@@ -1,0 +1,15 @@
+{"case": 0, "status": "success", "elapsed": 1.702, "detail": ""}
+{"case": 1, "status": "exception", "elapsed": 1.728, "detail": "TypeError: str is not an Optimizer"}
+{"case": 2, "status": "exception", "elapsed": 1.638, "detail": "TypeError: str is not an Optimizer"}
+{"case": 3, "status": "exception", "elapsed": 1.741, "detail": "TypeError: str is not an Optimizer"}
+{"case": 4, "status": "exception", "elapsed": 1.726, "detail": "TypeError: str is not an Optimizer"}
+{"case": 0, "status": "success", "elapsed": 1.584, "detail": ""}
+{"case": 1, "status": "exception", "elapsed": 0.285, "detail": "TypeError: str is not an Optimizer"}
+{"case": 2, "status": "exception", "elapsed": 0.276, "detail": "TypeError: str is not an Optimizer"}
+{"case": 3, "status": "exception", "elapsed": 0.279, "detail": "TypeError: str is not an Optimizer"}
+{"case": 4, "status": "exception", "elapsed": 0.277, "detail": "TypeError: str is not an Optimizer"}
+{"case": 0, "status": "success", "elapsed": 1.705, "detail": ""}
+{"case": 1, "status": "exception", "elapsed": 0.298, "detail": "TypeError: str is not an Optimizer"}
+{"case": 2, "status": "exception", "elapsed": 0.291, "detail": "TypeError: str is not an Optimizer"}
+{"case": 3, "status": "exception", "elapsed": 0.288, "detail": "TypeError: str is not an Optimizer"}
+{"case": 4, "status": "exception", "elapsed": 0.289, "detail": "TypeError: str is not an Optimizer"}

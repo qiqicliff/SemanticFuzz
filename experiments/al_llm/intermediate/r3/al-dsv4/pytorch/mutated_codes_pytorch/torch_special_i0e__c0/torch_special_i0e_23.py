@@ -1,0 +1,12 @@
+import torch
+x = torch.tensor(1.5, requires_grad=True)
+y = torch.special.i0e(x)
+y.backward()
+print("Input:", x)
+print("Output:", y)
+print("Gradient:", x.grad)
+x2 = torch.tensor([-2.0, 0.0, 2.0])
+y2 = torch.special.i0e(x2)
+print("Vector input:", x2)
+print("Vector output:", y2)
+print("Done")

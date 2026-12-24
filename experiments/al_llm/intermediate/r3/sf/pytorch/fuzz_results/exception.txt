@@ -1,0 +1,97 @@
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_div__c0/m_boundary.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_div__c0/z9_fctx_grad.py{RuntimeError: div(): functions with out=... arguments don't support automatic differentiation, but one of the arguments requires grad.}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_div__c0/zz2_1.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_div__c2/zz2_1.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_div__c3/0_seed.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_div__c4/0_seed.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_div__c5/zz1_0.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_div__c5/zz1_1.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_div__c5/zz2_0.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_div__c5/zz2_1.py{RuntimeError: ZeroDivisionError}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_div__c6/0_seed.py{RuntimeError: div expected rounding_mode to be one of None, 'trunc', or 'floor' but found 'invalid'}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_fx_symbolic_trace__c0/zz1_0.py{RuntimeError: Storage size calculation overflowed with sizes=[9223372036854775807, 4]}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_fx_symbolic_trace__c0/zz1_1.py{RuntimeError: [enforce fail at alloc_cpu.cpp:117] err == 0. DefaultCPUAllocator: can't allocate memory: you tried to allocate 34359738352 bytes. Error code 12 (Cannot allocate memory)}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_fx_symbolic_trace__c0/zz1_3.py{RuntimeError: Trying to create tensor with negative dimension -36028797018963968: [-36028797018963968, 4]}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_fx_symbolic_trace__c1/zz1_0.py{RuntimeError: Storage size calculation overflowed with sizes=[9223372036854775807, 4]}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_fx_symbolic_trace__c1/zz1_1.py{RuntimeError: [enforce fail at alloc_cpu.cpp:117] err == 0. DefaultCPUAllocator: can't allocate memory: you tried to allocate 34359738352 bytes. Error code 12 (Cannot allocate memory)}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_fx_symbolic_trace__c1/zz1_2.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_fx_symbolic_trace__c1/zz1_3.py{RuntimeError: Trying to create tensor with negative dimension -36028797018963968: [-36028797018963968, 4]}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_fx_symbolic_trace__c2/zz1_0.py{RuntimeError: Storage size calculation overflowed with sizes=[9223372036854775807, 4]}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_fx_symbolic_trace__c2/zz1_1.py{RuntimeError: [enforce fail at alloc_cpu.cpp:117] err == 0. DefaultCPUAllocator: can't allocate memory: you tried to allocate 34359738352 bytes. Error code 12 (Cannot allocate memory)}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_fx_symbolic_trace__c2/zz1_3.py{RuntimeError: Trying to create tensor with negative dimension -36028797018963968: [-36028797018963968, 4]}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_fx_symbolic_trace__c3/zz1_0.py{RuntimeError: Storage size calculation overflowed with sizes=[9223372036854775807, 4]}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_fx_symbolic_trace__c3/zz1_1.py{RuntimeError: [enforce fail at alloc_cpu.cpp:117] err == 0. DefaultCPUAllocator: can't allocate memory: you tried to allocate 34359738352 bytes. Error code 12 (Cannot allocate memory)}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_fx_symbolic_trace__c3/zz1_2.py{RuntimeError: The size of tensor a (0) must match the size of tensor b (3) at non-singleton dimension 0}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_fx_symbolic_trace__c3/zz1_3.py{RuntimeError: Trying to create tensor with negative dimension -36028797018963968: [-36028797018963968, 4]}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_fx_symbolic_trace__c4/0_seed.py{AssertionError: b has been specialized to have value 100 but got another value}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_logaddexp__c0/0_seed.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_logaddexp__c0/m_boundary.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_logaddexp__c0/m_shape.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_logaddexp__c0/m_type.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_logaddexp__c0/z9_fctx_amp.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_logaddexp__c0/z9_fctx_chain.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_logaddexp__c0/z9_fctx_comp.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_logaddexp__c0/z9_fctx_f16.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_logaddexp__c0/z9_fctx_f64.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_logaddexp__c0/z9_fctx_grad.py{RuntimeError: logaddexp(): functions with out=... arguments don't support automatic differentiation, but one of the arguments requires grad.}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_logaddexp__c0/z9_fctx_infer.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_logaddexp__c0/z9_fctx_save.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_logaddexp__c0/z9_fctx_view.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_logaddexp__c0/z9_func2_0.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_logaddexp__c0/z9_func2_1.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_logaddexp__c0/z9_func2_2.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_logaddexp__c0/z9_func2_3.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_logaddexp__c0/z9_func2_4.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_logaddexp__c0/z9_func2_5.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_logaddexp__c0/z9_func2_6.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_logaddexp__c0/z9_func2_7.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_logaddexp__c1/zz1_0.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_logaddexp__c1/zz1_1.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_logaddexp__c1/zz2_0.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_logaddexp__c2/zz1_0.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_logaddexp__c2/zz1_1.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_neg__c0/m_boundary.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_neg__c0/z9_func2_0.py{ValueError: optimizer got an empty parameter list}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_neg__c0/zz1_0.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_neg__c0/zz1_1.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_nested_nested_tensor__c0/0_seed.py{RuntimeError: select(): not supported for NestedTensor on dim=0}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_nested_nested_tensor__c0/m_boundary.py{TypeError: to() received an invalid combination of arguments - got (dtype=float, device=str, ), but expected one of:\n * (torch.device device = None, torch.dtype dtype = None, bool non_blocking = False}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_nested_nested_tensor__c0/m_shape.py{RuntimeError: select(): not supported for NestedTensor on dim=0}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_nested_nested_tensor__c0/m_type.py{RuntimeError: select(): not supported for NestedTensor on dim=0}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_nested_nested_tensor__c0/z9_fctx_amp.py{RuntimeError: select(): not supported for NestedTensor on dim=0}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_nested_nested_tensor__c0/z9_fctx_chain.py{RuntimeError: select(): not supported for NestedTensor on dim=0}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_nested_nested_tensor__c0/z9_fctx_comp.py{InternalTorchDynamoError: No module named '__fused_case__'}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_nested_nested_tensor__c0/z9_fctx_f16.py{RuntimeError: select(): not supported for NestedTensor on dim=0}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_nested_nested_tensor__c0/z9_fctx_f64.py{RuntimeError: select(): not supported for NestedTensor on dim=0}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_nested_nested_tensor__c0/z9_fctx_grad.py{RuntimeError: select(): not supported for NestedTensor on dim=0}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_nested_nested_tensor__c0/z9_fctx_infer.py{RuntimeError: select(): not supported for NestedTensor on dim=0}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_nested_nested_tensor__c0/z9_fctx_save.py{RuntimeError: select(): not supported for NestedTensor on dim=0}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_nested_nested_tensor__c0/z9_fctx_view.py{RuntimeError: select(): not supported for NestedTensor on dim=0}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_nn_functional_tanhshrink__c0/m_boundary.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_nn_functional_tanhshrink__c0/zz1_0.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_nn_functional_tanhshrink__c0/zz2_0.py{AttributeError: 'str' object has no attribute 'tanh'}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_nn_functional_tanhshrink__c0/zz2_1.py{AttributeError: 'str' object has no attribute 'tanh'}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_optim_lr_scheduler_LambdaLR__c0/m_boundary.py{KeyError: "param 'initial_lr' is not specified in param_groups[0] when resuming an optimizer"}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_optim_lr_scheduler_LambdaLR__c0/z9_func2_5.py{ValueError: can't optimize a non-leaf Tensor}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_optim_lr_scheduler_LambdaLR__c0/zz4_0.py{AttributeError: 'str' object has no attribute 'param_groups'}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_optim_lr_scheduler_LambdaLR__c0/zz4_1.py{AttributeError: 'str' object has no attribute 'param_groups'}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_optim_lr_scheduler_LambdaLR__c0/zz4_2.py{AttributeError: 'str' object has no attribute 'param_groups'}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_optim_lr_scheduler_LambdaLR__c0/zz4_3.py{AttributeError: 'str' object has no attribute 'param_groups'}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_optim_lr_scheduler_LambdaLR__c2/zz4_0.py{AttributeError: 'str' object has no attribute 'param_groups'}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_optim_lr_scheduler_LambdaLR__c2/zz4_1.py{AttributeError: 'str' object has no attribute 'param_groups'}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_optim_lr_scheduler_LambdaLR__c2/zz4_2.py{AttributeError: 'str' object has no attribute 'param_groups'}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_optim_lr_scheduler_LambdaLR__c2/zz4_3.py{AttributeError: 'str' object has no attribute 'param_groups'}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_randn_like__c0/m_boundary.py{TypeError: randn_like(): argument 'dtype' must be torch.dtype, not float}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_randn_like__c0/m_type.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_randn_like__c0/zz1_0.py{RuntimeError: Storage size calculation overflowed with sizes=[9223372036854775807, 4, 5]}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_randn_like__c0/zz1_1.py{RuntimeError: [enforce fail at alloc_cpu.cpp:117] err == 0. DefaultCPUAllocator: can't allocate memory: you tried to allocate 171798691760 bytes. Error code 12 (Cannot allocate memory)}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_randn_like__c0/zz1_3.py{RuntimeError: Trying to create tensor with negative dimension -36028797018963968: [-36028797018963968, 4, 5]}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_randn_like__c1/zz1_0.py{RuntimeError: Storage size calculation overflowed with sizes=[9223372036854775807, 4, 5]}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_randn_like__c1/zz1_1.py{RuntimeError: [enforce fail at alloc_cpu.cpp:117] err == 0. DefaultCPUAllocator: can't allocate memory: you tried to allocate 171798691760 bytes. Error code 12 (Cannot allocate memory)}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_randn_like__c1/zz1_3.py{RuntimeError: Trying to create tensor with negative dimension -36028797018963968: [-36028797018963968, 4, 5]}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_special_i0e__c0/m_boundary.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_special_i0e__c0/zz1_0.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_special_i0e__c0/zz1_1.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_view_as_real__c0/m_type.py{RuntimeError: Expected both inputs to be Half, Float or Double tensors but got ComplexFloat and ComplexFloat}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_view_as_real__c0/z9_fctx_f16.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch/mutated_codes_pytorch/torch_view_as_real__c0/z9_fctx_f64.py{AssertionError: }

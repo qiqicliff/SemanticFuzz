@@ -1,0 +1,58 @@
+{"case": 0, "status": "success", "elapsed": 1.622, "detail": ""}
+{"case": 1, "status": "exception", "elapsed": 1.63, "detail": "KeyError: \"param 'initial_lr' is not specified in param_groups[0] when resuming an optimizer\""}
+{"case": 2, "status": "success", "elapsed": 1.821, "detail": ""}
+{"case": 3, "status": "success", "elapsed": 1.612, "detail": ""}
+{"case": 4, "status": "success", "elapsed": 4.156, "detail": ""}
+{"case": 5, "status": "success", "elapsed": 1.673, "detail": ""}
+{"case": 6, "status": "success", "elapsed": 1.681, "detail": ""}
+{"case": 7, "status": "success", "elapsed": 1.649, "detail": ""}
+{"case": 8, "status": "success", "elapsed": 1.656, "detail": ""}
+{"case": 9, "status": "success", "elapsed": 1.646, "detail": ""}
+{"case": 10, "status": "success", "elapsed": 1.657, "detail": ""}
+{"case": 11, "status": "success", "elapsed": 1.638, "detail": ""}
+{"case": 2, "status": "success", "elapsed": 1.784, "detail": ""}
+{"case": 3, "status": "success", "elapsed": 1.628, "detail": ""}
+{"case": 4, "status": "success", "elapsed": 4.34, "detail": ""}
+{"case": 5, "status": "success", "elapsed": 1.631, "detail": ""}
+{"case": 6, "status": "success", "elapsed": 1.671, "detail": ""}
+{"case": 7, "status": "success", "elapsed": 1.647, "detail": ""}
+{"case": 8, "status": "success", "elapsed": 1.651, "detail": ""}
+{"case": 9, "status": "success", "elapsed": 1.61, "detail": ""}
+{"case": 10, "status": "success", "elapsed": 1.611, "detail": ""}
+{"case": 11, "status": "success", "elapsed": 1.606, "detail": ""}
+{"case": 12, "status": "success", "elapsed": 1.763, "detail": ""}
+{"case": 13, "status": "success", "elapsed": 1.732, "detail": ""}
+{"case": 14, "status": "success", "elapsed": 1.663, "detail": ""}
+{"case": 15, "status": "success", "elapsed": 1.83, "detail": ""}
+{"case": 16, "status": "success", "elapsed": 1.604, "detail": ""}
+{"case": 17, "status": "exception", "elapsed": 1.6, "detail": "ValueError: can't optimize a non-leaf Tensor"}
+{"case": 18, "status": "success", "elapsed": 1.736, "detail": ""}
+{"case": 19, "status": "success", "elapsed": 1.86, "detail": ""}
+{"case": 20, "status": "exception", "elapsed": 1.64, "detail": "AttributeError: 'str' object has no attribute 'param_groups'"}
+{"case": 21, "status": "exception", "elapsed": 1.639, "detail": "AttributeError: 'str' object has no attribute 'param_groups'"}
+{"case": 22, "status": "exception", "elapsed": 1.711, "detail": "AttributeError: 'str' object has no attribute 'param_groups'"}
+{"case": 23, "status": "exception", "elapsed": 1.642, "detail": "AttributeError: 'str' object has no attribute 'param_groups'"}
+{"case": 2, "status": "success", "elapsed": 1.868, "detail": ""}
+{"case": 3, "status": "success", "elapsed": 0.296, "detail": ""}
+{"case": 4, "status": "success", "elapsed": 3.089, "detail": ""}
+{"case": 5, "status": "success", "elapsed": 0.289, "detail": ""}
+{"case": 6, "status": "success", "elapsed": 0.298, "detail": ""}
+{"case": 7, "status": "success", "elapsed": 0.291, "detail": ""}
+{"case": 8, "status": "success", "elapsed": 0.287, "detail": ""}
+{"case": 9, "status": "success", "elapsed": 0.333, "detail": ""}
+{"case": 10, "status": "success", "elapsed": 0.293, "detail": ""}
+{"case": 11, "status": "success", "elapsed": 0.284, "detail": ""}
+{"case": 12, "status": "success", "elapsed": 1.04, "detail": ""}
+{"case": 13, "status": "success", "elapsed": 0.433, "detail": ""}
+{"case": 14, "status": "success", "elapsed": 0.361, "detail": ""}
+{"case": 15, "status": "success", "elapsed": 0.293, "detail": ""}
+{"case": 16, "status": "success", "elapsed": 0.327, "detail": ""}
+{"case": 17, "status": "exception", "elapsed": 0.293, "detail": "ValueError: can't optimize a non-leaf Tensor"}
+{"case": 18, "status": "success", "elapsed": 0.452, "detail": ""}
+{"case": 19, "status": "success", "elapsed": 0.293, "detail": ""}
+{"case": 0, "status": "success", "elapsed": 0.28, "detail": ""}
+{"case": 1, "status": "exception", "elapsed": 0.282, "detail": "KeyError: \"param 'initial_lr' is not specified in param_groups[0] when resuming an optimizer\""}
+{"case": 20, "status": "exception", "elapsed": 0.335, "detail": "AttributeError: 'str' object has no attribute 'param_groups'"}
+{"case": 21, "status": "exception", "elapsed": 0.283, "detail": "AttributeError: 'str' object has no attribute 'param_groups'"}
+{"case": 22, "status": "exception", "elapsed": 0.283, "detail": "AttributeError: 'str' object has no attribute 'param_groups'"}
+{"case": 23, "status": "exception", "elapsed": 0.282, "detail": "AttributeError: 'str' object has no attribute 'param_groups'"}

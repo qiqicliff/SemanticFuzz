@@ -1,0 +1,88 @@
+{"case": 0, "status": "success", "elapsed": 2.371, "detail": ""}
+{"case": 1, "status": "exception", "elapsed": 0.801, "detail": "_LinAlgError: cholesky_inverse: The diagonal element 1 is zero, the inversion could not be completed because the input matrix is singular."}
+{"case": 2, "status": "exception", "elapsed": 0.688, "detail": "RuntimeError: cholesky_inverse: The input tensor A must have at least 2 dimensions."}
+{"case": 3, "status": "exception", "elapsed": 0.624, "detail": "RuntimeError: \"cholesky_inverse_out_cpu\" not implemented for 'Half'"}
+{"case": 4, "status": "success", "elapsed": 0.973, "detail": ""}
+{"case": 5, "status": "success", "elapsed": 1.89, "detail": ""}
+{"case": 6, "status": "success", "elapsed": 8.324, "detail": ""}
+{"case": 7, "status": "success", "elapsed": 0.614, "detail": ""}
+{"case": 8, "status": "success", "elapsed": 0.68, "detail": ""}
+{"case": 9, "status": "success", "elapsed": 0.665, "detail": ""}
+{"case": 10, "status": "success", "elapsed": 0.9, "detail": ""}
+{"case": 11, "status": "success", "elapsed": 0.67, "detail": ""}
+{"case": 12, "status": "success", "elapsed": 0.63, "detail": ""}
+{"case": 13, "status": "success", "elapsed": 0.647, "detail": ""}
+{"case": 14, "status": "success", "elapsed": 3.086, "detail": ""}
+{"case": 15, "status": "success", "elapsed": 0.69, "detail": ""}
+{"case": 16, "status": "success", "elapsed": 0.876, "detail": ""}
+{"case": 17, "status": "success", "elapsed": 0.642, "detail": ""}
+{"case": 18, "status": "success", "elapsed": 0.95, "detail": ""}
+{"case": 19, "status": "success", "elapsed": 0.668, "detail": ""}
+{"case": 4, "status": "success", "elapsed": 0.829, "detail": ""}
+{"case": 5, "status": "success", "elapsed": 0.621, "detail": ""}
+{"case": 6, "status": "success", "elapsed": 4.073, "detail": ""}
+{"case": 7, "status": "success", "elapsed": 0.615, "detail": ""}
+{"case": 8, "status": "success", "elapsed": 0.644, "detail": ""}
+{"case": 9, "status": "success", "elapsed": 0.651, "detail": ""}
+{"case": 10, "status": "success", "elapsed": 0.685, "detail": ""}
+{"case": 11, "status": "success", "elapsed": 0.674, "detail": ""}
+{"case": 12, "status": "success", "elapsed": 0.65, "detail": ""}
+{"case": 13, "status": "success", "elapsed": 0.637, "detail": ""}
+{"case": 14, "status": "success", "elapsed": 1.391, "detail": ""}
+{"case": 15, "status": "success", "elapsed": 0.658, "detail": ""}
+{"case": 16, "status": "success", "elapsed": 0.856, "detail": ""}
+{"case": 17, "status": "success", "elapsed": 0.732, "detail": ""}
+{"case": 18, "status": "success", "elapsed": 0.653, "detail": ""}
+{"case": 19, "status": "success", "elapsed": 0.681, "detail": ""}
+{"case": 20, "status": "exception", "elapsed": 0.626, "detail": "RuntimeError: cholesky_inverse: The input tensor A must have at least 2 dimensions."}
+{"case": 21, "status": "exception", "elapsed": 0.615, "detail": "RuntimeError: cholesky_inverse: The input tensor A must have at least 2 dimensions."}
+{"case": 22, "status": "success", "elapsed": 0.659, "detail": ""}
+{"case": 23, "status": "exception", "elapsed": 0.638, "detail": "RuntimeError: cholesky_inverse: The input tensor A must have at least 2 dimensions."}
+{"case": 4, "status": "success", "elapsed": 0.837, "detail": ""}
+{"case": 5, "status": "success", "elapsed": 0.289, "detail": ""}
+{"case": 6, "status": "success", "elapsed": 3.86, "detail": ""}
+{"case": 7, "status": "success", "elapsed": 0.286, "detail": ""}
+{"case": 8, "status": "success", "elapsed": 0.274, "detail": ""}
+{"case": 9, "status": "success", "elapsed": 0.279, "detail": ""}
+{"case": 10, "status": "success", "elapsed": 0.281, "detail": ""}
+{"case": 11, "status": "success", "elapsed": 0.274, "detail": ""}
+{"case": 12, "status": "success", "elapsed": 0.278, "detail": ""}
+{"case": 13, "status": "success", "elapsed": 0.274, "detail": ""}
+{"case": 14, "status": "success", "elapsed": 0.276, "detail": ""}
+{"case": 15, "status": "success", "elapsed": 0.298, "detail": ""}
+{"case": 16, "status": "success", "elapsed": 0.276, "detail": ""}
+{"case": 17, "status": "success", "elapsed": 0.329, "detail": ""}
+{"case": 18, "status": "success", "elapsed": 0.329, "detail": ""}
+{"case": 19, "status": "success", "elapsed": 0.28, "detail": ""}
+{"case": 0, "status": "success", "elapsed": 0.282, "detail": ""}
+{"case": 1, "status": "exception", "elapsed": 0.281, "detail": "_LinAlgError: cholesky_inverse: The diagonal element 1 is zero, the inversion could not be completed because the input matrix is singular."}
+{"case": 2, "status": "exception", "elapsed": 0.28, "detail": "RuntimeError: cholesky_inverse: The input tensor A must have at least 2 dimensions."}
+{"case": 3, "status": "exception", "elapsed": 0.28, "detail": "RuntimeError: \"cholesky_inverse_out_cpu\" not implemented for 'Half'"}
+{"case": 20, "status": "exception", "elapsed": 0.286, "detail": "RuntimeError: cholesky_inverse: The input tensor A must have at least 2 dimensions."}
+{"case": 21, "status": "exception", "elapsed": 0.287, "detail": "RuntimeError: cholesky_inverse: The input tensor A must have at least 2 dimensions."}
+{"case": 22, "status": "success", "elapsed": 0.28, "detail": ""}
+{"case": 23, "status": "exception", "elapsed": 0.284, "detail": "RuntimeError: cholesky_inverse: The input tensor A must have at least 2 dimensions."}
+{"case": 4, "status": "success", "elapsed": 3.626, "detail": ""}
+{"case": 5, "status": "success", "elapsed": 0.561, "detail": ""}
+{"case": 6, "status": "success", "elapsed": 41.053, "detail": ""}
+{"case": 7, "status": "success", "elapsed": 0.285, "detail": ""}
+{"case": 8, "status": "success", "elapsed": 0.286, "detail": ""}
+{"case": 9, "status": "success", "elapsed": 0.29, "detail": ""}
+{"case": 10, "status": "success", "elapsed": 0.331, "detail": ""}
+{"case": 11, "status": "success", "elapsed": 0.287, "detail": ""}
+{"case": 12, "status": "success", "elapsed": 0.456, "detail": ""}
+{"case": 13, "status": "success", "elapsed": 0.292, "detail": ""}
+{"case": 14, "status": "success", "elapsed": 0.369, "detail": ""}
+{"case": 15, "status": "success", "elapsed": 0.295, "detail": ""}
+{"case": 16, "status": "success", "elapsed": 0.288, "detail": ""}
+{"case": 17, "status": "success", "elapsed": 0.587, "detail": ""}
+{"case": 18, "status": "success", "elapsed": 0.289, "detail": ""}
+{"case": 19, "status": "success", "elapsed": 0.286, "detail": ""}
+{"case": 0, "status": "success", "elapsed": 0.291, "detail": ""}
+{"case": 1, "status": "exception", "elapsed": 0.29, "detail": "_LinAlgError: cholesky_inverse: The diagonal element 1 is zero, the inversion could not be completed because the input matrix is singular."}
+{"case": 2, "status": "exception", "elapsed": 0.289, "detail": "RuntimeError: cholesky_inverse: The input tensor A must have at least 2 dimensions."}
+{"case": 3, "status": "exception", "elapsed": 0.284, "detail": "RuntimeError: \"cholesky_inverse_out_cpu\" not implemented for 'Half'"}
+{"case": 20, "status": "exception", "elapsed": 0.281, "detail": "RuntimeError: cholesky_inverse: The input tensor A must have at least 2 dimensions."}
+{"case": 21, "status": "exception", "elapsed": 0.318, "detail": "RuntimeError: cholesky_inverse: The input tensor A must have at least 2 dimensions."}
+{"case": 22, "status": "success", "elapsed": 0.303, "detail": ""}
+{"case": 23, "status": "exception", "elapsed": 0.288, "detail": "RuntimeError: cholesky_inverse: The input tensor A must have at least 2 dimensions."}

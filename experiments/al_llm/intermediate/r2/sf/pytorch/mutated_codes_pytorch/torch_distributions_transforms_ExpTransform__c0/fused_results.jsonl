@@ -1,0 +1,43 @@
+{"case": 1, "status": "exception", "elapsed": 0.809, "detail": "AttributeError: 'ExpTransform' object has no attribute 'inverse'"}
+{"case": 2, "status": "exception", "elapsed": 0.655, "detail": "AttributeError: 'ExpTransform' object has no attribute 'inverse'"}
+{"case": 3, "status": "exception", "elapsed": 4.327, "detail": "AttributeError: 'ExpTransform' object has no attribute 'inverse'"}
+{"case": 4, "status": "exception", "elapsed": 0.724, "detail": "AttributeError: 'ExpTransform' object has no attribute 'inverse'"}
+{"case": 5, "status": "exception", "elapsed": 0.686, "detail": "AttributeError: 'ExpTransform' object has no attribute 'inverse'"}
+{"case": 6, "status": "success", "elapsed": 0.683, "detail": ""}
+{"case": 7, "status": "exception", "elapsed": 0.674, "detail": "AttributeError: 'ExpTransform' object has no attribute 'inverse'"}
+{"case": 8, "status": "exception", "elapsed": 0.689, "detail": "AttributeError: 'ExpTransform' object has no attribute 'inverse'"}
+{"case": 9, "status": "exception", "elapsed": 0.65, "detail": "AttributeError: 'ExpTransform' object has no attribute 'inverse'"}
+{"case": 7, "status": "exception", "elapsed": 0.692, "detail": "AttributeError: 'ExpTransform' object has no attribute 'inverse'"}
+{"case": 10, "status": "exception", "elapsed": 0.63, "detail": "AttributeError: 'ExpTransform' object has no attribute 'inverse'"}
+{"case": 8, "status": "exception", "elapsed": 0.677, "detail": "AttributeError: 'ExpTransform' object has no attribute 'inverse'"}
+{"case": 0, "status": "exception", "elapsed": 0.673, "detail": "AttributeError: 'ExpTransform' object has no attribute 'inverse'"}
+{"case": 9, "status": "exception", "elapsed": 0.662, "detail": "AttributeError: 'ExpTransform' object has no attribute 'inverse'"}
+{"case": 10, "status": "exception", "elapsed": 0.663, "detail": "AttributeError: 'ExpTransform' object has no attribute 'inverse'"}
+{"case": 11, "status": "exception", "elapsed": 0.662, "detail": "ValueError: optimizer got an empty parameter list"}
+{"case": 12, "status": "success", "elapsed": 0.843, "detail": ""}
+{"case": 13, "status": "success", "elapsed": 0.648, "detail": ""}
+{"case": 14, "status": "success", "elapsed": 0.902, "detail": ""}
+{"case": 15, "status": "success", "elapsed": 0.637, "detail": ""}
+{"case": 16, "status": "success", "elapsed": 0.623, "detail": ""}
+{"case": 17, "status": "success", "elapsed": 0.639, "detail": ""}
+{"case": 18, "status": "success", "elapsed": 0.632, "detail": ""}
+{"case": 0, "status": "exception", "elapsed": 0.635, "detail": "AttributeError: 'ExpTransform' object has no attribute 'inverse'"}
+{"case": 1, "status": "exception", "elapsed": 0.885, "detail": "AttributeError: 'ExpTransform' object has no attribute 'inverse'"}
+{"case": 2, "status": "exception", "elapsed": 0.295, "detail": "AttributeError: 'ExpTransform' object has no attribute 'inverse'"}
+{"case": 3, "status": "exception", "elapsed": 3.907, "detail": "AttributeError: 'ExpTransform' object has no attribute 'inverse'"}
+{"case": 4, "status": "exception", "elapsed": 0.276, "detail": "AttributeError: 'ExpTransform' object has no attribute 'inverse'"}
+{"case": 5, "status": "exception", "elapsed": 0.279, "detail": "AttributeError: 'ExpTransform' object has no attribute 'inverse'"}
+{"case": 6, "status": "success", "elapsed": 0.293, "detail": ""}
+{"case": 7, "status": "exception", "elapsed": 0.301, "detail": "AttributeError: 'ExpTransform' object has no attribute 'inverse'"}
+{"case": 8, "status": "exception", "elapsed": 0.287, "detail": "AttributeError: 'ExpTransform' object has no attribute 'inverse'"}
+{"case": 9, "status": "exception", "elapsed": 0.289, "detail": "AttributeError: 'ExpTransform' object has no attribute 'inverse'"}
+{"case": 10, "status": "exception", "elapsed": 0.288, "detail": "AttributeError: 'ExpTransform' object has no attribute 'inverse'"}
+{"case": 11, "status": "exception", "elapsed": 0.289, "detail": "ValueError: optimizer got an empty parameter list"}
+{"case": 12, "status": "success", "elapsed": 0.288, "detail": ""}
+{"case": 13, "status": "success", "elapsed": 0.283, "detail": ""}
+{"case": 14, "status": "success", "elapsed": 0.279, "detail": ""}
+{"case": 15, "status": "success", "elapsed": 0.288, "detail": ""}
+{"case": 16, "status": "success", "elapsed": 0.281, "detail": ""}
+{"case": 17, "status": "success", "elapsed": 0.278, "detail": ""}
+{"case": 18, "status": "success", "elapsed": 0.277, "detail": ""}
+{"case": 0, "status": "exception", "elapsed": 0.327, "detail": "AttributeError: 'ExpTransform' object has no attribute 'inverse'"}

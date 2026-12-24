@@ -1,0 +1,83 @@
+import torch
+
+input_data = torch.randn(3, 4, 5, dtype=torch.float32)
+var, mean = torch.var_mean(input_data, dim=None, correction=1, keepdim=False)
+expected_var = input_data.var(dim=None, correction=1)
+expected_mean = input_data.mean(dim=None)
+print("var:", var)
+print("mean:", mean)
+print("expected_var:", expected_var)
+print("expected_mean:", expected_mean)
+assert var.shape == torch.Size([])
+assert mean.shape == torch.Size([])
+assert torch.isclose(var, expected_var)
+assert torch.isclose(mean, expected_mean)
+assert var.item() >= 0.0
+assert mean.item() > -10.0
+assert mean.item() < 10.0
+assert var.numel() == 1
+assert mean.numel() == 1
+print("program 1 passed")
+=====PROGRAM-BOUNDARY=====
+import torch
+
+input_data = torch.randn(3, 4, 5, dtype=torch.float32)
+var, mean = torch.var_mean(input_data, dim=1, correction=0, keepdim=True)
+expected_var = input_data.var(dim=1, correction=0, keepdim=True)
+expected_mean = input_data.mean(dim=1, keepdim=True)
+print("var shape:", var.shape)
+print("mean shape:", mean.shape)
+assert var.shape == (3, 1, 5)
+assert mean.shape == (3, 1, 5)
+assert torch.allclose(var, expected_var)
+assert torch.allclose(mean, expected_mean)
+assert var.shape == expected_var.shape
+assert mean.shape == expected_mean.shape
+assert var.dtype == torch.float32
+assert mean.dtype == torch.float32
+assert var.min() >= 0.0
+assert var.max() >= 0.0
+print("var sample:", var[0, 0, 0])
+print("program 2 passed")
+=====PROGRAM-BOUNDARY=====
+import torch
+
+input_data = torch.randn(3, 4, 5, dtype=torch.float32)
+var_out = torch.empty(3, 4, dtype=torch.float32)
+mean_out = torch.empty(3, 4, dtype=torch.float32)
+var, mean = torch.var_mean(input_data, dim=2, correction=2, keepdim=False, out=(var_out, mean_out))
+expected_var = input_data.var(dim=2, correction=2)
+expected_mean = input_data.mean(dim=2)
+print("var shape:", var.shape)
+print("mean shape:", mean.shape)
+assert var_out is var
+assert mean_out is mean
+assert var.shape == (3, 4)
+assert mean.shape == (3, 4)
+assert torch.allclose(var, expected_var)
+assert torch.allclose(mean, expected_mean)
+assert torch.allclose(var_out, expected_var)
+assert torch.allclose(mean_out, expected_mean)
+print("mean sample:", mean[0, 0])
+print("program 3 passed")
+=====PROGRAM-BOUNDARY=====
+import torch
+
+input_data = torch.randn(3, 4, 5, dtype=torch.float32)
+var, mean = torch.var_mean(input_data, dim=0, correction=1, keepdim=True)
+expected_var = input_data.var(dim=0, correction=1, keepdim=True)
+expected_mean = input_data.mean(dim=0, keepdim=True)
+print("var shape:", var.shape)
+print("mean shape:", mean.shape)
+assert var.shape == (1, 4, 5)
+assert mean.shape == (1, 4, 5)
+assert torch.allclose(var, expected_var)
+assert torch.allclose(mean, expected_mean)
+assert var.numel() == 20
+assert mean.numel() == 20
+for i in range(4):
+    for j in range(5):
+        assert torch.isclose(var[0, i, j], expected_var[0, i, j])
+        assert torch.isclose(mean[0, i, j], expected_mean[0, i, j])
+print("var sample:", var[0, 0, 0])
+print("program 4 passed")

@@ -1,0 +1,65 @@
+import torch
+def dummy_func(*args, **kwargs):
+    return args[0] + kwargs.get("offset", 0)
+wrapped_func = torch.overrides.wrap_torch_function(dummy_func, "add")
+x = torch.tensor([1.0, 2.0])
+result = wrapped_func(x, torch.tensor([9.0]), offset=3)
+assert callable(wrapped_func)
+assert isinstance(result, torch.Tensor)
+assert torch.equal(result, torch.tensor([4.0, 5.0]))
+assert result.shape == (2,)
+assert result.dtype == torch.float32
+assert wrapped_func.__name__ == "dummy_func"
+second = wrapped_func(torch.tensor([7.0]))
+assert torch.equal(second, torch.tensor([7.0]))
+print(result.tolist())
+=====PROGRAM-BOUNDARY=====
+import torch
+def choose_first(*args, **kwargs):
+    return {"value": args[0], "label": kwargs.get("label")}
+wrapped = torch.overrides.wrap_torch_function(choose_first, "choose_first")
+item = torch.tensor(6, dtype=torch.int64)
+output = wrapped(item, torch.tensor(8), label="kept")
+assert callable(wrapped)
+assert isinstance(output, dict)
+assert output["value"] is item
+assert output["label"] == "kept"
+plain = wrapped(42, label="scalar")
+assert plain["value"] == 42
+assert plain["label"] == "scalar"
+assert item.dtype == torch.int64
+print(output["value"].item())
+=====PROGRAM-BOUNDARY=====
+import torch
+calls = []
+def dispatcher(*args, **kwargs):
+    return "fallback"
+wrapped = torch.overrides.wrap_torch_function(dispatcher, "custom")
+class Override:
+    def __torch_function__(self, func, types, args=(), kwargs=None):
+        calls.append(func.__name__)
+        return "override"
+result = wrapped(Override(), flag=True)
+assert result == "override"
+assert len(calls) == 1
+fallback = wrapped("plain")
+assert fallback == "fallback"
+assert callable(wrapped)
+print(result)
+=====PROGRAM-BOUNDARY=====
+import torch
+events = []
+def combine(*args, **kwargs):
+    return args[0] + args[1]
+wrapped = torch.overrides.wrap_torch_function(combine, "combine")
+class Proxy:
+    def __torch_function__(self, func, types, args=(), kwargs=None):
+        events.append((func.__name__, len(args)))
+        return torch.tensor([99.0])
+result = wrapped(Proxy(), torch.tensor([1.0]))
+assert isinstance(result, torch.Tensor)
+assert torch.equal(result, torch.tensor([99.0]))
+assert len(events) == 1
+fallback = wrapped(torch.tensor([2.0]), torch.tensor([3.0]))
+assert torch.equal(fallback, torch.tensor([5.0]))
+print(fallback.tolist())

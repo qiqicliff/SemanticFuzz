@@ -1,0 +1,81 @@
+import torch
+input_data = torch.tensor(
+    [[1.0, 2.0, 3.0],
+     [4.0, 5.0, 6.0]]
+)
+result = torch.var(
+    input_data,
+    dim=0,
+    correction=1,
+    keepdim=False,
+)
+print("input shape:", input_data.shape)
+print("result:", result)
+print("result shape:", result.shape)
+print("result dtype:", result.dtype)
+print("correction:", 1)
+print("keepdim:", False)
+print("dim:", 0)
+=====PROGRAM-BOUNDARY=====
+import torch
+input_data = torch.tensor(
+    [[[1.0, 2.0], [3.0, 4.0]],
+     [[5.0, 6.0], [7.0, 8.0]]]
+)
+result = torch.var(
+    input_data,
+    dim=[0, 2],
+    correction=0,
+    keepdim=True,
+)
+print("input shape:", input_data.shape)
+print("result:", result)
+print("result shape:", result.shape)
+print("result ndim:", result.ndim)
+print("correction:", 0)
+print("keepdim:", True)
+print("dim:", [0, 2])
+=====PROGRAM-BOUNDARY=====
+import torch
+input_data = torch.tensor(
+    [[2.0, 4.0, 6.0],
+     [8.0, 10.0, 12.0]],
+    dtype=torch.float64,
+)
+output = torch.empty(3, dtype=torch.float64)
+result = torch.var(
+    input_data,
+    dim=0,
+    correction=1,
+    keepdim=False,
+    out=output,
+)
+print("result is output:", result.data_ptr() == output.data_ptr())
+print("output:", output)
+print("shape:", output.shape)
+print("dtype:", output.dtype)
+print("dim:", 0)
+print("correction:", 1)
+print("keepdim:", False)
+=====PROGRAM-BOUNDARY=====
+import torch
+input_data = torch.tensor(
+    [[1.0, 3.0, 5.0],
+     [7.0, 9.0, 11.0]],
+    requires_grad=True,
+)
+result = torch.var(
+    input_data,
+    dim=None,
+    correction=0,
+    keepdim=True,
+)
+loss = result.sum()
+loss.backward()
+print("input shape:", input_data.shape)
+print("result:", result)
+print("result shape:", result.shape)
+print("gradient shape:", input_data.grad.shape)
+print("gradient:", input_data.grad)
+print("correction:", 0)
+print("keepdim:", True)

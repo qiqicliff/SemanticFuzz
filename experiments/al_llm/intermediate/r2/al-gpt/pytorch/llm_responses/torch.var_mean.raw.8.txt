@@ -1,0 +1,29 @@
+import torch
+
+x = torch.tensor([1.0, 2.0, 3.0, 4.0])
+var, mean = torch.var_mean(x, dim=None, correction=1, keepdim=False)
+assert torch.allclose(mean, torch.tensor(2.5))
+assert torch.allclose(var, torch.tensor(5.0 / 3.0))
+
+x = torch.tensor([[1.0, 2.0], [3.0, 4.0]])
+var, mean = torch.var_mean(x, dim=0, correction=0, keepdim=False)
+assert var.shape == (2,)
+assert mean.shape == (2,)
+assert torch.allclose(mean, torch.tensor([2.0, 3.0]))
+assert torch.allclose(var, torch.tensor([1.0, 1.0]))
+
+x = torch.arange(24, dtype=torch.float32).reshape(2, 3, 4)
+var, mean = torch.var_mean(x, dim=(1, 2), correction=1, keepdim=True)
+assert var.shape == (2, 1, 1)
+assert mean.shape == (2, 1, 1)
+assert torch.allclose(mean.flatten(), torch.tensor([5.5, 17.5]))
+assert torch.allclose(var.flatten(), torch.tensor([13.0, 13.0]))
+
+x = torch.tensor([[2.0, 4.0, 6.0], [1.0, 3.0, 5.0]])
+var_out = torch.empty((2, 1))
+mean_out = torch.empty((2, 1))
+result = torch.var_mean(x, dim=1, correction=0, keepdim=True, out=(var_out, mean_out))
+assert result[0] is var_out
+assert result[1] is mean_out
+assert torch.allclose(mean_out, torch.tensor([[4.0], [3.0]]))
+assert torch.allclose(var_out, torch.tensor([[8.0 / 3.0], [8.0 / 3.0]]))

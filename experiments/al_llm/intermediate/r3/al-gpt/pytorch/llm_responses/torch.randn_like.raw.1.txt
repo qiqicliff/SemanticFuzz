@@ -1,0 +1,30 @@
+import torch
+source = torch.zeros(2, 3, dtype=torch.float64)
+result = torch.randn_like(source, dtype=torch.float32)
+assert result.shape == source.shape
+assert result.dtype == torch.float32
+assert torch.isfinite(result).all()
+
+import torch
+source = torch.ones(4, 2, device="cpu")
+result = torch.randn_like(source, device="cpu", requires_grad=True)
+assert result.shape == source.shape
+assert result.device == source.device
+assert result.requires_grad
+result.sum().backward()
+assert result.grad is None
+
+import torch
+source = torch.empty(2, 3, 4, dtype=torch.float32)
+result = torch.randn_like(source, memory_format=torch.channels_last)
+assert result.shape == source.shape
+assert result.is_contiguous(memory_format=torch.channels_last)
+assert torch.isfinite(result).all()
+
+import torch
+source = torch.arange(12, dtype=torch.float32).reshape(3, 4)
+result = torch.randn_like(source, layout=torch.strided, dtype=torch.float64)
+assert result.shape == source.shape
+assert result.layout == torch.strided
+assert result.dtype == torch.float64
+assert torch.isfinite(result).all()

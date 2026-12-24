@@ -1,0 +1,44 @@
+{"case": 0, "status": "success", "elapsed": 0.677, "detail": ""}
+{"case": 1, "status": "exception", "elapsed": 0.663, "detail": "AssertionError: "}
+{"case": 2, "status": "success", "elapsed": 0.637, "detail": ""}
+{"case": 3, "status": "success", "elapsed": 0.645, "detail": ""}
+{"case": 4, "status": "success", "elapsed": 0.84, "detail": ""}
+{"case": 5, "status": "success", "elapsed": 0.673, "detail": ""}
+{"case": 6, "status": "success", "elapsed": 5.037, "detail": ""}
+{"case": 7, "status": "success", "elapsed": 0.72, "detail": ""}
+{"case": 8, "status": "success", "elapsed": 0.702, "detail": ""}
+{"case": 9, "status": "success", "elapsed": 0.667, "detail": ""}
+{"case": 10, "status": "success", "elapsed": 0.67, "detail": ""}
+{"case": 11, "status": "success", "elapsed": 0.699, "detail": ""}
+{"case": 12, "status": "success", "elapsed": 0.678, "detail": ""}
+{"case": 13, "status": "success", "elapsed": 0.678, "detail": ""}
+{"case": 14, "status": "exception", "elapsed": 0.61, "detail": "ValueError: optimizer got an empty parameter list"}
+{"case": 15, "status": "success", "elapsed": 0.823, "detail": ""}
+{"case": 16, "status": "success", "elapsed": 0.666, "detail": ""}
+{"case": 17, "status": "success", "elapsed": 1.702, "detail": ""}
+{"case": 18, "status": "success", "elapsed": 0.68, "detail": ""}
+{"case": 19, "status": "success", "elapsed": 0.672, "detail": ""}
+{"case": 20, "status": "exception", "elapsed": 0.677, "detail": "AssertionError: "}
+{"case": 21, "status": "exception", "elapsed": 0.701, "detail": "AssertionError: "}
+{"case": 4, "status": "success", "elapsed": 0.979, "detail": ""}
+{"case": 5, "status": "success", "elapsed": 0.467, "detail": ""}
+{"case": 6, "status": "success", "elapsed": 7.864, "detail": ""}
+{"case": 7, "status": "success", "elapsed": 0.28, "detail": ""}
+{"case": 8, "status": "success", "elapsed": 0.28, "detail": ""}
+{"case": 9, "status": "success", "elapsed": 0.291, "detail": ""}
+{"case": 10, "status": "success", "elapsed": 0.289, "detail": ""}
+{"case": 11, "status": "success", "elapsed": 0.29, "detail": ""}
+{"case": 12, "status": "success", "elapsed": 0.297, "detail": ""}
+{"case": 13, "status": "success", "elapsed": 0.288, "detail": ""}
+{"case": 14, "status": "exception", "elapsed": 0.289, "detail": "ValueError: optimizer got an empty parameter list"}
+{"case": 15, "status": "success", "elapsed": 0.29, "detail": ""}
+{"case": 16, "status": "success", "elapsed": 0.289, "detail": ""}
+{"case": 17, "status": "success", "elapsed": 0.29, "detail": ""}
+{"case": 18, "status": "success", "elapsed": 0.765, "detail": ""}
+{"case": 19, "status": "success", "elapsed": 0.28, "detail": ""}
+{"case": 0, "status": "success", "elapsed": 0.284, "detail": ""}
+{"case": 1, "status": "exception", "elapsed": 0.29, "detail": "AssertionError: "}
+{"case": 2, "status": "success", "elapsed": 0.361, "detail": ""}
+{"case": 3, "status": "success", "elapsed": 0.274, "detail": ""}
+{"case": 20, "status": "exception", "elapsed": 0.286, "detail": "AssertionError: "}
+{"case": 21, "status": "exception", "elapsed": 0.288, "detail": "AssertionError: "}

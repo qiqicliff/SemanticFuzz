@@ -1,0 +1,42 @@
+import torch
+from torch.distributions.transforms import ExpTransform
+x = torch.tensor([1.0, 2.0, -1.0], dtype=torch.float32)
+transform = ExpTransform(cache_size=1)
+y = transform(x)
+print(y)
+z = transform.inv(y)
+print(z)
+shape = transform.inverse_shape(y.shape)
+print(shape)
+=====PROGRAM-BOUNDARY=====
+import torch
+from torch.distributions.transforms import ExpTransform
+x = torch.tensor([[0.0, 1.0], [2.0, 3.0]], dtype=torch.float32)
+transform = ExpTransform(cache_size=2)
+y = transform(x)
+print(y)
+print(transform.inv(y))
+s = transform.inverse_shape(torch.empty(2, 2).shape)
+print(s)
+=====PROGRAM-BOUNDARY=====
+import torch
+from torch.distributions.transforms import ExpTransform
+x = torch.tensor([1.0, -2.0, 3.0], dtype=torch.float32)
+transform = ExpTransform(cache_size=0)
+y = transform(x)
+assert y.shape == x.shape
+inv = transform.inv(y)
+assert torch.allclose(inv, x)
+print(y)
+print(inv)
+print(transform.inverse_shape(y.shape))
+=====PROGRAM-BOUNDARY=====
+import torch
+from torch.distributions.transforms import ExpTransform
+x = torch.tensor([0.5, 1.5, 2.5], dtype=torch.float32)
+transform = ExpTransform(cache_size=1)
+y = transform(x)
+print("y:", y)
+print("inv:", transform.inv(y))
+print("inverse_shape:", transform.inverse_shape(y.shape))
+print("input_shape:", x.shape)

@@ -1,0 +1,54 @@
+import torch
+from torch.nn.utils import clip_grad_value_
+p = torch.nn.Parameter(torch.zeros(2, 2))
+p.grad = torch.tensor([[-2.0, -0.5], [0.75, 3.0]])
+grad = p.grad
+expected = torch.tensor([[-1.0, -0.5], [0.75, 1.0]])
+clip_grad_value_([p], 1.0, foreach=False)
+assert p.grad is grad
+assert torch.equal(p.grad, expected)
+assert p.grad.min().item() == -1.0
+assert p.grad.max().item() == 1.0
+assert torch.all(p.grad.abs() <= 1.0)
+=====PROGRAM-BOUNDARY=====
+import torch
+from torch.nn.utils import clip_grad_value_
+a = torch.nn.Parameter(torch.zeros(2))
+b = torch.nn.Parameter(torch.zeros(2))
+a.grad = torch.tensor([-0.8, 0.1])
+b.grad = torch.tensor([0.4, -0.3])
+a_ref = a.grad
+b_ref = b.grad
+clip_grad_value_([a, b], clip_value=0.25, foreach=True)
+assert a.grad is a_ref
+assert b.grad is b_ref
+assert torch.equal(a.grad, torch.tensor([-0.25, 0.1]))
+assert torch.equal(b.grad, torch.tensor([0.25, -0.25]))
+=====PROGRAM-BOUNDARY=====
+import torch
+from torch.nn.utils import clip_grad_value_
+p = torch.nn.Parameter(torch.zeros(3))
+q = torch.nn.Parameter(torch.zeros(1))
+p.grad = torch.tensor([-1.2, 0.0, 0.8])
+q.grad = None
+before = p.grad.clone()
+clip_grad_value_([p, q], clip_value=0.5, foreach=False)
+assert q.grad is None
+assert torch.equal(before, torch.tensor([-1.2, 0.0, 0.8]))
+assert torch.equal(p.grad, torch.tensor([-0.5, 0.0, 0.5]))
+assert torch.all(p.grad.abs() <= 0.5)
+assert p.grad[0].item() == -0.5
+assert p.grad[2].item() == 0.5
+=====PROGRAM-BOUNDARY=====
+import torch
+from torch.nn.utils import clip_grad_value_
+model = torch.nn.Linear(2, 1, bias=False)
+p = model.weight
+p.grad = torch.tensor([[0.2, -0.2]])
+grad_ref = p.grad
+clip_grad_value_(model.parameters(), clip_value=0.2, foreach=False)
+assert p.grad is grad_ref
+assert torch.equal(p.grad, torch.tensor([[0.2, -0.2]]))
+assert p.grad[0, 0].item() == 0.2
+assert p.grad[0, 1].item() == -0.2
+assert torch.all(p.grad.abs() <= 0.2)

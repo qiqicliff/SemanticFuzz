@@ -1,0 +1,3 @@
+{"case": 0, "status": "exception", "elapsed": 0.704, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 0, "status": "exception", "elapsed": 0.603, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 0, "status": "exception", "elapsed": 0.603, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}

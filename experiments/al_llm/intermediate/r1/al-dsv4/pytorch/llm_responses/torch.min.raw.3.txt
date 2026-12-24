@@ -1,0 +1,59 @@
+import torch
+input_tensor = torch.tensor([3.0, 1.0, 4.0, 2.0])
+result = torch.min(input_tensor, dim=0, keepdim=False)
+min_value = result.values
+min_index = result.indices
+assert len(result) == 2
+assert min_value.item() == 1.0
+assert min_index.item() == 1
+print("min value:", min_value.item())
+print("min index:", min_index.item())
+print("shape:", tuple(result.values.shape))
+print("keepdim:", result.values.shape == torch.Size([]))
+print("type:", type(result).__name__)
+print("done")
+=====PROGRAM-BOUNDARY=====
+import torch
+input_tensor = torch.tensor([[4.0, 2.0], [3.0, 5.0]])
+result = torch.min(input_tensor, dim=1, keepdim=True)
+min_values = result.values
+min_indices = result.indices
+assert min_values.shape == (2, 1)
+assert min_indices.shape == (2, 1)
+assert min_values[0, 0].item() == 2.0
+assert min_values[1, 0].item() == 3.0
+assert min_indices[0, 0].item() == 1
+assert min_indices[1, 0].item() == 0
+print(min_values)
+print(min_indices)
+print("done")
+=====PROGRAM-BOUNDARY=====
+import torch
+input_tensor = torch.tensor([[1.0, 5.0], [4.0, 2.0]], requires_grad=True)
+result = torch.min(input_tensor, dim=0, keepdim=False)
+loss = result.values.sum()
+loss.backward()
+min_grad = input_tensor.grad.clone()
+expected_grad = torch.zeros_like(input_tensor)
+expected_grad[0, 0] = 1.0
+expected_grad[1, 1] = 1.0
+assert torch.equal(min_grad, expected_grad)
+print("values:", result.values)
+print("indices:", result.indices)
+print("gradient:", input_tensor.grad)
+print("gradient ok")
+=====PROGRAM-BOUNDARY=====
+import torch
+input_tensor = torch.tensor([5.0, 3.0, 2.0, 8.0])
+result = torch.min(input_tensor, dim=0, keepdim=True)
+min_value = result.values
+min_index = result.indices
+assert min_value.shape == (1,)
+assert min_index.shape == (1,)
+assert min_value[0].item() == 2.0
+assert min_index[0].item() == 2
+print("min_value:", min_value)
+print("min_index:", min_index)
+print("min_value shape:", tuple(min_value.shape))
+print("min_index shape:", tuple(min_index.shape))
+print("done")

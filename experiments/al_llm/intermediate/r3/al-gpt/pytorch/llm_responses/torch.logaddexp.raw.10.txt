@@ -1,0 +1,58 @@
+import torch
+
+x = torch.tensor([1.0, 2.0, 3.0])
+y = torch.tensor([2.0, 3.0, 4.0])
+result = torch.logaddexp(x, y)
+expected = torch.log(torch.exp(x) + torch.exp(y))
+assert torch.allclose(result, expected)
+assert result.shape == x.shape
+assert result.dtype == x.dtype
+assert torch.isfinite(result).all()
+assert torch.all(result > x)
+assert torch.all(result > y)
+print(result)
+
+import torch
+
+x = torch.tensor([-1000.0, 0.0, 1000.0])
+y = torch.tensor([-1001.0, 0.0, 999.0])
+result = torch.logaddexp(x, y)
+expected = torch.tensor([-1000.0 + torch.log(torch.tensor(1.0 + torch.exp(torch.tensor(-1.0)))), torch.log(torch.tensor(2.0)), 1000.0 + torch.log(torch.tensor(1.0 + torch.exp(torch.tensor(-1.0))))])
+assert torch.allclose(result, expected, atol=1e-4)
+assert torch.isfinite(result).all()
+assert result[0] > x[0]
+assert result[1] > x[1]
+assert result[2] > x[2]
+print(result)
+
+import torch
+
+x = torch.tensor([[1.0], [2.0]])
+y = torch.tensor([[3.0, 4.0, 5.0]])
+result = torch.logaddexp(x, y)
+expected = torch.log(torch.exp(x) + torch.exp(y))
+assert result.shape == (2, 3)
+assert torch.allclose(result, expected)
+assert torch.all(result >= y)
+assert torch.all(result >= x)
+assert torch.isfinite(result).all()
+assert result[0, 0] < result[1, 0]
+assert result[0, 2] < result[1, 2]
+print(result)
+
+import torch
+
+x = torch.tensor([0.0, 1.0, 2.0], dtype=torch.float64)
+y = torch.tensor([0.0, 2.0, 1.0], dtype=torch.float64)
+out = torch.empty_like(x)
+returned = torch.logaddexp(x, y, out=out)
+expected = torch.log(torch.exp(x) + torch.exp(y))
+assert returned is out
+assert torch.allclose(out, expected)
+assert out.dtype == torch.float64
+assert out.shape == x.shape
+assert torch.isfinite(out).all()
+assert out[0] > 0
+assert out[1] > x[1]
+assert out[2] > y[2]
+print(out)

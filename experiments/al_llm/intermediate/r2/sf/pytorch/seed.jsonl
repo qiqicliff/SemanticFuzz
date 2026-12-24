@@ -1,0 +1,10 @@
+{"api_name": "torch.bitwise_not"}
+{"api_name": "torch.nn.utils.clip_grad_value_"}
+{"api_name": "torch.distributions.transforms.ExpTransform"}
+{"api_name": "torch.fake_quantize_per_channel_affine"}
+{"api_name": "torch.ao.quantization.observer.get_observer_state_dict"}
+{"api_name": "torch.nanmean"}
+{"api_name": "torch.autograd.grad_mode.set_multithreading_enabled"}
+{"api_name": "torch.nn.functional.softmax"}
+{"api_name": "torch.var"}
+{"api_name": "torch.var_mean"}

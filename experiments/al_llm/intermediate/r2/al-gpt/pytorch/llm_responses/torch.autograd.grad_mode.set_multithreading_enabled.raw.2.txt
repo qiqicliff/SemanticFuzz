@@ -1,0 +1,104 @@
+import torch
+import threading
+
+def worker():
+    x = torch.randn(3, 3, requires_grad=True)
+    y = (x * x).sum()
+    with torch.autograd.grad_mode.set_multithreading_enabled(False):
+        y.backward()
+    print("worker", x.grad is not None)
+
+x = torch.randn(3, 3, requires_grad=True)
+y = (x ** 2).sum()
+with torch.autograd.grad_mode.set_multithreading_enabled(True):
+    y.backward()
+print("main", x.grad is not None)
+thread = threading.Thread(target=worker)
+thread.start()
+thread.join()
+a = torch.randn(2, 2, requires_grad=True)
+b = (a.sin() ** 2).sum()
+with torch.autograd.grad_mode.set_multithreading_enabled(False):
+    b.backward()
+print(a.grad.dtype)
+print(torch.is_grad_enabled())
+=====PROGRAM-BOUNDARY=====
+import torch
+import threading
+
+states = []
+
+def record_state(label, mode):
+    with torch.autograd.grad_mode.set_multithreading_enabled(mode):
+        states.append((label, mode))
+        q = torch.randn(4, 4, requires_grad=True)
+        loss = q.pow(3).mean()
+        loss.backward()
+        states.append((label + "_grad", q.grad is not None))
+
+record_state("main_false", False)
+record_state("main_true", True)
+
+def child():
+    record_state("child_false", False)
+    record_state("child_true", True)
+
+thread = threading.Thread(target=child)
+thread.start()
+thread.join()
+for item in states:
+    print(item)
+=====PROGRAM-BOUNDARY=====
+import torch
+import threading
+
+results = []
+
+def calculate(mode, size):
+    with torch.autograd.grad_mode.set_multithreading_enabled(mode):
+        value = torch.randn(size, size, requires_grad=True)
+        output = (value @ value.t()).sum()
+        output.backward()
+        results.append((mode, tuple(value.grad.shape)))
+
+threads = []
+for mode in (True, False, True, False):
+    thread = threading.Thread(target=calculate, args=(mode, 5))
+    threads.append(thread)
+    thread.start()
+
+for thread in threads:
+    thread.join()
+
+print(len(results))
+print(sorted(results, key=lambda item: int(item[0])))
+=====PROGRAM-BOUNDARY=====
+import torch
+import threading
+
+x = torch.randn(3, 3, requires_grad=True)
+loss = (x.exp() + x.square()).sum()
+
+with torch.autograd.grad_mode.set_multithreading_enabled(False):
+    loss.backward()
+first_grad = x.grad.clone()
+
+x.grad.zero_()
+with torch.autograd.grad_mode.set_multithreading_enabled(True):
+    loss.backward()
+second_grad = x.grad.clone()
+
+print(torch.allclose(first_grad, second_grad))
+print(first_grad.shape)
+print(first_grad.dtype)
+
+def independent():
+    local = torch.randn(2, 2, requires_grad=True)
+    objective = local.relu().sum()
+    with torch.autograd.grad_mode.set_multithreading_enabled(False):
+        objective.backward()
+    print(local.grad is not None)
+
+thread = threading.Thread(target=independent)
+thread.start()
+thread.join()

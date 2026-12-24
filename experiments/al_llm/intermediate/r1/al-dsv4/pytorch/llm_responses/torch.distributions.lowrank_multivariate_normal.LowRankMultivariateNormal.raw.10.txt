@@ -1,0 +1,55 @@
+import torch
+from torch.distributions import LowRankMultivariateNormal
+loc = torch.tensor([1.0, 2.0, 3.0])
+cov_factor = torch.tensor([[0.5, 0.1], [0.2, 0.4], [0.3, 0.6]])
+cov_diag = torch.tensor([0.8, 0.9, 1.0])
+dist = LowRankMultivariateNormal(loc, cov_factor, cov_diag)
+samples = dist.sample((4, 2))
+log_probs = dist.log_prob(samples)
+print(log_probs)
+print(dist.mean)
+print(dist.variance)
+print(dist.covariance_matrix)
+print(dist.entropy())
+=====PROGRAM-BOUNDARY=====
+import torch
+from torch.distributions import LowRankMultivariateNormal
+loc = torch.zeros(3)
+cov_factor = torch.tensor([[1.0], [2.0], [3.0]])
+cov_diag = torch.tensor([0.5, 0.6, 0.7])
+dist = LowRankMultivariateNormal(loc, cov_factor, cov_diag, validate_args=True)
+z = dist.rsample((10,))
+print(z.shape)
+print(dist.log_prob(z).shape)
+print(dist.support)
+print(dist.has_rsample)
+print(dist.arg_constraints)
+print(dist.variance)
+=====PROGRAM-BOUNDARY=====
+import torch
+from torch.distributions import LowRankMultivariateNormal
+loc = torch.tensor([[0.0, 1.0, 2.0], [3.0, 4.0, 5.0]])
+cov_factor = torch.tensor([[[1.0, 0.0], [0.0, 1.0], [1.0, 1.0]], [[0.5, 0.5], [1.0, 0.0], [0.0, 1.0]]])
+cov_diag = torch.tensor([[1.0, 2.0, 3.0], [0.5, 0.5, 0.5]])
+dist = LowRankMultivariateNormal(loc, cov_factor, cov_diag)
+samples = dist.sample()
+print(samples)
+print(samples.shape)
+print(dist.batch_shape)
+print(dist.event_shape)
+print(dist.log_prob(samples))
+print(dist.entropy())
+=====PROGRAM-BOUNDARY=====
+import torch
+from torch.distributions import LowRankMultivariateNormal
+loc = torch.tensor([0.0, 0.0])
+cov_factor = torch.tensor([[0.6], [0.8]])
+cov_diag = torch.tensor([1.2, 0.4])
+dist = LowRankMultivariateNormal(loc, cov_factor, cov_diag)
+expanded = dist.expand((3,))
+samples = expanded.sample((2,))
+print(samples.shape)
+print(expanded.batch_shape)
+print(expanded.mean)
+print(expanded.log_prob(samples))
+print(expanded.entropy())

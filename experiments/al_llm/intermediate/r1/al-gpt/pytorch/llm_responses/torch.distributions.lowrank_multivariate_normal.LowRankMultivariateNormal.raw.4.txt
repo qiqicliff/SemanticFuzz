@@ -1,0 +1,56 @@
+import torch
+from torch.distributions import LowRankMultivariateNormal
+loc = torch.tensor([1.0, 2.0, 3.0])
+cov_factor = torch.tensor([[0.5, 0.1], [0.2, 0.4], [0.3, 0.6]])
+cov_diag = torch.tensor([0.8, 0.9, 1.0])
+dist = LowRankMultivariateNormal(loc, cov_factor, cov_diag)
+value = torch.tensor([1.2, 1.8, 3.1])
+log_prob = dist.log_prob(value)
+assert log_prob.shape == torch.Size([])
+assert torch.isfinite(log_prob)
+sample = dist.sample()
+assert sample.shape == loc.shape
+assert torch.isfinite(dist.log_prob(sample))
+=====PROGRAM-BOUNDARY=====
+import torch
+from torch.distributions import LowRankMultivariateNormal
+loc = torch.tensor([[1.0, 2.0, 3.0], [0.0, -1.0, 2.0]])
+cov_factor = torch.tensor([[[0.5], [0.2], [0.3]], [[0.1], [0.4], [0.6]]])
+cov_diag = torch.tensor([[0.8, 0.9, 1.0], [1.1, 0.7, 0.6]])
+dist = LowRankMultivariateNormal(loc, cov_factor, cov_diag)
+value = torch.tensor([[1.2, 1.8, 3.1], [0.2, -0.9, 1.7]])
+log_probs = dist.log_prob(value)
+assert log_probs.shape == (2,)
+assert torch.isfinite(log_probs).all()
+samples = dist.rsample((5,))
+assert samples.shape == (5, 2, 3)
+assert torch.isfinite(dist.log_prob(samples)).all()
+=====PROGRAM-BOUNDARY=====
+import torch
+from torch.distributions import LowRankMultivariateNormal
+loc = torch.tensor([0.0, 1.0, -1.0], dtype=torch.float64)
+cov_factor = torch.tensor([[0.3, 0.1], [0.2, 0.5], [0.4, 0.2]], dtype=torch.float64)
+cov_diag = torch.tensor([0.7, 1.2, 0.9], dtype=torch.float64)
+dist = LowRankMultivariateNormal(loc, cov_factor, cov_diag, validate_args=False)
+value = torch.tensor([0.2, 0.9, -0.7], dtype=torch.float64)
+log_prob = dist.log_prob(value)
+assert log_prob.ndim == 0
+assert torch.isfinite(log_prob)
+assert dist.event_shape == torch.Size([3])
+assert dist.batch_shape == torch.Size([])
+assert torch.isfinite(dist.entropy())
+=====PROGRAM-BOUNDARY=====
+import torch
+from torch.distributions import LowRankMultivariateNormal
+loc = torch.tensor([0.5, -0.5, 1.0])
+cov_factor = torch.tensor([[0.4, 0.2], [0.1, 0.3], [0.5, 0.2]])
+cov_diag = torch.tensor([0.6, 0.8, 1.1])
+dist = LowRankMultivariateNormal(loc, cov_factor, cov_diag)
+values = torch.stack((loc, loc + 0.25, loc - 0.5))
+log_probs = dist.log_prob(values)
+assert log_probs.shape == (3,)
+assert torch.isfinite(log_probs).all()
+assert log_probs[0] > log_probs[1]
+samples = dist.sample((7,))
+assert samples.shape == (7, 3)
+assert dist.log_prob(samples).shape == (7,)

@@ -1,0 +1,16 @@
+import torch
+import torch.optim as optim
+model = torch.nn.Linear(2, 1)
+optimizer = optim.SGD(model.parameters(), lr=0.1)
+scheduler = torch.optim.lr_scheduler.ExponentialLR(optimizer, gamma=0.9)
+optimizer.step()
+scheduler.step()
+print(scheduler.last_epoch)
+state = scheduler.state_dict()
+optimizer2 = optim.SGD(model.parameters(), lr=0.1)
+scheduler2 = torch.optim.lr_scheduler.ExponentialLR(optimizer2, gamma=0.9)
+scheduler2.load_state_dict(state)
+print(scheduler2.last_epoch)
+optimizer2.step()
+scheduler2.step()
+print(optimizer2.param_groups[0]["lr"])

@@ -1,0 +1,10 @@
+import torch
+input = torch.tensor([[[-1.2, 0.0], [0.15, 0.27]], [[1.1, -0.4], [0.42, 0.88]]])
+scale = torch.tensor([0.1, 0.2], dtype=torch.float32)
+zero_point = torch.tensor([0, 1], dtype=torch.int32)
+result = torch.fake_quantize_per_channel_affine(input, scale, zero_point, 1, -128, 127)
+print("input:", input)
+print("scale:", scale)
+print("zero_point:", zero_point)
+print("result:", result)
+print("shape:", result.shape)

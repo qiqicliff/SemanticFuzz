@@ -1,0 +1,8 @@
+{"case": 0, "status": "success", "elapsed": 0.657, "detail": ""}
+{"case": 1, "status": "exception", "elapsed": 0.683, "detail": "TypeError: empty() received an invalid combination of arguments - got (bool, dtype=torch.dtype), but expected one of:\n * (tuple of ints size, *, tuple of names names, torch.memory_format memory_format"}
+{"case": 2, "status": "exception", "elapsed": 0.605, "detail": "TypeError: nanmean(): argument 'dim' must be tuple of ints, not bool"}
+{"case": 3, "status": "exception", "elapsed": 0.648, "detail": "TypeError: nanmean(): argument 'input' (position 1) must be Tensor, not bool"}
+{"case": 0, "status": "success", "elapsed": 0.654, "detail": ""}
+{"case": 1, "status": "exception", "elapsed": 0.336, "detail": "TypeError: empty() received an invalid combination of arguments - got (bool, dtype=torch.dtype), but expected one of:\n * (tuple of ints size, *, tuple of names names, torch.memory_format memory_format"}
+{"case": 2, "status": "exception", "elapsed": 0.286, "detail": "TypeError: nanmean(): argument 'dim' must be tuple of ints, not bool"}
+{"case": 3, "status": "exception", "elapsed": 0.282, "detail": "TypeError: nanmean(): argument 'input' (position 1) must be Tensor, not bool"}

@@ -1,0 +1,95 @@
+import torch
+
+input_tensor = torch.tensor([4, 6, 8], dtype=torch.int32)
+other_tensor = torch.tensor([2, 3, 4], dtype=torch.int32)
+result = torch.div(input_tensor, other_tensor)
+
+print("result:", result)
+print("dtype:", result.dtype)
+
+default_dtype = torch.get_default_dtype()
+print("default:", default_dtype)
+expected = torch.tensor([2.0, 2.0, 2.0], dtype=default_dtype)
+assert torch.equal(result, expected)
+assert result.dtype == default_dtype
+
+float_input = torch.tensor([4.0, 6.0, 8.0])
+float_other = torch.tensor([2.0, 3.0, 4.0])
+float_result = torch.div(float_input, float_other)
+print("float_result:", float_result)
+assert torch.equal(float_result, torch.tensor([2.0, 2.0, 2.0]))
+assert float_result.dtype == torch.float32
+
+print("ok")
+=====PROGRAM-BOUNDARY=====
+import torch
+
+input_tensor = torch.tensor([10, 20, 30], dtype=torch.int64)
+other_tensor = torch.tensor([4, 5, 6], dtype=torch.int64)
+out_tensor = torch.empty(3, dtype=torch.float32)
+result = torch.div(input_tensor, other_tensor, out=out_tensor)
+print("result:", result)
+print("out_tensor:", out_tensor)
+print("same object:", result is out_tensor)
+assert result is out_tensor
+assert torch.equal(out_tensor, torch.tensor([2.5, 4.0, 5.0], dtype=torch.float32))
+print("out dtype:", out_tensor.dtype)
+default_dtype = torch.get_default_dtype()
+print("default dtype:", default_dtype)
+assert out_tensor.dtype == default_dtype
+another_input = torch.tensor([7.0, 8.0, 9.0])
+another_other = torch.tensor([2.0, 4.0, 3.0])
+another_out = torch.empty(3)
+another_result = torch.div(another_input, another_other, out=another_out)
+print("another_result:", another_result)
+assert another_result is another_out
+assert torch.equal(another_out, torch.tensor([3.5, 2.0, 3.0]))
+print("ok")
+=====PROGRAM-BOUNDARY=====
+import torch
+
+input_tensor = torch.tensor([7, -7, 8], dtype=torch.int64)
+other_tensor = torch.tensor([2, 2, 3], dtype=torch.int64)
+result = torch.div(input_tensor, other_tensor, rounding_mode="floor")
+print("floor result:", result)
+print("dtype:", result.dtype)
+expected = torch.tensor([3, -4, 2], dtype=torch.int64)
+assert torch.equal(result, expected)
+assert result.dtype == torch.int64
+
+float_input = torch.tensor([7.0, -7.0, 8.0])
+float_other = torch.tensor([2.0, 2.0, 3.0])
+float_result = torch.div(float_input, float_other, rounding_mode="floor")
+print("float floor result:", float_result)
+expected_float = torch.tensor([3.0, -4.0, 2.0])
+assert torch.equal(float_result, expected_float)
+
+trunc_result = torch.div(input_tensor, other_tensor, rounding_mode="trunc")
+print("trunc result:", trunc_result)
+expected_trunc = torch.tensor([3, -3, 2], dtype=torch.int64)
+assert torch.equal(trunc_result, expected_trunc)
+print("ok")
+=====PROGRAM-BOUNDARY=====
+import torch
+
+input_tensor = torch.tensor([9, -9, 10], dtype=torch.int32)
+other_tensor = torch.tensor([4, 4, 3], dtype=torch.int32)
+out_tensor = torch.empty(3, dtype=torch.int64)
+result = torch.div(input_tensor, other_tensor, rounding_mode="trunc", out=out_tensor)
+print("trunc out result:", result)
+print("out_tensor:", out_tensor)
+assert result is out_tensor
+expected = torch.tensor([2, -2, 3], dtype=torch.int64)
+assert torch.equal(out_tensor, expected)
+print("dtype:", out_tensor.dtype)
+assert out_tensor.dtype == torch.int64
+
+float_input = torch.tensor([9.0, -9.0, 10.0])
+float_other = torch.tensor([4.0, 4.0, 3.0])
+float_out = torch.empty(3, dtype=torch.float32)
+float_result = torch.div(float_input, float_other, rounding_mode="trunc", out=float_out)
+print("float trunc out:", float_result)
+expected_float = torch.tensor([2.0, -2.0, 3.0])
+assert torch.equal(float_out, expected_float)
+
+print("ok")

@@ -1,0 +1,12 @@
+import torch
+input_tensor = torch.randn(4, 4, dtype=torch.float32, device="cpu")
+result = torch.randn_like(input_tensor, dtype=torch.float16, layout=torch.strided, device="cpu", requires_grad=False, memory_format=torch.preserve_format)
+print("shape:", result.shape)
+print("dtype:", result.dtype)
+print("device:", result.device)
+print("requires_grad:", result.requires_grad)
+print("min:", result.min().item())
+print("max:", result.max().item())
+print("abs_mean:", result.abs().mean().item())
+print("numel:", result.numel())
+print("done")

@@ -1,0 +1,47 @@
+import torch
+import torch.nn.functional as F
+input_data = torch.tensor([[1.0, 2.0, 3.0], [2.0, 3.0, 4.0]], dtype=torch.float32)
+output = F.softmax(input_data, dim=1)
+print("Output:", output)
+print("Row sums:", output.sum(dim=1))
+print("Max:", output.max(dim=1).values)
+print("Argmax:", output.argmax(dim=1))
+print("Shape:", output.shape)
+assert torch.allclose(output.sum(dim=1), torch.tensor([1.0, 1.0]))
+print("Assertion passed")
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.functional as F
+input_data = torch.tensor([[[1.0, 2.0], [3.0, 4.0]], [[5.0, 6.0], [7.0, 8.0]]])
+output = F.softmax(input_data, dim=-1)
+print("Input shape:", input_data.shape)
+print("Output shape:", output.shape)
+print("Output:", output)
+print("Last dim sums:", output.sum(dim=-1))
+expected = torch.ones_like(output.sum(dim=-1))
+print("Sums to 1:", torch.allclose(output.sum(dim=-1), expected))
+print("Element range ok:", bool((output >= 0).all() and (output <= 1).all()))
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.functional as F
+input_data = torch.tensor([[1.0, 2.0, 3.0], [2.0, 3.0, 4.0]], dtype=torch.float64)
+output = F.softmax(input_data, dim=0, dtype=torch.float64)
+print("Input dtype:", input_data.dtype)
+print("Output dtype:", output.dtype)
+print("Output:", output)
+col_sums = output.sum(dim=0)
+print("Column sums:", col_sums)
+print("All close:", torch.allclose(col_sums, torch.ones(3, dtype=torch.float64)))
+print("Shape:", output.shape)
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.functional as F
+input_data = torch.randn(3, 4, requires_grad=True)
+output = F.softmax(input_data, dim=1)
+loss = output.sum()
+loss.backward()
+print("Output shape:", output.shape)
+print("Gradient shape:", input_data.grad.shape)
+print("Gradient sample:", input_data.grad[0, :])
+print("Output row sums:", output.sum(dim=1))
+print("Done")

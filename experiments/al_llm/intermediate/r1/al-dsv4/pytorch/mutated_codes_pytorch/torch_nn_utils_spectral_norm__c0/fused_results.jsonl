@@ -1,0 +1,50 @@
+{"case": 0, "status": "success", "elapsed": 0.643, "detail": ""}
+{"case": 1, "status": "success", "elapsed": 0.658, "detail": ""}
+{"case": 2, "status": "success", "elapsed": 0.654, "detail": ""}
+{"case": 3, "status": "success", "elapsed": 0.643, "detail": ""}
+{"case": 4, "status": "success", "elapsed": 0.669, "detail": ""}
+{"case": 5, "status": "success", "elapsed": 0.617, "detail": ""}
+{"case": 6, "status": "success", "elapsed": 0.826, "detail": ""}
+{"case": 7, "status": "success", "elapsed": 0.649, "detail": ""}
+{"case": 8, "status": "exception", "elapsed": 0.635, "detail": "AttributeError: 'Conv2d' object has no attribute 'parametrizations'"}
+{"case": 9, "status": "exception", "elapsed": 0.613, "detail": "AttributeError: 'Linear' object has no attribute 'parametrizations'"}
+{"case": 10, "status": "exception", "elapsed": 0.667, "detail": "AttributeError: 'ConvTranspose2d' object has no attribute 'parametrizations'"}
+{"case": 11, "status": "success", "elapsed": 0.68, "detail": ""}
+{"case": 12, "status": "success", "elapsed": 0.645, "detail": ""}
+{"case": 13, "status": "success", "elapsed": 0.719, "detail": ""}
+{"case": 14, "status": "success", "elapsed": 0.679, "detail": ""}
+{"case": 15, "status": "success", "elapsed": 0.651, "detail": ""}
+{"case": 16, "status": "success", "elapsed": 0.631, "detail": ""}
+{"case": 17, "status": "success", "elapsed": 0.612, "detail": ""}
+{"case": 18, "status": "success", "elapsed": 0.63, "detail": ""}
+{"case": 19, "status": "success", "elapsed": 0.67, "detail": ""}
+{"case": 20, "status": "success", "elapsed": 0.68, "detail": ""}
+{"case": 21, "status": "success", "elapsed": 0.641, "detail": ""}
+{"case": 22, "status": "success", "elapsed": 0.635, "detail": ""}
+{"case": 23, "status": "success", "elapsed": 0.649, "detail": ""}
+{"case": 24, "status": "success", "elapsed": 0.669, "detail": ""}
+{"case": 0, "status": "success", "elapsed": 0.618, "detail": ""}
+{"case": 1, "status": "success", "elapsed": 0.292, "detail": ""}
+{"case": 2, "status": "success", "elapsed": 0.295, "detail": ""}
+{"case": 3, "status": "success", "elapsed": 0.297, "detail": ""}
+{"case": 4, "status": "success", "elapsed": 0.322, "detail": ""}
+{"case": 5, "status": "success", "elapsed": 0.292, "detail": ""}
+{"case": 6, "status": "success", "elapsed": 0.549, "detail": ""}
+{"case": 7, "status": "success", "elapsed": 0.312, "detail": ""}
+{"case": 8, "status": "exception", "elapsed": 0.329, "detail": "AttributeError: 'Conv2d' object has no attribute 'parametrizations'"}
+{"case": 9, "status": "exception", "elapsed": 0.288, "detail": "AttributeError: 'Linear' object has no attribute 'parametrizations'"}
+{"case": 10, "status": "exception", "elapsed": 0.3, "detail": "AttributeError: 'ConvTranspose2d' object has no attribute 'parametrizations'"}
+{"case": 11, "status": "success", "elapsed": 0.33, "detail": ""}
+{"case": 12, "status": "success", "elapsed": 0.32, "detail": ""}
+{"case": 13, "status": "success", "elapsed": 0.296, "detail": ""}
+{"case": 14, "status": "success", "elapsed": 0.289, "detail": ""}
+{"case": 15, "status": "success", "elapsed": 0.286, "detail": ""}
+{"case": 16, "status": "success", "elapsed": 0.286, "detail": ""}
+{"case": 17, "status": "success", "elapsed": 0.283, "detail": ""}
+{"case": 18, "status": "success", "elapsed": 0.283, "detail": ""}
+{"case": 19, "status": "success", "elapsed": 0.292, "detail": ""}
+{"case": 20, "status": "success", "elapsed": 0.287, "detail": ""}
+{"case": 21, "status": "success", "elapsed": 0.285, "detail": ""}
+{"case": 22, "status": "success", "elapsed": 0.293, "detail": ""}
+{"case": 23, "status": "success", "elapsed": 0.288, "detail": ""}
+{"case": 24, "status": "success", "elapsed": 0.287, "detail": ""}

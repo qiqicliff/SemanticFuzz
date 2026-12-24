@@ -1,0 +1,50 @@
+import torch
+
+input_data = torch.tensor([[1.0, float('nan'), 3.0], [4.0, 5.0, float('nan')]])
+result = torch.nanmean(input_data, dim=1, keepdim=False, dtype=torch.float32)
+expected = torch.tensor([2.0, 4.5])
+assert result.shape == (2,)
+assert torch.allclose(result, expected)
+assert not torch.isnan(result).any()
+assert result.dtype == torch.float32
+assert torch.nanmean(input_data, dim=0).shape == (3,)
+assert torch.nanmean(input_data, dim=1, keepdim=True).shape == (2, 1)
+assert torch.nanmean(input_data, dim=1, keepdim=False).ndim == 1
+assert torch.nanmean(input_data, dim=0, keepdim=False).ndim == 1
+assert torch.nanmean(input_data, dim=1, dtype=torch.float64).dtype == torch.float64
+assert torch.isnan(torch.nanmean(torch.tensor([float('nan')])))
+
+=====PROGRAM-BOUNDARY=====
+
+import torch
+
+values = torch.tensor([[float('nan'), 2.0], [6.0, float('nan')], [4.0, 8.0]])
+result = torch.nanmean(values, dim=0, keepdim=False)
+expected = torch.tensor([5.0, 5.0])
+assert result.shape == (2,)
+assert torch.allclose(result, expected)
+assert torch.nanmean(values, dim=1).shape == (3,)
+assert torch.nanmean(values, dim=1, keepdim=True).shape == (3, 1)
+assert torch.nanmean(values, dim=0, keepdim=True).shape == (1, 2)
+assert torch.nanmean(values, dim=0, dtype=torch.float64).dtype == torch.float64
+assert torch.nanmean(values, dim=0, keepdim=False).ndim == values.ndim - 1
+assert torch.nanmean(values, dim=1, keepdim=False).ndim == values.ndim - 1
+assert torch.nanmean(torch.tensor([1.0, float('nan'), 3.0])).item() == 2.0
+assert torch.isnan(torch.nanmean(torch.tensor([float('nan')])))
+
+=====PROGRAM-BOUNDARY=====
+
+import torch
+
+data = torch.tensor([[[1.0, float('nan')], [3.0, 5.0]], [[float('nan'), 7.0], [9.0, 11.0]]])
+result = torch.nanmean(data, dim=(0, 2), keepdim=False, dtype=torch.float32)
+expected = torch.tensor([4.0, 7.0])
+assert result.shape == (2,)
+assert torch.allclose(result, expected)
+assert torch.nanmean(data, dim=(0, 2), keepdim=True).shape == (1, 2, 1)
+assert torch.nanmean(data, dim=(0, 2), keepdim=False).ndim == data.ndim - 2
+assert torch.nanmean(data, dim=1, keepdim=False).shape == (2, 2)
+assert torch.nanmean(data, dim=2, keepdim=False).shape == (2, 2)
+assert torch.nanmean(data, dim=0, dtype=torch.float64).dtype == torch.float64
+assert torch.nanmean(data, dim=(1, 2)).shape == (2,)
+assert torch.isnan(torch.nanmean(torch.tensor([[float('nan')]]), dim=1)).all()

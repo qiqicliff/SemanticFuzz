@@ -1,0 +1,50 @@
+{"case": 0, "status": "success", "elapsed": 0.674, "detail": ""}
+{"case": 1, "status": "success", "elapsed": 0.637, "detail": ""}
+{"case": 2, "status": "success", "elapsed": 0.85, "detail": ""}
+{"case": 3, "status": "success", "elapsed": 0.691, "detail": ""}
+{"case": 4, "status": "success", "elapsed": 0.683, "detail": ""}
+{"case": 5, "status": "success", "elapsed": 0.671, "detail": ""}
+{"case": 6, "status": "success", "elapsed": 0.673, "detail": ""}
+{"case": 7, "status": "success", "elapsed": 0.857, "detail": ""}
+{"case": 8, "status": "success", "elapsed": 0.68, "detail": ""}
+{"case": 9, "status": "success", "elapsed": 0.628, "detail": ""}
+{"case": 10, "status": "success", "elapsed": 0.831, "detail": ""}
+{"case": 11, "status": "success", "elapsed": 0.832, "detail": ""}
+{"case": 12, "status": "success", "elapsed": 0.833, "detail": ""}
+{"case": 13, "status": "success", "elapsed": 0.654, "detail": ""}
+{"case": 14, "status": "success", "elapsed": 0.631, "detail": ""}
+{"case": 15, "status": "success", "elapsed": 0.67, "detail": ""}
+{"case": 16, "status": "exception", "elapsed": 0.671, "detail": "AttributeError: 'torch.return_types.min' object has no attribute '_fields'"}
+{"case": 17, "status": "success", "elapsed": 0.633, "detail": ""}
+{"case": 18, "status": "success", "elapsed": 0.638, "detail": ""}
+{"case": 19, "status": "success", "elapsed": 0.666, "detail": ""}
+{"case": 20, "status": "success", "elapsed": 0.642, "detail": ""}
+{"case": 21, "status": "exception", "elapsed": 0.668, "detail": "AssertionError: "}
+{"case": 22, "status": "success", "elapsed": 0.82, "detail": ""}
+{"case": 23, "status": "success", "elapsed": 0.639, "detail": ""}
+{"case": 24, "status": "success", "elapsed": 0.674, "detail": ""}
+{"case": 0, "status": "success", "elapsed": 0.591, "detail": ""}
+{"case": 1, "status": "success", "elapsed": 0.34, "detail": ""}
+{"case": 2, "status": "success", "elapsed": 0.517, "detail": ""}
+{"case": 3, "status": "success", "elapsed": 0.283, "detail": ""}
+{"case": 4, "status": "success", "elapsed": 0.285, "detail": ""}
+{"case": 5, "status": "success", "elapsed": 0.282, "detail": ""}
+{"case": 6, "status": "success", "elapsed": 0.284, "detail": ""}
+{"case": 7, "status": "success", "elapsed": 0.288, "detail": ""}
+{"case": 8, "status": "success", "elapsed": 0.287, "detail": ""}
+{"case": 9, "status": "success", "elapsed": 0.403, "detail": ""}
+{"case": 10, "status": "success", "elapsed": 0.289, "detail": ""}
+{"case": 11, "status": "success", "elapsed": 0.288, "detail": ""}
+{"case": 12, "status": "success", "elapsed": 0.287, "detail": ""}
+{"case": 13, "status": "success", "elapsed": 0.289, "detail": ""}
+{"case": 14, "status": "success", "elapsed": 0.287, "detail": ""}
+{"case": 15, "status": "success", "elapsed": 0.287, "detail": ""}
+{"case": 16, "status": "exception", "elapsed": 0.287, "detail": "AttributeError: 'torch.return_types.min' object has no attribute '_fields'"}
+{"case": 17, "status": "success", "elapsed": 0.283, "detail": ""}
+{"case": 18, "status": "success", "elapsed": 0.285, "detail": ""}
+{"case": 19, "status": "success", "elapsed": 0.281, "detail": ""}
+{"case": 20, "status": "success", "elapsed": 0.3, "detail": ""}
+{"case": 21, "status": "exception", "elapsed": 0.283, "detail": "AssertionError: "}
+{"case": 22, "status": "success", "elapsed": 0.3, "detail": ""}
+{"case": 23, "status": "success", "elapsed": 0.287, "detail": ""}
+{"case": 24, "status": "success", "elapsed": 0.29, "detail": ""}

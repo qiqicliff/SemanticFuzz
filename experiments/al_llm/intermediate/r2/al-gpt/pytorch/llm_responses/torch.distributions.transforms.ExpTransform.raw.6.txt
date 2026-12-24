@@ -1,0 +1,47 @@
+import torch
+from torch.distributions.transforms import ExpTransform
+x = torch.tensor([1.0, 2.0, -1.0], dtype=torch.float32)
+transform = ExpTransform(cache_size=1)
+y = transform(x)
+log_det = transform.log_abs_det_jacobian(x, y)
+expected = x
+assert torch.allclose(log_det, expected)
+assert y.shape == x.shape
+assert torch.isfinite(log_det).all()
+print(log_det)
+=====PROGRAM-BOUNDARY=====
+import torch
+from torch.distributions.transforms import ExpTransform
+x = torch.tensor([-3.0, 0.0, 3.0], dtype=torch.float32)
+transform = ExpTransform(cache_size=0)
+y = transform(x)
+log_det = transform.log_abs_det_jacobian(x, y)
+assert torch.allclose(log_det, x)
+assert torch.all(y > 0)
+assert torch.allclose(y, torch.exp(x))
+print(log_det)
+=====PROGRAM-BOUNDARY=====
+import torch
+from torch.distributions.transforms import ExpTransform
+x = torch.tensor([[0.5, 1.5], [-0.5, -1.5]], dtype=torch.float64)
+transform = ExpTransform(cache_size=1)
+y = transform(x)
+log_det = transform.log_abs_det_jacobian(x, y)
+assert log_det.dtype == torch.float64
+assert log_det.shape == x.shape
+assert torch.allclose(log_det, x)
+assert torch.allclose(y, torch.exp(x))
+print(log_det)
+=====PROGRAM-BOUNDARY=====
+import torch
+from torch.distributions.transforms import ExpTransform
+x = torch.linspace(-2.0, 2.0, steps=5)
+transform = ExpTransform(cache_size=1)
+y = transform(x)
+log_det = transform.log_abs_det_jacobian(x, y)
+recovered = transform.inv(y)
+assert torch.allclose(log_det, x)
+assert torch.allclose(recovered, x)
+assert torch.all(y > 0)
+assert torch.isfinite(log_det).all()
+print(log_det)

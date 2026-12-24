@@ -1,0 +1,67 @@
+import torch
+import torch.optim as optim
+model = torch.nn.Linear(2, 1)
+optimizer = optim.SGD(model.parameters(), lr=0.1)
+scheduler = torch.optim.lr_scheduler.ExponentialLR(optimizer, gamma=0.9, verbose=False, last_epoch=-1)
+for epoch in range(5):
+    inputs = torch.randn(4, 2)
+    targets = torch.randn(4, 1)
+    optimizer.zero_grad()
+    loss = torch.nn.functional.mse_loss(model(inputs), targets)
+    loss.backward()
+    optimizer.step()
+    scheduler.step()
+    current_lr = scheduler.get_last_lr()[0]
+    print(epoch, float(current_lr))
+    assert current_lr > 0
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.optim as optim
+model = torch.nn.Sequential(torch.nn.Linear(2, 4), torch.nn.ReLU(), torch.nn.Linear(4, 1))
+optimizer = optim.Adam(model.parameters(), lr=0.02)
+scheduler = optim.lr_scheduler.ExponentialLR(optimizer, gamma=0.8, verbose=False, last_epoch=-1)
+for epoch in range(4):
+    x = torch.randn(8, 2)
+    y = torch.randn(8, 1)
+    optimizer.zero_grad()
+    prediction = model(x)
+    loss = (prediction - y).pow(2).mean()
+    loss.backward()
+    optimizer.step()
+    scheduler.step()
+    rates = scheduler.get_last_lr()
+    print(epoch, rates)
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.optim as optim
+model = torch.nn.Linear(2, 1)
+optimizer = optim.SGD([{"params": [model.weight], "lr": 0.2}, {"params": [model.bias], "lr": 0.05}], momentum=0.9)
+scheduler = optim.lr_scheduler.ExponentialLR(optimizer, gamma=0.95, verbose=False, last_epoch=-1)
+for step in range(3):
+    data = torch.randn(6, 2)
+    target = torch.randn(6, 1)
+    optimizer.zero_grad()
+    loss = torch.nn.functional.l1_loss(model(data), target)
+    loss.backward()
+    optimizer.step()
+    scheduler.step()
+    rates = [group["lr"] for group in optimizer.param_groups]
+    print(step, rates)
+    assert len(rates) == 2
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.optim as optim
+model = torch.nn.Linear(2, 1)
+optimizer = optim.RMSprop(model.parameters(), lr=0.04)
+scheduler = optim.lr_scheduler.ExponentialLR(optimizer, gamma=0.5, verbose=False, last_epoch=-1)
+for epoch in range(3):
+    inputs = torch.ones(5, 2)
+    outputs = model(inputs)
+    loss = outputs.square().mean()
+    optimizer.zero_grad()
+    loss.backward()
+    optimizer.step()
+    scheduler.step()
+    print(epoch, scheduler.get_last_lr())
+    state = scheduler.state_dict()
+    print(state["last_epoch"])

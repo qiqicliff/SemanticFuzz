@@ -1,0 +1,31 @@
+{
+ "lib": "pytorch",
+ "round": 2,
+ "n": 10,
+ "apis": [
+  "torch.ao.quantization.observer.get_observer_state_dict",
+  "torch.autograd.grad_mode.set_multithreading_enabled",
+  "torch.bitwise_not",
+  "torch.fake_quantize_per_channel_affine",
+  "torch.nn.functional.softmax",
+  "torch.nanmean",
+  "torch.distributions.transforms.ExpTransform",
+  "torch.nn.utils.clip_grad_value_",
+  "torch.var",
+  "torch.var_mean"
+ ],
+ "seed": 20261223,
+ "selected_at": "2026-12-23 17:32:13",
+ "strata": {
+  "torch.ao": 1,
+  "torch.autograd": 1,
+  "torch.bitwise_not": 1,
+  "torch.fake_quantize_per_channel_affine": 1,
+  "torch.mps": 1,
+  "torch.nanmean": 1,
+  "torch.nn": 2,
+  "torch.var": 1,
+  "torch.var_mean": 1
+ },
+ "replaced_at": "2026-12-23 21:40:25"
+}

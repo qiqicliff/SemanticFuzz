@@ -1,0 +1,58 @@
+{"case": 0, "status": "success", "elapsed": 1.877, "detail": ""}
+{"case": 1, "status": "success", "elapsed": 1.863, "detail": ""}
+{"case": 2, "status": "exception", "elapsed": 1.605, "detail": "KeyError: \"param 'initial_lr' is not specified in param_groups[0] when resuming an optimizer\""}
+{"case": 3, "status": "success", "elapsed": 1.881, "detail": ""}
+{"case": 4, "status": "success", "elapsed": 1.607, "detail": ""}
+{"case": 5, "status": "exception", "elapsed": 1.597, "detail": "ValueError: Expected 1 lr_lambdas, but got 2"}
+{"case": 6, "status": "success", "elapsed": 1.785, "detail": ""}
+{"case": 7, "status": "success", "elapsed": 1.716, "detail": ""}
+{"case": 8, "status": "success", "elapsed": 1.627, "detail": ""}
+{"case": 9, "status": "success", "elapsed": 1.578, "detail": ""}
+{"case": 10, "status": "success", "elapsed": 1.609, "detail": ""}
+{"case": 11, "status": "success", "elapsed": 1.625, "detail": ""}
+{"case": 12, "status": "exception", "elapsed": 1.615, "detail": "KeyError: \"param 'initial_lr' is not specified in param_groups[0] when resuming an optimizer\""}
+{"case": 13, "status": "success", "elapsed": 1.6, "detail": ""}
+{"case": 14, "status": "success", "elapsed": 1.616, "detail": ""}
+{"case": 15, "status": "exception", "elapsed": 1.625, "detail": "KeyError: \"param 'initial_lr' is not specified in param_groups[0] when resuming an optimizer\""}
+{"case": 16, "status": "success", "elapsed": 1.612, "detail": ""}
+{"case": 17, "status": "success", "elapsed": 2.047, "detail": ""}
+{"case": 18, "status": "success", "elapsed": 1.811, "detail": ""}
+{"case": 19, "status": "success", "elapsed": 1.835, "detail": ""}
+{"case": 20, "status": "exception", "elapsed": 1.604, "detail": "KeyError: \"param 'initial_lr' is not specified in param_groups[0] when resuming an optimizer\""}
+{"case": 21, "status": "success", "elapsed": 1.623, "detail": ""}
+{"case": 22, "status": "success", "elapsed": 1.96, "detail": ""}
+{"case": 23, "status": "success", "elapsed": 1.989, "detail": ""}
+{"case": 24, "status": "success", "elapsed": 1.605, "detail": ""}
+{"case": 25, "status": "exception", "elapsed": 1.6, "detail": "KeyError: \"param 'initial_lr' is not specified in param_groups[0] when resuming an optimizer\""}
+{"case": 26, "status": "success", "elapsed": 1.807, "detail": ""}
+{"case": 27, "status": "exception", "elapsed": 1.754, "detail": "AssertionError: "}
+{"case": 28, "status": "success", "elapsed": 1.598, "detail": ""}
+{"case": 0, "status": "success", "elapsed": 1.878, "detail": ""}
+{"case": 1, "status": "success", "elapsed": 0.291, "detail": ""}
+{"case": 2, "status": "exception", "elapsed": 0.285, "detail": "KeyError: \"param 'initial_lr' is not specified in param_groups[0] when resuming an optimizer\""}
+{"case": 3, "status": "success", "elapsed": 0.288, "detail": ""}
+{"case": 4, "status": "success", "elapsed": 0.285, "detail": ""}
+{"case": 5, "status": "exception", "elapsed": 0.286, "detail": "ValueError: Expected 1 lr_lambdas, but got 2"}
+{"case": 6, "status": "success", "elapsed": 0.292, "detail": ""}
+{"case": 7, "status": "success", "elapsed": 0.293, "detail": ""}
+{"case": 8, "status": "success", "elapsed": 0.291, "detail": ""}
+{"case": 9, "status": "success", "elapsed": 0.289, "detail": ""}
+{"case": 10, "status": "success", "elapsed": 0.291, "detail": ""}
+{"case": 11, "status": "success", "elapsed": 0.29, "detail": ""}
+{"case": 12, "status": "exception", "elapsed": 0.29, "detail": "KeyError: \"param 'initial_lr' is not specified in param_groups[0] when resuming an optimizer\""}
+{"case": 13, "status": "success", "elapsed": 0.286, "detail": ""}
+{"case": 14, "status": "success", "elapsed": 0.286, "detail": ""}
+{"case": 15, "status": "exception", "elapsed": 0.288, "detail": "KeyError: \"param 'initial_lr' is not specified in param_groups[0] when resuming an optimizer\""}
+{"case": 16, "status": "success", "elapsed": 0.286, "detail": ""}
+{"case": 17, "status": "success", "elapsed": 0.284, "detail": ""}
+{"case": 18, "status": "success", "elapsed": 0.282, "detail": ""}
+{"case": 19, "status": "success", "elapsed": 0.29, "detail": ""}
+{"case": 20, "status": "exception", "elapsed": 0.284, "detail": "KeyError: \"param 'initial_lr' is not specified in param_groups[0] when resuming an optimizer\""}
+{"case": 21, "status": "success", "elapsed": 0.284, "detail": ""}
+{"case": 22, "status": "success", "elapsed": 0.288, "detail": ""}
+{"case": 23, "status": "success", "elapsed": 0.283, "detail": ""}
+{"case": 24, "status": "success", "elapsed": 0.281, "detail": ""}
+{"case": 25, "status": "exception", "elapsed": 0.286, "detail": "KeyError: \"param 'initial_lr' is not specified in param_groups[0] when resuming an optimizer\""}
+{"case": 26, "status": "success", "elapsed": 0.288, "detail": ""}
+{"case": 27, "status": "exception", "elapsed": 0.284, "detail": "AssertionError: "}
+{"case": 28, "status": "success", "elapsed": 0.284, "detail": ""}

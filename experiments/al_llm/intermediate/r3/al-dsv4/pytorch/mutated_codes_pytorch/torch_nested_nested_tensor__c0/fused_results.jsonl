@@ -1,0 +1,44 @@
+{"case": 0, "status": "success", "elapsed": 1.613, "detail": ""}
+{"case": 1, "status": "success", "elapsed": 1.645, "detail": ""}
+{"case": 2, "status": "exception", "elapsed": 4.367, "detail": "RuntimeError: CUDA error: no CUDA-capable device is detected\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consi"}
+{"case": 3, "status": "success", "elapsed": 1.651, "detail": ""}
+{"case": 4, "status": "success", "elapsed": 1.619, "detail": ""}
+{"case": 5, "status": "exception", "elapsed": 1.61, "detail": "NotImplementedError: aten.sum.default"}
+{"case": 6, "status": "exception", "elapsed": 0.631, "detail": "RuntimeError: Internal error: NestedTensorImpl doesn't support sizes. Please file an issue."}
+{"case": 7, "status": "success", "elapsed": 1.707, "detail": ""}
+{"case": 8, "status": "exception", "elapsed": 1.61, "detail": "NotImplementedError: aten.to_padded_tensor.default"}
+{"case": 9, "status": "exception", "elapsed": 0.641, "detail": "RuntimeError: Internal error: NestedTensorImpl doesn't support sizes. Please file an issue."}
+{"case": 10, "status": "exception", "elapsed": 1.634, "detail": "NotImplementedError: aten.to_padded_tensor.default"}
+{"case": 11, "status": "exception", "elapsed": 1.96, "detail": "RuntimeError: CUDA error: no CUDA-capable device is detected\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consi"}
+{"case": 12, "status": "exception", "elapsed": 1.634, "detail": "NotImplementedError: aten.to_padded_tensor.default"}
+{"case": 13, "status": "success", "elapsed": 1.612, "detail": ""}
+{"case": 14, "status": "success", "elapsed": 0.708, "detail": ""}
+{"case": 15, "status": "exception", "elapsed": 0.629, "detail": "RuntimeError: Internal error: NestedTensorImpl doesn't support sizes. Please file an issue."}
+{"case": 16, "status": "success", "elapsed": 1.639, "detail": ""}
+{"case": 17, "status": "success", "elapsed": 0.629, "detail": ""}
+{"case": 18, "status": "exception", "elapsed": 1.163, "detail": "RuntimeError: Cannot represent given tensor list as a nested tensor with the jagged layout. Note that the jagged layout only represents shapes of the form (B, *, D_0, D_1, ..., D_N), with only * allow"}
+{"case": 19, "status": "exception", "elapsed": 1.609, "detail": "NotImplementedError: aten.to_padded_tensor.default"}
+{"case": 20, "status": "success", "elapsed": 1.59, "detail": ""}
+{"case": 21, "status": "success", "elapsed": 1.591, "detail": ""}
+{"case": 0, "status": "success", "elapsed": 1.564, "detail": ""}
+{"case": 1, "status": "success", "elapsed": 0.287, "detail": ""}
+{"case": 2, "status": "success", "elapsed": 1.111, "detail": ""}
+{"case": 3, "status": "success", "elapsed": 0.283, "detail": ""}
+{"case": 4, "status": "success", "elapsed": 0.283, "detail": ""}
+{"case": 5, "status": "exception", "elapsed": 0.287, "detail": "NotImplementedError: aten.sum.default"}
+{"case": 6, "status": "exception", "elapsed": 0.288, "detail": "RuntimeError: Internal error: NestedTensorImpl doesn't support sizes. Please file an issue."}
+{"case": 7, "status": "success", "elapsed": 0.287, "detail": ""}
+{"case": 8, "status": "exception", "elapsed": 0.29, "detail": "NotImplementedError: aten.to_padded_tensor.default"}
+{"case": 9, "status": "exception", "elapsed": 0.291, "detail": "RuntimeError: Internal error: NestedTensorImpl doesn't support sizes. Please file an issue."}
+{"case": 10, "status": "exception", "elapsed": 0.286, "detail": "NotImplementedError: aten.to_padded_tensor.default"}
+{"case": 11, "status": "exception", "elapsed": 0.282, "detail": "NotImplementedError: aten.to_padded_tensor.default"}
+{"case": 12, "status": "exception", "elapsed": 0.281, "detail": "NotImplementedError: aten.to_padded_tensor.default"}
+{"case": 13, "status": "success", "elapsed": 0.283, "detail": ""}
+{"case": 14, "status": "success", "elapsed": 0.283, "detail": ""}
+{"case": 15, "status": "exception", "elapsed": 0.279, "detail": "RuntimeError: Internal error: NestedTensorImpl doesn't support sizes. Please file an issue."}
+{"case": 16, "status": "success", "elapsed": 0.285, "detail": ""}
+{"case": 17, "status": "success", "elapsed": 0.282, "detail": ""}
+{"case": 18, "status": "exception", "elapsed": 0.28, "detail": "RuntimeError: Cannot represent given tensor list as a nested tensor with the jagged layout. Note that the jagged layout only represents shapes of the form (B, *, D_0, D_1, ..., D_N), with only * allow"}
+{"case": 19, "status": "exception", "elapsed": 0.289, "detail": "NotImplementedError: aten.to_padded_tensor.default"}
+{"case": 20, "status": "success", "elapsed": 0.323, "detail": ""}
+{"case": 21, "status": "success", "elapsed": 0.279, "detail": ""}

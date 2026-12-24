@@ -1,0 +1,84 @@
+import torch
+input_data = torch.tensor([
+    [1.0, float("nan"), 3.0],
+    [4.0, 5.0, float("nan")]
+])
+result = torch.nanmean(
+    input_data,
+    dim=1,
+    keepdim=False,
+    dtype=torch.float32
+)
+expected = torch.tensor([2.0, 4.5], dtype=torch.float32)
+print("input:", input_data)
+print("result:", result)
+print("expected:", expected)
+print("shape:", result.shape)
+print("dtype:", result.dtype)
+print("matches:", torch.allclose(result, expected))
+print("finite:", torch.isfinite(result))
+=====PROGRAM-BOUNDARY=====
+import torch
+input_data = torch.tensor([
+    [2.0, 4.0, 6.0],
+    [1.5, 3.5, 5.5]
+])
+nanmean_result = torch.nanmean(
+    input_data,
+    dim=0,
+    keepdim=True
+)
+mean_result = torch.mean(
+    input_data,
+    dim=0,
+    keepdim=True
+)
+print("nanmean:", nanmean_result)
+print("mean:", mean_result)
+print("same:", torch.equal(nanmean_result, mean_result))
+print("shape:", nanmean_result.shape)
+print("dtype:", nanmean_result.dtype)
+=====PROGRAM-BOUNDARY=====
+import torch
+input_data = torch.tensor([
+    [float("nan"), 2.0, float("nan")],
+    [4.0, float("nan"), 8.0]
+])
+result = torch.nanmean(
+    input_data,
+    dim=0,
+    keepdim=True,
+    dtype=torch.float64
+)
+expected = torch.tensor([[4.0, 2.0, 8.0]], dtype=torch.float64)
+print("input:", input_data)
+print("result:", result)
+print("expected:", expected)
+print("shape:", result.shape)
+print("dtype:", result.dtype)
+print("matches:", torch.allclose(result, expected, equal_nan=True))
+print("nan mask:", torch.isnan(result))
+print("requires_grad:", result.requires_grad)
+=====PROGRAM-BOUNDARY=====
+import torch
+input_data = torch.tensor([
+    [1.0, float("nan"), 5.0],
+    [float("nan"), 9.0, 13.0]
+])
+out = torch.empty((2, 1), dtype=torch.float32)
+result = torch.nanmean(
+    input_data,
+    dim=1,
+    keepdim=True,
+    dtype=torch.float32,
+    out=out
+)
+expected = torch.tensor([[3.0], [11.0]], dtype=torch.float32)
+print("result:", result)
+print("out:", out)
+print("same_object:", result.data_ptr() == out.data_ptr())
+print("expected:", expected)
+print("matches:", torch.allclose(result, expected))
+print("shape:", result.shape)
+print("dtype:", result.dtype)
+print("out_matches:", torch.allclose(out, expected))

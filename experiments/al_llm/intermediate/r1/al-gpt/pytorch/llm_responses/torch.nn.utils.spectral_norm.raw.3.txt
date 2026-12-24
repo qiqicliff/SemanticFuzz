@@ -1,0 +1,81 @@
+import torch
+import torch.nn as nn
+from torch.nn.utils import spectral_norm
+torch.manual_seed(0)
+module = nn.Conv2d(4, 8, 3, padding=1)
+spectral_norm(module, n_power_iterations=1, eps=1e-12, dim=0, name="weight")
+x = torch.randn(3, 4, 5, 6)
+y = module(x)
+assert y.shape == (3, 8, 5, 6)
+assert torch.isfinite(y).all()
+assert hasattr(module, "weight_orig")
+assert hasattr(module, "weight_u")
+assert hasattr(module, "weight_v")
+before = module.weight.detach().clone()
+module(x)
+after = module.weight.detach()
+assert after.shape == before.shape
+assert torch.isfinite(after).all()
+assert len(module._forward_pre_hooks) == 1
+print("Conv2d spectral_norm test passed")
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn as nn
+from torch.nn.utils import spectral_norm
+torch.manual_seed(1)
+module = nn.Linear(12, 7, bias=False)
+spectral_norm(module, n_power_iterations=3, eps=1e-10, dim=1, name="weight")
+x = torch.randn(5, 12)
+y = module(x)
+assert y.shape == (5, 7)
+assert torch.isfinite(y).all()
+assert module.weight_orig.shape == (7, 12)
+assert module.weight_u.shape == (12,)
+assert module.weight_v.shape == (7,)
+first_weight = module.weight.detach().clone()
+y_again = module(x)
+second_weight = module.weight.detach()
+assert y_again.shape == y.shape
+assert first_weight.shape == second_weight.shape
+assert torch.isfinite(second_weight).all()
+print("Linear spectral_norm test passed")
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+from torch.nn.utils import spectral_norm
+class CustomConv1d(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.kernel = nn.Parameter(torch.randn(6, 3, 3))
+        self.bias = nn.Parameter(torch.zeros(6))
+    def forward(self, x):
+        return F.conv1d(x, self.kernel, self.bias, padding=1)
+torch.manual_seed(2)
+module = CustomConv1d()
+spectral_norm(module, n_power_iterations=2, eps=1e-9, dim=0, name="kernel")
+x = torch.randn(2, 3, 9)
+y = module(x)
+assert y.shape == (2, 6, 9)
+assert torch.isfinite(y).all()
+assert module.kernel_orig.shape == (6, 3, 3)
+assert len(module._forward_pre_hooks) == 1
+print("Custom Conv1d spectral_norm test passed")
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn as nn
+from torch.nn.utils import spectral_norm
+torch.manual_seed(3)
+module = nn.Embedding(20, 8)
+spectral_norm(module, n_power_iterations=2, eps=1e-8, dim=0, name="weight")
+indices = torch.tensor([[1, 4, 7], [2, 5, 9]])
+output = module(indices)
+assert output.shape == (2, 3, 8)
+assert torch.isfinite(output).all()
+assert hasattr(module, "weight_orig")
+assert module.weight_orig.shape == (20, 8)
+second_output = module(indices)
+assert second_output.shape == output.shape
+assert torch.isfinite(second_output).all()
+assert len(module._forward_pre_hooks) == 1
+print("Embedding spectral_norm test passed")

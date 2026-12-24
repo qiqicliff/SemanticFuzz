@@ -1,0 +1,95 @@
+import torch
+
+def test_basic():
+    x = torch.tensor([1.0, 2.0, 3.0])
+    y = torch.tensor([2.0, 3.0, 4.0])
+    result = torch.logaddexp(x, y)
+    expected = torch.log(torch.exp(x) + torch.exp(y))
+    assert torch.allclose(result, expected)
+    print("basic ok")
+
+def test_broadcast():
+    x = torch.tensor([[1.0], [2.0]])
+    y = torch.tensor([1.0, 2.0, 3.0])
+    result = torch.logaddexp(x, y)
+    expected = torch.log(torch.exp(x) + torch.exp(y))
+    assert result.shape == (2, 3)
+    assert torch.allclose(result, expected)
+    print("broadcast ok")
+
+test_basic()
+test_broadcast()
+print("done")
+print("all tests passed")
+=====PROGRAM-BOUNDARY=====
+import torch
+
+def test_out():
+    x = torch.tensor([100.0, 200.0, 300.0])
+    y = torch.tensor([100.0, 200.0, 300.0])
+    out = torch.empty(3)
+    result = torch.logaddexp(x, y, out=out)
+    assert result is out
+    expected = x + torch.log(torch.tensor(2.0))
+    assert torch.allclose(out, expected)
+    print("out ok")
+
+def test_large_values():
+    a = torch.tensor([1000.0, -1000.0])
+    b = torch.tensor([1000.0, -1000.0])
+    r = torch.logaddexp(a, b)
+    assert torch.allclose(r, torch.tensor([1000.0 + torch.log(torch.tensor(2.0)), -1000.0 + torch.log(torch.tensor(2.0))]))
+    print("large ok")
+
+test_out()
+test_large_values()
+print("out and large tests passed")
+print("done")
+=====PROGRAM-BOUNDARY=====
+import torch
+
+def test_float32():
+    x = torch.tensor([0.0, -1.0, -2.0], dtype=torch.float32)
+    y = torch.tensor([0.0, 1.0, 2.0], dtype=torch.float32)
+    result = torch.logaddexp(x, y)
+    expected = torch.log(torch.exp(x) + torch.exp(y))
+    assert torch.allclose(result, expected)
+    assert result.dtype == torch.float32
+    print("float32 ok")
+
+def test_float64():
+    x = torch.tensor([0.5, 1.5], dtype=torch.float64)
+    y = torch.tensor([2.5, 0.5], dtype=torch.float64)
+    result = torch.logaddexp(x, y)
+    expected = torch.log(torch.exp(x) + torch.exp(y))
+    assert torch.allclose(result, expected)
+    assert result.dtype == torch.float64
+    print("float64 ok")
+
+test_float32()
+test_float64()
+print("dtype tests passed")
+=====PROGRAM-BOUNDARY=====
+import torch
+
+def test_inf():
+    x = torch.tensor([float("-inf"), 0.0, float("inf")])
+    y = torch.tensor([0.0, 0.0, 1.0])
+    result = torch.logaddexp(x, y)
+    expected = torch.tensor([0.0, torch.log(torch.tensor(2.0)), float("inf")])
+    assert torch.allclose(result, expected)
+    print("inf ok")
+
+def test_2d():
+    x = torch.tensor([[1.0, 2.0], [3.0, 4.0]])
+    y = torch.tensor([[4.0, 3.0], [2.0, 1.0]])
+    out = torch.empty(2, 2)
+    result = torch.logaddexp(x, y, out=out)
+    expected = torch.log(torch.exp(x) + torch.exp(y))
+    assert torch.allclose(out, expected)
+    assert result is out
+    print("2d ok")
+
+test_inf()
+test_2d()
+print("edge tests passed")

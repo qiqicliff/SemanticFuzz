@@ -1,0 +1,21 @@
+import torch
+
+L = torch.tensor([[1.0, 0.0], [2.0, 3.0]], dtype=torch.float32)
+A = L @ L.T
+out = torch.empty(2, 2, dtype=torch.float32)
+result = torch.cholesky_inverse(L, out=out)
+expected = torch.linalg.inv(A)
+print("L:")
+print(L)
+print("A:")
+print(A)
+print("result:")
+print(result)
+print("out:")
+print(out)
+print("expected:")
+print(expected)
+assert result.data_ptr() == out.data_ptr()
+assert result.shape == (2, 2)
+assert torch.allclose(out, expected, atol=1e-5)
+print("out test passed")

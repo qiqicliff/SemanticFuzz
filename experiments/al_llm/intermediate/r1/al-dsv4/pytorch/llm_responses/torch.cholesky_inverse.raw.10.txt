@@ -1,0 +1,87 @@
+import torch
+
+L = torch.tensor([[2.0, 0.0], [1.0, 2.0]], dtype=torch.float32)
+A = L @ L.T
+result = torch.cholesky_inverse(L)
+expected = torch.linalg.inv(A)
+print("L:")
+print(L)
+print("A:")
+print(A)
+print("result:")
+print(result)
+print("expected:")
+print(expected)
+assert result.shape == (2, 2)
+assert result.dtype == torch.float32
+det = torch.det(A)
+print("det:")
+print(det)
+assert torch.allclose(result, expected, atol=1e-5)
+print("test passed")
+=====PROGRAM-BOUNDARY=====
+import torch
+
+L = torch.tensor([[3.0, 0.0, 0.0], [1.0, 2.0, 0.0], [0.5, -1.0, 2.0]], dtype=torch.float64)
+U = L.T
+A = U.T @ U
+result = torch.cholesky_inverse(U, upper=True)
+expected = torch.linalg.inv(A)
+print("U:")
+print(U)
+print("A:")
+print(A)
+print("result:")
+print(result)
+print("expected:")
+print(expected)
+print("dtype:", result.dtype)
+print("shape:", result.shape)
+assert result.shape == (3, 3)
+assert result.dtype == torch.float64
+assert torch.allclose(result, expected, atol=1e-8)
+print("upper test passed")
+=====PROGRAM-BOUNDARY=====
+import torch
+
+L = torch.tensor([[1.0, 0.0], [2.0, 3.0]], dtype=torch.float32)
+A = L @ L.T
+out = torch.empty(2, 2, dtype=torch.float32)
+result = torch.cholesky_inverse(L, out=out)
+expected = torch.linalg.inv(A)
+print("L:")
+print(L)
+print("A:")
+print(A)
+print("result:")
+print(result)
+print("out:")
+print(out)
+print("expected:")
+print(expected)
+assert result.data_ptr() == out.data_ptr()
+assert result.shape == (2, 2)
+assert torch.allclose(out, expected, atol=1e-5)
+print("out test passed")
+=====PROGRAM-BOUNDARY=====
+import torch
+
+L1 = torch.tensor([[2.0, 0.0], [1.0, 2.0]], dtype=torch.float32)
+L2 = torch.tensor([[1.0, 0.0], [0.5, 1.5]], dtype=torch.float32)
+L = torch.stack([L1, L2])
+A = L @ L.transpose(-2, -1)
+result = torch.cholesky_inverse(L)
+expected = torch.linalg.inv(A)
+print("L:")
+print(L)
+print("A:")
+print(A)
+print("result:")
+print(result)
+print("expected:")
+print(expected)
+assert result.shape == (2, 2, 2)
+assert result.dtype == torch.float32
+assert result.device == L.device
+assert torch.allclose(result, expected, atol=1e-5)
+print("batch test passed")

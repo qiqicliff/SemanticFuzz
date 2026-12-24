@@ -1,0 +1,12 @@
+import torch
+input_tensor = torch.randn(4, 4, dtype=torch.float32, device="cpu")
+result = torch.randn_like(input_tensor, dtype=torch.float32, layout=torch.strided, device="cpu", requires_grad=True)
+loss = result.sum()
+loss.backward()
+print(result.grad is not None)
+print(result.grad.shape)
+print(torch.all(result.grad == 1).item())
+print(result.requires_grad)
+print(result.is_leaf)
+print(loss.item())
+print(result.dtype)

@@ -1,0 +1,34 @@
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/al-gpt/pytorch/mutated_codes_pytorch/torch_div__c0/torch_div_11.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/al-gpt/pytorch/mutated_codes_pytorch/torch_div__c0/torch_div_19.py{RuntimeError: The size of tensor a (2) must match the size of tensor b (3) at non-singleton dimension 1}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/al-gpt/pytorch/mutated_codes_pytorch/torch_div__c0/torch_div_37.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/al-gpt/pytorch/mutated_codes_pytorch/torch_div__c0/torch_div_7.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/al-gpt/pytorch/mutated_codes_pytorch/torch_fx_symbolic_trace__c0/torch_fx_symbolic_trace_1.py{AssertionError: scale has been specialized to have value 2 but got another value}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/al-gpt/pytorch/mutated_codes_pytorch/torch_fx_symbolic_trace__c0/torch_fx_symbolic_trace_10.py{AssertionError: training has been specialized to have value False but got another value}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/al-gpt/pytorch/mutated_codes_pytorch/torch_fx_symbolic_trace__c0/torch_fx_symbolic_trace_13.py{AssertionError: scale has been specialized to have value 2.0 but got another value}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/al-gpt/pytorch/mutated_codes_pytorch/torch_fx_symbolic_trace__c0/torch_fx_symbolic_trace_15.py{AssertionError: training has been specialized to have value False but got another value}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/al-gpt/pytorch/mutated_codes_pytorch/torch_fx_symbolic_trace__c0/torch_fx_symbolic_trace_16.py{AssertionError: scale has been specialized to have value 2.0 but got another value}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/al-gpt/pytorch/mutated_codes_pytorch/torch_fx_symbolic_trace__c0/torch_fx_symbolic_trace_17.py{AssertionError: bias has been specialized to have value 1.5 but got another value}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/al-gpt/pytorch/mutated_codes_pytorch/torch_fx_symbolic_trace__c0/torch_fx_symbolic_trace_18.py{AssertionError: factor has been specialized to have value 3.0 but got another value}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/al-gpt/pytorch/mutated_codes_pytorch/torch_fx_symbolic_trace__c0/torch_fx_symbolic_trace_19.py{AssertionError: shift has been specialized to have value 4.0 but got another value}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/al-gpt/pytorch/mutated_codes_pytorch/torch_fx_symbolic_trace__c0/torch_fx_symbolic_trace_2.py{AssertionError: bias has been specialized to have value 3 but got another value}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/al-gpt/pytorch/mutated_codes_pytorch/torch_logaddexp__c0/torch_logaddexp_0.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/al-gpt/pytorch/mutated_codes_pytorch/torch_logaddexp__c0/torch_logaddexp_16.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/al-gpt/pytorch/mutated_codes_pytorch/torch_logaddexp__c0/torch_logaddexp_19.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/al-gpt/pytorch/mutated_codes_pytorch/torch_logaddexp__c0/torch_logaddexp_22.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/al-gpt/pytorch/mutated_codes_pytorch/torch_logaddexp__c0/torch_logaddexp_25.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/al-gpt/pytorch/mutated_codes_pytorch/torch_logaddexp__c0/torch_logaddexp_27.py{RuntimeError: logaddexp(): functions with out=... arguments don't support automatic differentiation, but one of the arguments requires grad.}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/al-gpt/pytorch/mutated_codes_pytorch/torch_logaddexp__c0/torch_logaddexp_29.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/al-gpt/pytorch/mutated_codes_pytorch/torch_logaddexp__c0/torch_logaddexp_6.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/al-gpt/pytorch/mutated_codes_pytorch/torch_logaddexp__c0/torch_logaddexp_9.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/al-gpt/pytorch/mutated_codes_pytorch/torch_neg__c0/torch_neg_18.py{RuntimeError: Negation, the `-` operator, on a bool tensor is not supported. If you are trying to invert a mask, use the `~` or `logical_not()` operator instead.}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/al-gpt/pytorch/mutated_codes_pytorch/torch_nn_functional_tanhshrink__c0/torch_nn_functional_tanhshrink_18.py{ValueError: step must be greater than zero}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/al-gpt/pytorch/mutated_codes_pytorch/torch_nn_functional_tanhshrink__c0/torch_nn_functional_tanhshrink_21.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/al-gpt/pytorch/mutated_codes_pytorch/torch_optim_lr_scheduler_LambdaLR__c0/torch_optim_lr_scheduler_LambdaLR_19.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/al-gpt/pytorch/mutated_codes_pytorch/torch_optim_lr_scheduler_LambdaLR__c0/torch_optim_lr_scheduler_LambdaLR_9.py{ValueError: Expected 1 lr_lambdas, but got 2}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/al-gpt/pytorch/mutated_codes_pytorch/torch_randn_like__c0/torch_randn_like_6.py{RuntimeError: required rank 4 tensor to use channels_last format}
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/al-gpt/pytorch/mutated_codes_pytorch/torch_randn_like__c0/torch_randn_like_7.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/al-gpt/pytorch/mutated_codes_pytorch/torch_special_i0e__c0/torch_special_i0e_11.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/al-gpt/pytorch/mutated_codes_pytorch/torch_special_i0e__c0/torch_special_i0e_12.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/al-gpt/pytorch/mutated_codes_pytorch/torch_special_i0e__c0/torch_special_i0e_17.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/al-gpt/pytorch/mutated_codes_pytorch/torch_special_i0e__c0/torch_special_i0e_19.py{AssertionError: }
+/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/al-gpt/pytorch/mutated_codes_pytorch/torch_special_i0e__c0/torch_special_i0e_3.py{AssertionError: }

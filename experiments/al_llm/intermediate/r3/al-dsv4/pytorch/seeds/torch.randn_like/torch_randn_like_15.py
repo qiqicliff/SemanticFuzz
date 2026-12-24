@@ -1,0 +1,11 @@
+import torch
+input_tensor = torch.randn(2, 2, dtype=torch.float32, device="cpu")
+result = torch.randn_like(input_tensor, dtype=torch.float32, layout=torch.strided, device="cpu", requires_grad=False, memory_format=torch.preserve_format)
+print(result.shape)
+print(result.dtype)
+print(result.layout)
+print(result.device)
+print(result.requires_grad)
+print(result.size(0))
+print(result.size(1))
+print(torch.all(torch.isfinite(result)).item())

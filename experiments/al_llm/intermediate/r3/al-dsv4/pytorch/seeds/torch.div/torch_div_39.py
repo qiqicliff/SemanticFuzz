@@ -1,0 +1,23 @@
+import torch
+
+input_tensor = torch.tensor([-5.0, 7.0, 9.0])
+other_tensor = torch.tensor([2.0, -3.0, 4.0])
+out_tensor = torch.empty_like(input_tensor)
+result = torch.div(input_tensor, other_tensor, rounding_mode='floor', out=out_tensor)
+print("Input:", input_tensor)
+print("Other:", other_tensor)
+print("Input dtype:", input_tensor.dtype)
+print("Out dtype:", out_tensor.dtype)
+print("Out tensor:", out_tensor)
+print("Result:", result)
+print("Same object:", result is out_tensor)
+manual = torch.floor(input_tensor / other_tensor)
+print("Manual floor:", manual)
+floor_expected = torch.tensor([-3.0, -3.0, 2.0])
+print("Floor expected:", floor_expected)
+print("Result matches manual:", torch.equal(result, manual))
+print("Result matches expected:", torch.allclose(result, floor_expected))
+assert torch.equal(result, manual)
+assert torch.allclose(result, floor_expected)
+assert result is out_tensor
+print("Floor rounding test passed.")

@@ -1,0 +1,21 @@
+import torch
+
+U = torch.tensor([[2.0, 1.0], [0.0, 2.0]], dtype=torch.float64)
+A = U.T @ U
+inv_A = torch.inverse(A)
+out = torch.empty_like(inv_A)
+result = torch.cholesky_inverse(U, upper=True, out=out)
+print("U:")
+print(U)
+print("A = U^T U:")
+print(A)
+print("inverse via cholesky_inverse upper=True:")
+print(result)
+print("inverse via torch.inverse:")
+print(inv_A)
+print("match:", torch.allclose(result, inv_A))
+assert torch.allclose(result, inv_A)
+print("assertion passed")
+print("result is symmetric")
+print("out is result:", out is result)
+print("done")

@@ -1,0 +1,115 @@
+{"kind": "note", "ts": 1798033252.155, "msg": "sf driver start", "method": "sf", "mode": "full", "lib": "pytorch"}
+{"kind": "note", "ts": 1798033253.333, "msg": "sf_worker start mode=full", "pid": 3439180, "planned": 10}
+{"kind": "token", "ts": 1798033255.204, "endpoint": "qwen_80b", "step": "", "api": "", "prompt": 9, "completion": 8, "seconds": 1.871, "failed": false}
+{"kind": "stage", "ts": 1798033255.251, "stage": "help", "status": "start"}
+{"kind": "stage", "ts": 1798033258.165, "records": 10, "seconds": 2.9, "status": "done", "stage": "help"}
+{"kind": "runtime", "ts": 1798033258.165, "stage": "help", "api": "", "seconds": 2.9}
+{"kind": "stage", "ts": 1798033258.334, "stage": "extract", "status": "start"}
+{"kind": "token", "ts": 1798033263.59, "endpoint": "qwen_80b", "step": "step2_extract", "api": "", "prompt": 2302, "completion": 185, "seconds": 5.197, "failed": false}
+{"kind": "token", "ts": 1798033266.37, "endpoint": "qwen_80b", "step": "step2_extract", "api": "", "prompt": 2391, "completion": 340, "seconds": 7.985, "failed": false}
+{"kind": "token", "ts": 1798033266.863, "endpoint": "qwen_80b", "step": "step2_extract", "api": "", "prompt": 2774, "completion": 350, "seconds": 8.474, "failed": false}
+{"kind": "token", "ts": 1798033267.407, "endpoint": "qwen_80b", "step": "step2_extract", "api": "", "prompt": 2451, "completion": 371, "seconds": 9.02, "failed": false}
+{"kind": "token", "ts": 1798033268.612, "endpoint": "qwen_80b", "step": "step2_extract", "api": "", "prompt": 2690, "completion": 247, "seconds": 5.021, "failed": false}
+{"kind": "token", "ts": 1798033273.723, "endpoint": "qwen_80b", "step": "step2_extract", "api": "", "prompt": 2530, "completion": 473, "seconds": 7.351, "failed": false}
+{"kind": "token", "ts": 1798033275.524, "endpoint": "qwen_80b", "step": "step2_extract", "api": "", "prompt": 2854, "completion": 978, "seconds": 17.133, "failed": false}
+{"kind": "token", "ts": 1798033275.82, "endpoint": "qwen_80b", "step": "step2_extract", "api": "", "prompt": 2806, "completion": 1005, "seconds": 17.426, "failed": false}
+{"kind": "token", "ts": 1798033280.204, "endpoint": "qwen_80b", "step": "step2_extract", "api": "", "prompt": 3005, "completion": 1062, "seconds": 12.795, "failed": false}
+{"kind": "token", "ts": 1798033282.445, "endpoint": "qwen_80b", "step": "step2_extract", "api": "", "prompt": 2940, "completion": 1240, "seconds": 15.58, "failed": false}
+{"kind": "stage", "ts": 1798033282.758, "records": 10, "seconds": 24.4, "status": "done", "stage": "extract"}
+{"kind": "runtime", "ts": 1798033282.758, "stage": "extract", "api": "", "seconds": 24.4}
+{"kind": "stage", "ts": 1798033283.021, "stage": "decompose", "status": "start"}
+{"kind": "token", "ts": 1798033284.445, "endpoint": "qwen_80b", "step": "step3_decompose", "api": "", "prompt": 1318, "completion": 49, "seconds": 1.351, "failed": false}
+{"kind": "token", "ts": 1798033284.463, "endpoint": "qwen_80b", "step": "step3_decompose", "api": "", "prompt": 1492, "completion": 50, "seconds": 1.366, "failed": false}
+{"kind": "token", "ts": 1798033284.464, "endpoint": "qwen_80b", "step": "step3_decompose", "api": "", "prompt": 1380, "completion": 49, "seconds": 1.365, "failed": false}
+{"kind": "token", "ts": 1798033284.487, "endpoint": "qwen_80b", "step": "step3_decompose", "api": "", "prompt": 1479, "completion": 56, "seconds": 1.392, "failed": false}
+{"kind": "token", "ts": 1798033285.601, "endpoint": "qwen_80b", "step": "step3_decompose", "api": "", "prompt": 1509, "completion": 64, "seconds": 2.502, "failed": false}
+{"kind": "token", "ts": 1798033285.689, "endpoint": "qwen_80b", "step": "step3_decompose", "api": "", "prompt": 1616, "completion": 71, "seconds": 2.588, "failed": false}
+{"kind": "token", "ts": 1798033286.719, "endpoint": "qwen_80b", "step": "step3_decompose", "api": "", "prompt": 2169, "completion": 84, "seconds": 2.254, "failed": false}
+{"kind": "token", "ts": 1798033286.739, "endpoint": "qwen_80b", "step": "step3_decompose", "api": "", "prompt": 2217, "completion": 84, "seconds": 2.272, "failed": false}
+{"kind": "token", "ts": 1798033286.758, "endpoint": "qwen_80b", "step": "step3_decompose", "api": "", "prompt": 2395, "completion": 84, "seconds": 2.27, "failed": false}
+{"kind": "token", "ts": 1798033286.777, "endpoint": "qwen_80b", "step": "step3_decompose", "api": "", "prompt": 2127, "completion": 93, "seconds": 2.331, "failed": false}
+{"kind": "stage", "ts": 1798033287.047, "records": 10, "seconds": 4.0, "status": "done", "stage": "decompose"}
+{"kind": "runtime", "ts": 1798033287.047, "stage": "decompose", "api": "", "seconds": 4.0}
+{"kind": "stage", "ts": 1798033287.234, "stage": "combos", "status": "start"}
+{"kind": "stage", "ts": 1798033287.89, "apis": 10, "full_sum": 37, "valid_sum": 37, "full_dist": {"min": 1, "p25": 2, "median": 3, "p75": 4, "max": 12}, "valid_dist": {"min": 1, "p25": 2, "median": 3, "p75": 4, "max": 12}, "mean_full": 3.7, "mean_valid": 3.7, "seconds": 0.7, "status": "done", "stage": "combos"}
+{"kind": "runtime", "ts": 1798033287.89, "stage": "combos", "api": "", "seconds": 0.7}
+{"kind": "stage", "ts": 1798033288.007, "stage": "partition", "status": "start"}
+{"kind": "token", "ts": 1798033289.15, "endpoint": "qwen_80b", "step": "init_code", "api": "", "prompt": 372, "completion": 36, "seconds": 1.086, "failed": false}
+{"kind": "token", "ts": 1798033289.446, "endpoint": "qwen_80b", "step": "init_code", "api": "", "prompt": 353, "completion": 52, "seconds": 1.382, "failed": false}
+{"kind": "token", "ts": 1798033289.469, "endpoint": "qwen_80b", "step": "init_code", "api": "", "prompt": 369, "completion": 54, "seconds": 1.407, "failed": false}
+{"kind": "token", "ts": 1798033289.746, "endpoint": "qwen_80b", "step": "init_code", "api": "", "prompt": 375, "completion": 60, "seconds": 1.674, "failed": false}
+{"kind": "token", "ts": 1798033290.435, "endpoint": "qwen_80b", "step": "init_code", "api": "", "prompt": 435, "completion": 101, "seconds": 2.367, "failed": false}
+{"kind": "token", "ts": 1798033290.457, "endpoint": "qwen_80b", "step": "init_code", "api": "", "prompt": 481, "completion": 63, "seconds": 1.306, "failed": false}
+{"kind": "token", "ts": 1798033290.469, "endpoint": "qwen_80b", "step": "init_code", "api": "", "prompt": 371, "completion": 106, "seconds": 2.409, "failed": false}
+{"kind": "token", "ts": 1798033290.523, "endpoint": "qwen_80b", "step": "init_code", "api": "", "prompt": 534, "completion": 45, "seconds": 0.772, "failed": false}
+{"kind": "token", "ts": 1798033290.582, "endpoint": "qwen_80b", "step": "init_code", "api": "", "prompt": 514, "completion": 58, "seconds": 1.11, "failed": false}
+{"kind": "token", "ts": 1798033290.602, "endpoint": "qwen_80b", "step": "init_code", "api": "", "prompt": 364, "completion": 62, "seconds": 1.154, "failed": false}
+{"kind": "stage", "ts": 1798033290.964, "records": 10, "partitions": 31, "seconds": 3.0, "status": "done", "stage": "partition"}
+{"kind": "runtime", "ts": 1798033290.964, "stage": "partition", "api": "", "seconds": 3.0}
+{"kind": "stage", "ts": 1798033291.045, "stage": "generate", "status": "start"}
+{"kind": "token", "ts": 1798033292.801, "endpoint": "qwen_80b", "step": "gen", "api": "", "prompt": 487, "completion": 88, "seconds": 1.719, "failed": false}
+{"kind": "token", "ts": 1798033292.887, "endpoint": "qwen_80b", "step": "gen", "api": "", "prompt": 493, "completion": 95, "seconds": 1.811, "failed": false}
+{"kind": "token", "ts": 1798033292.948, "endpoint": "qwen_80b", "step": "gen", "api": "", "prompt": 509, "completion": 101, "seconds": 1.868, "failed": false}
+{"kind": "token", "ts": 1798033293.045, "endpoint": "qwen_80b", "step": "gen", "api": "", "prompt": 506, "completion": 109, "seconds": 1.967, "failed": false}
+{"kind": "token", "ts": 1798033293.115, "endpoint": "qwen_80b", "step": "gen", "api": "", "prompt": 528, "completion": 113, "seconds": 2.03, "failed": false}
+{"kind": "token", "ts": 1798033293.139, "endpoint": "qwen_80b", "step": "gen", "api": "", "prompt": 506, "completion": 117, "seconds": 2.06, "failed": false}
+{"kind": "token", "ts": 1798033293.242, "endpoint": "qwen_80b", "step": "gen", "api": "", "prompt": 510, "completion": 126, "seconds": 2.167, "failed": false}
+{"kind": "token", "ts": 1798033294.579, "endpoint": "qwen_80b", "step": "gen", "api": "", "prompt": 521, "completion": 207, "seconds": 3.493, "failed": false}
+{"kind": "token", "ts": 1798033295.007, "endpoint": "qwen_80b", "step": "gen", "api": "", "prompt": 485, "completion": 225, "seconds": 3.924, "failed": false}
+{"kind": "token", "ts": 1798033296.025, "endpoint": "qwen_80b", "step": "gen", "api": "", "prompt": 483, "completion": 285, "seconds": 4.942, "failed": false}
+{"kind": "token", "ts": 1798033296.944, "endpoint": "qwen_80b", "step": "gen", "api": "", "prompt": 630, "completion": 141, "seconds": 2.361, "failed": false}
+{"kind": "token", "ts": 1798033297.133, "endpoint": "qwen_80b", "step": "gen", "api": "", "prompt": 592, "completion": 157, "seconds": 2.547, "failed": false}
+{"kind": "token", "ts": 1798033297.216, "endpoint": "qwen_80b", "step": "gen", "api": "", "prompt": 645, "completion": 164, "seconds": 2.631, "failed": false}
+{"kind": "token", "ts": 1798033297.676, "endpoint": "qwen_80b", "step": "gen", "api": "", "prompt": 592, "completion": 117, "seconds": 1.647, "failed": false}
+{"kind": "token", "ts": 1798033297.705, "endpoint": "qwen_80b", "step": "gen", "api": "", "prompt": 572, "completion": 237, "seconds": 4.017, "failed": false}
+{"kind": "token", "ts": 1798033298.314, "endpoint": "qwen_80b", "step": "gen", "api": "", "prompt": 579, "completion": 261, "seconds": 4.628, "failed": false}
+{"kind": "token", "ts": 1798033298.394, "endpoint": "qwen_80b", "step": "gen", "api": "", "prompt": 538, "completion": 268, "seconds": 4.712, "failed": false}
+{"kind": "token", "ts": 1798033298.406, "endpoint": "qwen_80b", "step": "gen", "api": "", "prompt": 559, "completion": 268, "seconds": 4.717, "failed": false}
+{"kind": "token", "ts": 1798033298.913, "endpoint": "qwen_80b", "step": "gen", "api": "", "prompt": 557, "completion": 106, "seconds": 1.694, "failed": false}
+{"kind": "token", "ts": 1798033299.562, "endpoint": "qwen_80b", "step": "gen", "api": "", "prompt": 552, "completion": 383, "seconds": 5.878, "failed": false}
+{"kind": "token", "ts": 1798033299.643, "endpoint": "qwen_80b", "step": "gen", "api": "", "prompt": 561, "completion": 182, "seconds": 2.423, "failed": false}
+{"kind": "token", "ts": 1798033301.019, "endpoint": "qwen_80b", "step": "gen", "api": "", "prompt": 560, "completion": 240, "seconds": 3.339, "failed": false}
+{"kind": "token", "ts": 1798033301.304, "endpoint": "qwen_80b", "step": "gen", "api": "", "prompt": 521, "completion": 264, "seconds": 3.619, "failed": false}
+{"kind": "token", "ts": 1798033301.492, "endpoint": "qwen_80b", "step": "gen", "api": "", "prompt": 536, "completion": 280, "seconds": 3.787, "failed": false}
+{"kind": "token", "ts": 1798033301.579, "endpoint": "qwen_80b", "step": "gen", "api": "", "prompt": 520, "completion": 290, "seconds": 3.9, "failed": false}
+{"kind": "token", "ts": 1798033302.406, "endpoint": "qwen_80b", "step": "gen", "api": "", "prompt": 550, "completion": 347, "seconds": 4.722, "failed": false}
+{"kind": "token", "ts": 1798033302.427, "endpoint": "qwen_80b", "step": "gen", "api": "", "prompt": 562, "completion": 192, "seconds": 2.777, "failed": false}
+{"kind": "token", "ts": 1798033302.508, "endpoint": "qwen_80b", "step": "gen", "api": "", "prompt": 630, "completion": 200, "seconds": 2.861, "failed": false}
+{"kind": "token", "ts": 1798033302.757, "endpoint": "qwen_80b", "step": "gen", "api": "", "prompt": 516, "completion": 90, "seconds": 1.181, "failed": false}
+{"kind": "token", "ts": 1798033303.336, "endpoint": "qwen_80b", "step": "gen", "api": "", "prompt": 552, "completion": 274, "seconds": 3.689, "failed": false}
+{"kind": "token", "ts": 1798033305.649, "endpoint": "qwen_80b", "step": "gen", "api": "", "prompt": 573, "completion": 473, "seconds": 6.0, "failed": false}
+{"kind": "stage", "ts": 1798033306.236, "seed_files": 31, "seconds": 15.2, "status": "done", "stage": "generate"}
+{"kind": "runtime", "ts": 1798033306.236, "stage": "generate", "api": "", "seconds": 15.2}
+{"kind": "stage", "ts": 1798033306.513, "stage": "mutate", "status": "start"}
+{"kind": "token", "ts": 1798033308.337, "endpoint": "qwen_80b", "step": "mirror_boundary", "api": "", "prompt": 356, "completion": 106, "seconds": 1.622, "failed": false}
+{"kind": "token", "ts": 1798033308.696, "endpoint": "qwen_80b", "step": "mirror_boundary", "api": "", "prompt": 385, "completion": 130, "seconds": 1.978, "failed": false}
+{"kind": "token", "ts": 1798033308.869, "endpoint": "qwen_80b", "step": "mirror_boundary", "api": "", "prompt": 387, "completion": 138, "seconds": 2.156, "failed": false}
+{"kind": "token", "ts": 1798033309.835, "endpoint": "qwen_80b", "step": "mirror_type", "api": "", "prompt": 332, "completion": 102, "seconds": 1.496, "failed": false}
+{"kind": "token", "ts": 1798033310.718, "endpoint": "qwen_80b", "step": "mirror_type", "api": "", "prompt": 361, "completion": 135, "seconds": 2.02, "failed": false}
+{"kind": "token", "ts": 1798033310.757, "endpoint": "qwen_80b", "step": "mirror_type", "api": "", "prompt": 363, "completion": 132, "seconds": 1.886, "failed": false}
+{"kind": "token", "ts": 1798033311.563, "endpoint": "qwen_80b", "step": "mirror_shape", "api": "", "prompt": 333, "completion": 105, "seconds": 1.727, "failed": false}
+{"kind": "token", "ts": 1798033312.712, "endpoint": "qwen_80b", "step": "mirror_shape", "api": "", "prompt": 362, "completion": 132, "seconds": 1.991, "failed": false}
+{"kind": "token", "ts": 1798033312.733, "endpoint": "qwen_80b", "step": "mirror_shape", "api": "", "prompt": 364, "completion": 132, "seconds": 1.975, "failed": false}
+{"kind": "token", "ts": 1798033313.257, "endpoint": "qwen_80b", "step": "mirror_boundary", "api": "", "prompt": 360, "completion": 102, "seconds": 1.692, "failed": false}
+{"kind": "token", "ts": 1798033314.75, "endpoint": "qwen_80b", "step": "mirror_type", "api": "", "prompt": 336, "completion": 115, "seconds": 1.49, "failed": false}
+{"kind": "token", "ts": 1798033315.41, "endpoint": "qwen_80b", "step": "mirror_boundary", "api": "", "prompt": 536, "completion": 606, "seconds": 8.694, "failed": false}
+{"kind": "token", "ts": 1798033316.072, "endpoint": "qwen_80b", "step": "mirror_shape", "api": "", "prompt": 337, "completion": 115, "seconds": 1.321, "failed": false}
+{"kind": "token", "ts": 1798033316.607, "endpoint": "qwen_80b", "step": "mirror_boundary", "api": "", "prompt": 558, "completion": 319, "seconds": 3.872, "failed": false}
+{"kind": "token", "ts": 1798033318.219, "endpoint": "qwen_80b", "step": "mirror_type", "api": "", "prompt": 512, "completion": 298, "seconds": 2.803, "failed": false}
+{"kind": "token", "ts": 1798033319.522, "endpoint": "qwen_80b", "step": "mirror_type", "api": "", "prompt": 534, "completion": 314, "seconds": 2.912, "failed": false}
+{"kind": "token", "ts": 1798033321.154, "endpoint": "qwen_80b", "step": "mirror_shape", "api": "", "prompt": 513, "completion": 304, "seconds": 2.934, "failed": false}
+{"kind": "token", "ts": 1798033322.758, "endpoint": "qwen_80b", "step": "mirror_boundary", "api": "", "prompt": 541, "completion": 995, "seconds": 10.045, "failed": false}
+{"kind": "token", "ts": 1798033322.771, "endpoint": "qwen_80b", "step": "mirror_shape", "api": "", "prompt": 535, "completion": 353, "seconds": 3.247, "failed": false}
+{"kind": "token", "ts": 1798033324.967, "endpoint": "qwen_80b", "step": "mirror_type", "api": "", "prompt": 517, "completion": 327, "seconds": 2.204, "failed": false}
+{"kind": "token", "ts": 1798033327.11, "endpoint": "qwen_80b", "step": "mirror_shape", "api": "", "prompt": 518, "completion": 318, "seconds": 2.141, "failed": false}
+{"kind": "token", "ts": 1798033373.59, "endpoint": "qwen_80b", "step": "func_mutate", "api": "", "prompt": 1525, "completion": 1356, "seconds": 15.223, "failed": false}
+{"kind": "token", "ts": 1798033375.012, "endpoint": "qwen_80b", "step": "func_mutate", "api": "", "prompt": 1466, "completion": 1474, "seconds": 16.646, "failed": false}
+{"kind": "token", "ts": 1798033376.077, "endpoint": "qwen_80b", "step": "func_mutate", "api": "", "prompt": 1701, "completion": 1554, "seconds": 17.709, "failed": false}
+{"kind": "token", "ts": 1798033384.029, "endpoint": "qwen_80b", "step": "func_mutate", "api": "", "prompt": 1494, "completion": 2272, "seconds": 25.667, "failed": false}
+{"kind": "token", "ts": 1798033391.074, "endpoint": "qwen_80b", "step": "func_mutate", "api": "", "prompt": 1478, "completion": 1519, "seconds": 17.476, "failed": false}
+{"kind": "token", "ts": 1798033391.085, "endpoint": "qwen_80b", "step": "func_mutate", "api": "", "prompt": 1450, "completion": 1403, "seconds": 16.065, "failed": false}
+{"kind": "token", "ts": 1798033395.826, "endpoint": "qwen_80b", "step": "func_mutate", "api": "", "prompt": 1682, "completion": 1815, "seconds": 19.744, "failed": false}
+{"kind": "token", "ts": 1798033398.268, "endpoint": "qwen_80b", "step": "func_mutate", "api": "", "prompt": 1701, "completion": 1369, "seconds": 14.208, "failed": false}
+{"kind": "stage", "ts": 1798033594.249, "mutants": 269, "apis_done": 10, "bad_seeds": 0, "results": {"success": 145, "runerror": 0, "runcrash": 0, "timeout": 0, "exception": 124}, "seconds": 287.7, "status": "done", "stage": "mutate"}
+{"kind": "runtime", "ts": 1798033594.249, "stage": "mutate", "api": "", "seconds": 287.7}
+{"kind": "note", "ts": 1798033594.382, "msg": "sf_worker done", "variants": 269}

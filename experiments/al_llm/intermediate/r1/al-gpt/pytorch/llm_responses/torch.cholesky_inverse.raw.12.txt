@@ -1,0 +1,65 @@
+import torch
+dtype = torch.float32
+matrix = torch.tensor([[4.0, 1.0], [1.0, 3.0]], dtype=dtype)
+factor = torch.linalg.cholesky(matrix)
+inverse = torch.cholesky_inverse(factor)
+expected = torch.linalg.inv(matrix)
+assert inverse.dtype == dtype
+assert inverse.shape == matrix.shape
+assert torch.allclose(inverse, expected)
+assert torch.allclose(inverse, inverse.transpose(-2, -1))
+identity = matrix @ inverse
+assert torch.allclose(identity, torch.eye(2, dtype=dtype), atol=1e-6)
+out = torch.empty_like(matrix)
+returned = torch.cholesky_inverse(factor, out=out)
+assert returned.data_ptr() == out.data_ptr()
+assert torch.allclose(out, expected)
+upper = factor.transpose(-2, -1).contiguous()
+upper_inverse = torch.cholesky_inverse(upper, upper=True)
+assert torch.allclose(upper_inverse, expected)
+assert torch.isfinite(upper_inverse).all()
+print("float32 lower/upper and out checks passed")
+=====PROGRAM-BOUNDARY=====
+import torch
+dtype = torch.float64
+matrices = torch.tensor([[[4.0, 1.0], [1.0, 3.0]], [[3.0, 0.5], [0.5, 2.0]]], dtype=dtype)
+factors = torch.linalg.cholesky(matrices)
+inverse = torch.cholesky_inverse(factors)
+expected = torch.linalg.inv(matrices)
+assert inverse.dtype == dtype
+assert inverse.shape == matrices.shape
+assert torch.allclose(inverse, expected, atol=1e-12, rtol=1e-12)
+identity = torch.eye(2, dtype=dtype).expand_as(matrices)
+assert torch.allclose(matrices @ inverse, identity, atol=1e-12, rtol=1e-12)
+assert torch.allclose(inverse, inverse.mT, atol=1e-12, rtol=1e-12)
+upper_factors = factors.mT.contiguous()
+upper_inverse = torch.cholesky_inverse(upper_factors, upper=True)
+assert torch.allclose(upper_inverse, expected, atol=1e-12, rtol=1e-12)
+output = torch.empty_like(matrices)
+returned = torch.cholesky_inverse(factors, out=output)
+assert returned.data_ptr() == output.data_ptr()
+assert torch.allclose(output, expected, atol=1e-12, rtol=1e-12)
+assert torch.isfinite(output).all()
+print("float64 batched checks passed")
+=====PROGRAM-BOUNDARY=====
+import torch
+for dtype in (torch.complex64, torch.complex128):
+    base = torch.tensor([[1.0 + 0.5j, 0.2 - 0.3j], [0.4 + 0.1j, 1.2 - 0.2j]], dtype=dtype)
+    matrix = base @ base.mH + 2 * torch.eye(2, dtype=dtype)
+    factor = torch.linalg.cholesky(matrix)
+    actual = torch.cholesky_inverse(factor)
+    expected = torch.linalg.inv(matrix)
+    tolerance = 1e-5 if dtype == torch.complex64 else 1e-12
+    assert actual.dtype == dtype
+    assert torch.allclose(actual, expected, atol=tolerance, rtol=tolerance)
+    assert torch.allclose(actual, actual.mH, atol=tolerance, rtol=tolerance)
+    assert torch.allclose(matrix @ actual, torch.eye(2, dtype=dtype), atol=tolerance, rtol=tolerance)
+    upper = factor.mH.contiguous()
+    upper_actual = torch.cholesky_inverse(upper, upper=True)
+    assert torch.allclose(upper_actual, expected, atol=tolerance, rtol=tolerance)
+    output = torch.empty_like(matrix)
+    torch.cholesky_inverse(factor, out=output)
+    assert torch.allclose(output, expected, atol=tolerance, rtol=tolerance)
+    assert torch.isfinite(output).all()
+    assert torch.linalg.eigvalsh(actual).real.min() > 0
+print("complex dtype checks passed")

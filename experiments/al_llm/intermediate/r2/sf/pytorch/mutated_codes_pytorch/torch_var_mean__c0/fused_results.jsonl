@@ -1,0 +1,54 @@
+{"case": 0, "status": "exception", "elapsed": 0.691, "detail": "TypeError: var_mean() received an invalid combination of arguments - got (Tensor, out=tuple, keepdim=bool, correction=int, dim=int), but expected one of:\n * (Tensor input, tuple of ints dim, bool unbi"}
+{"case": 1, "status": "exception", "elapsed": 0.654, "detail": "TypeError: var_mean() received an invalid combination of arguments - got (Tensor, out=tuple, keepdim=bool, correction=int, dim=int), but expected one of:\n * (Tensor input, tuple of ints dim, bool unbi"}
+{"case": 2, "status": "exception", "elapsed": 0.668, "detail": "AssertionError: "}
+{"case": 3, "status": "exception", "elapsed": 0.641, "detail": "TypeError: var_mean() received an invalid combination of arguments - got (Tensor, out=tuple, keepdim=bool, correction=int, dim=int), but expected one of:\n * (Tensor input, tuple of ints dim, bool unbi"}
+{"case": 4, "status": "exception", "elapsed": 0.818, "detail": "TypeError: var_mean() received an invalid combination of arguments - got (Tensor, out=tuple, keepdim=bool, correction=int, dim=int), but expected one of:\n * (Tensor input, tuple of ints dim, bool unbi"}
+{"case": 5, "status": "exception", "elapsed": 0.686, "detail": "TypeError: var_mean() received an invalid combination of arguments - got (Tensor, out=tuple, keepdim=bool, correction=int, dim=int), but expected one of:\n * (Tensor input, tuple of ints dim, bool unbi"}
+{"case": 6, "status": "exception", "elapsed": 4.355, "detail": "TypeError: var_mean() received an invalid combination of arguments - got (Tensor, out=tuple, keepdim=bool, correction=int, dim=int), but expected one of:\n * (Tensor input, tuple of ints dim, bool unbi"}
+{"case": 7, "status": "exception", "elapsed": 0.692, "detail": "TypeError: var_mean() received an invalid combination of arguments - got (Tensor, out=tuple, keepdim=bool, correction=int, dim=int), but expected one of:\n * (Tensor input, tuple of ints dim, bool unbi"}
+{"case": 8, "status": "exception", "elapsed": 0.669, "detail": "TypeError: var_mean() received an invalid combination of arguments - got (Tensor, out=tuple, keepdim=bool, correction=int, dim=int), but expected one of:\n * (Tensor input, tuple of ints dim, bool unbi"}
+{"case": 9, "status": "success", "elapsed": 0.657, "detail": ""}
+{"case": 10, "status": "exception", "elapsed": 0.68, "detail": "TypeError: var_mean() received an invalid combination of arguments - got (Tensor, out=tuple, keepdim=bool, correction=int, dim=int), but expected one of:\n * (Tensor input, tuple of ints dim, bool unbi"}
+{"case": 11, "status": "exception", "elapsed": 0.635, "detail": "TypeError: var_mean() received an invalid combination of arguments - got (Tensor, out=tuple, keepdim=bool, correction=int, dim=int), but expected one of:\n * (Tensor input, tuple of ints dim, bool unbi"}
+{"case": 12, "status": "exception", "elapsed": 0.667, "detail": "TypeError: var_mean() received an invalid combination of arguments - got (Tensor, out=tuple, keepdim=bool, correction=int, dim=int), but expected one of:\n * (Tensor input, tuple of ints dim, bool unbi"}
+{"case": 13, "status": "exception", "elapsed": 0.67, "detail": "TypeError: var_mean() received an invalid combination of arguments - got (Tensor, out=tuple, keepdim=bool, correction=int, dim=int), but expected one of:\n * (Tensor input, tuple of ints dim, bool unbi"}
+{"case": 4, "status": "exception", "elapsed": 0.847, "detail": "TypeError: var_mean() received an invalid combination of arguments - got (Tensor, out=tuple, keepdim=bool, correction=int, dim=int), but expected one of:\n * (Tensor input, tuple of ints dim, bool unbi"}
+{"case": 5, "status": "exception", "elapsed": 0.646, "detail": "TypeError: var_mean() received an invalid combination of arguments - got (Tensor, out=tuple, keepdim=bool, correction=int, dim=int), but expected one of:\n * (Tensor input, tuple of ints dim, bool unbi"}
+{"case": 6, "status": "exception", "elapsed": 4.553, "detail": "TypeError: var_mean() received an invalid combination of arguments - got (Tensor, out=tuple, keepdim=bool, correction=int, dim=int), but expected one of:\n * (Tensor input, tuple of ints dim, bool unbi"}
+{"case": 7, "status": "exception", "elapsed": 0.665, "detail": "TypeError: var_mean() received an invalid combination of arguments - got (Tensor, out=tuple, keepdim=bool, correction=int, dim=int), but expected one of:\n * (Tensor input, tuple of ints dim, bool unbi"}
+{"case": 8, "status": "exception", "elapsed": 0.684, "detail": "TypeError: var_mean() received an invalid combination of arguments - got (Tensor, out=tuple, keepdim=bool, correction=int, dim=int), but expected one of:\n * (Tensor input, tuple of ints dim, bool unbi"}
+{"case": 9, "status": "success", "elapsed": 0.682, "detail": ""}
+{"case": 10, "status": "exception", "elapsed": 0.672, "detail": "TypeError: var_mean() received an invalid combination of arguments - got (Tensor, out=tuple, keepdim=bool, correction=int, dim=int), but expected one of:\n * (Tensor input, tuple of ints dim, bool unbi"}
+{"case": 11, "status": "exception", "elapsed": 0.657, "detail": "TypeError: var_mean() received an invalid combination of arguments - got (Tensor, out=tuple, keepdim=bool, correction=int, dim=int), but expected one of:\n * (Tensor input, tuple of ints dim, bool unbi"}
+{"case": 12, "status": "exception", "elapsed": 0.64, "detail": "TypeError: var_mean() received an invalid combination of arguments - got (Tensor, out=tuple, keepdim=bool, correction=int, dim=int), but expected one of:\n * (Tensor input, tuple of ints dim, bool unbi"}
+{"case": 13, "status": "exception", "elapsed": 0.67, "detail": "TypeError: var_mean() received an invalid combination of arguments - got (Tensor, out=tuple, keepdim=bool, correction=int, dim=int), but expected one of:\n * (Tensor input, tuple of ints dim, bool unbi"}
+{"case": 14, "status": "success", "elapsed": 1.853, "detail": ""}
+{"case": 15, "status": "success", "elapsed": 0.903, "detail": ""}
+{"case": 16, "status": "success", "elapsed": 0.646, "detail": ""}
+{"case": 17, "status": "success", "elapsed": 0.93, "detail": ""}
+{"case": 18, "status": "success", "elapsed": 0.619, "detail": ""}
+{"case": 19, "status": "success", "elapsed": 0.679, "detail": ""}
+{"case": 20, "status": "success", "elapsed": 0.693, "detail": ""}
+{"case": 21, "status": "success", "elapsed": 0.719, "detail": ""}
+{"case": 4, "status": "exception", "elapsed": 1.496, "detail": "TypeError: var_mean() received an invalid combination of arguments - got (Tensor, out=tuple, keepdim=bool, correction=int, dim=int), but expected one of:\n * (Tensor input, tuple of ints dim, bool unbi"}
+{"case": 5, "status": "exception", "elapsed": 0.291, "detail": "TypeError: var_mean() received an invalid combination of arguments - got (Tensor, out=tuple, keepdim=bool, correction=int, dim=int), but expected one of:\n * (Tensor input, tuple of ints dim, bool unbi"}
+{"case": 6, "status": "exception", "elapsed": 27.859, "detail": "TypeError: var_mean() received an invalid combination of arguments - got (Tensor, out=tuple, keepdim=bool, correction=int, dim=int), but expected one of:\n * (Tensor input, tuple of ints dim, bool unbi"}
+{"case": 7, "status": "exception", "elapsed": 0.29, "detail": "TypeError: var_mean() received an invalid combination of arguments - got (Tensor, out=tuple, keepdim=bool, correction=int, dim=int), but expected one of:\n * (Tensor input, tuple of ints dim, bool unbi"}
+{"case": 8, "status": "exception", "elapsed": 0.564, "detail": "TypeError: var_mean() received an invalid combination of arguments - got (Tensor, out=tuple, keepdim=bool, correction=int, dim=int), but expected one of:\n * (Tensor input, tuple of ints dim, bool unbi"}
+{"case": 9, "status": "success", "elapsed": 0.694, "detail": ""}
+{"case": 10, "status": "exception", "elapsed": 0.506, "detail": "TypeError: var_mean() received an invalid combination of arguments - got (Tensor, out=tuple, keepdim=bool, correction=int, dim=int), but expected one of:\n * (Tensor input, tuple of ints dim, bool unbi"}
+{"case": 11, "status": "exception", "elapsed": 0.353, "detail": "TypeError: var_mean() received an invalid combination of arguments - got (Tensor, out=tuple, keepdim=bool, correction=int, dim=int), but expected one of:\n * (Tensor input, tuple of ints dim, bool unbi"}
+{"case": 12, "status": "exception", "elapsed": 0.432, "detail": "TypeError: var_mean() received an invalid combination of arguments - got (Tensor, out=tuple, keepdim=bool, correction=int, dim=int), but expected one of:\n * (Tensor input, tuple of ints dim, bool unbi"}
+{"case": 13, "status": "exception", "elapsed": 0.369, "detail": "TypeError: var_mean() received an invalid combination of arguments - got (Tensor, out=tuple, keepdim=bool, correction=int, dim=int), but expected one of:\n * (Tensor input, tuple of ints dim, bool unbi"}
+{"case": 14, "status": "success", "elapsed": 2.625, "detail": ""}
+{"case": 15, "status": "success", "elapsed": 0.289, "detail": ""}
+{"case": 16, "status": "success", "elapsed": 0.286, "detail": ""}
+{"case": 17, "status": "success", "elapsed": 0.289, "detail": ""}
+{"case": 18, "status": "success", "elapsed": 0.286, "detail": ""}
+{"case": 19, "status": "success", "elapsed": 0.596, "detail": ""}
+{"case": 20, "status": "success", "elapsed": 0.48, "detail": ""}
+{"case": 21, "status": "success", "elapsed": 0.358, "detail": ""}
+{"case": 0, "status": "exception", "elapsed": 0.289, "detail": "TypeError: var_mean() received an invalid combination of arguments - got (Tensor, out=tuple, keepdim=bool, correction=int, dim=int), but expected one of:\n * (Tensor input, tuple of ints dim, bool unbi"}
+{"case": 1, "status": "exception", "elapsed": 0.286, "detail": "TypeError: var_mean() received an invalid combination of arguments - got (Tensor, out=tuple, keepdim=bool, correction=int, dim=int), but expected one of:\n * (Tensor input, tuple of ints dim, bool unbi"}
+{"case": 2, "status": "exception", "elapsed": 0.41, "detail": "AssertionError: "}
+{"case": 3, "status": "exception", "elapsed": 0.296, "detail": "TypeError: var_mean() received an invalid combination of arguments - got (Tensor, out=tuple, keepdim=bool, correction=int, dim=int), but expected one of:\n * (Tensor input, tuple of ints dim, bool unbi"}

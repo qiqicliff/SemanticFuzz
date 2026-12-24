@@ -1,0 +1,110 @@
+import torch
+
+torch.manual_seed(0)
+x = torch.randn(3, 3, requires_grad=True)
+y = x.square()
+z = y.sum()
+before = torch.autograd.grad_mode.set_multithreading_enabled(True)
+assert before is not None
+with torch.autograd.grad_mode.set_multithreading_enabled(True):
+    first = torch.autograd.grad(z, x, retain_graph=True)[0]
+with torch.autograd.grad_mode.set_multithreading_enabled(False):
+    second = torch.autograd.grad(z, x, retain_graph=True)[0]
+after = torch.autograd.grad_mode.set_multithreading_enabled(True)
+assert after is not None
+expected = 2 * x.detach()
+assert torch.allclose(first, expected)
+assert torch.allclose(second, expected)
+assert first.shape == (3, 3)
+assert second.shape == (3, 3)
+u = (x * 3).sum()
+with torch.autograd.grad_mode.set_multithreading_enabled(False):
+    third = torch.autograd.grad(u, x)[0]
+assert torch.equal(third, torch.full_like(x, 3))
+print("basic multithreading context test passed")
+
+=====PROGRAM-BOUNDARY=====
+
+import torch
+
+torch.manual_seed(1)
+x = torch.randn(4, requires_grad=True)
+loss = (x ** 3).sum()
+with torch.autograd.grad_mode.set_multithreading_enabled(False):
+    outer = torch.autograd.grad(loss, x, retain_graph=True)[0]
+    with torch.autograd.grad_mode.set_multithreading_enabled(True):
+        inner = torch.autograd.grad(loss, x, retain_graph=True)[0]
+    restored = torch.autograd.grad(loss, x, retain_graph=True)[0]
+expected = 3 * x.detach().square()
+assert torch.allclose(outer, expected)
+assert torch.allclose(inner, expected)
+assert torch.allclose(restored, expected)
+matrix = torch.randn(2, 4, requires_grad=True)
+value = (matrix @ matrix.t()).trace()
+with torch.autograd.grad_mode.set_multithreading_enabled(True):
+    gradient = torch.autograd.grad(value, matrix)[0]
+assert gradient.shape == matrix.shape
+assert torch.allclose(gradient, 2 * matrix.detach())
+with torch.autograd.grad_mode.set_multithreading_enabled(False):
+    scalar = matrix.pow(2).mean()
+    mean_gradient = torch.autograd.grad(scalar, matrix)[0]
+assert torch.allclose(mean_gradient, 2 * matrix.detach() / matrix.numel())
+print("nested multithreading context test passed")
+
+=====PROGRAM-BOUNDARY=====
+
+import threading
+import torch
+
+torch.manual_seed(2)
+results = {}
+ready = threading.Event()
+
+def worker():
+    vector = torch.randn(5, requires_grad=True)
+    with torch.autograd.grad_mode.set_multithreading_enabled(False):
+        value = (vector ** 2).sum()
+        results["worker"] = torch.autograd.grad(value, vector)[0]
+    ready.set()
+
+main_tensor = torch.randn(5, requires_grad=True)
+with torch.autograd.grad_mode.set_multithreading_enabled(True):
+    thread = threading.Thread(target=worker)
+    thread.start()
+    ready.wait()
+    main_value = (main_tensor ** 2).sum()
+    results["main"] = torch.autograd.grad(main_value, main_tensor)[0]
+thread.join()
+assert "worker" in results
+assert "main" in results
+assert results["worker"].shape == (5,)
+assert results["main"].shape == (5,)
+assert torch.allclose(results["worker"], 2 * results["worker"] / 2)
+assert torch.allclose(results["main"], 2 * main_tensor.detach())
+print("thread-local multithreading context test passed")
+
+=====PROGRAM-BOUNDARY=====
+
+import torch
+
+torch.manual_seed(3)
+base = torch.randn(3, 3, requires_grad=True)
+with torch.autograd.grad_mode.set_multithreading_enabled(True):
+    first_loss = (base.sin() * base).sum()
+    first_grad = torch.autograd.grad(first_loss, base, retain_graph=True)[0]
+with torch.autograd.grad_mode.set_multithreading_enabled(False):
+    second_loss = (base.sin() * base).sum()
+    second_grad = torch.autograd.grad(second_loss, base, retain_graph=True)[0]
+assert torch.allclose(first_grad, second_grad)
+with torch.autograd.grad_mode.set_multithreading_enabled(True):
+    detached = base.detach().requires_grad_()
+    chain = (detached.exp().log()).sum()
+    chain_grad = torch.autograd.grad(chain, detached)[0]
+assert torch.allclose(chain_grad, torch.ones_like(detached))
+for mode in (True, False, True, False):
+    with torch.autograd.grad_mode.set_multithreading_enabled(mode):
+        sample = torch.randn(2, 2, requires_grad=True)
+        output = (sample @ sample).sum()
+        gradient = torch.autograd.grad(output, sample)[0]
+        assert gradient.shape == sample.shape
+print("repeated multithreading toggle test passed")

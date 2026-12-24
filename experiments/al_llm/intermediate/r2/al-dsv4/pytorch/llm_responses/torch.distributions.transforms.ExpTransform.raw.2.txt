@@ -1,0 +1,51 @@
+import torch
+from torch.distributions.transforms import ExpTransform
+x = torch.tensor([1.0, 2.0, -1.0], dtype=torch.float32)
+transform = ExpTransform(cache_size=1)
+y = transform(x)
+expected = torch.exp(x)
+assert torch.allclose(y, expected)
+z = transform.inv(y)
+assert torch.allclose(z, x)
+print("y:", y)
+print("z:", z)
+print("cache_size:", transform.cache_size)
+=====PROGRAM-BOUNDARY=====
+import torch
+from torch.distributions.transforms import ExpTransform
+x = torch.tensor([[0.0, 1.0], [2.0, 3.0]])
+transform = ExpTransform(cache_size=0)
+y = transform(x)
+log_jac = transform.log_abs_det_jacobian(x, y)
+expected_log_jac = x
+assert torch.allclose(log_jac, expected_log_jac)
+print("y shape:", y.shape)
+print("log_jac:", log_jac)
+print("expected_log_jac:", expected_log_jac)
+print("done")
+=====PROGRAM-BOUNDARY=====
+import torch
+from torch.distributions.transforms import ExpTransform
+transform = ExpTransform(cache_size=2)
+inputs = torch.tensor([0.0, 1.0, 2.0])
+outputs = transform(inputs)
+inverse = transform.inv(outputs)
+assert torch.allclose(inverse, inputs)
+new_input = torch.tensor([3.0])
+new_output = transform(new_input)
+cached_output = transform._cache.y
+print("outputs:", outputs)
+print("cached_output:", cached_output)
+=====PROGRAM-BOUNDARY=====
+import torch
+from torch.distributions.transforms import ExpTransform
+transform = ExpTransform(cache_size=1)
+x = torch.tensor(-1.0)
+y = transform(x)
+assert y.item() == torch.exp(torch.tensor(-1.0)).item()
+z = transform.inv(y)
+assert z.item() == x.item()
+print("x:", x.item())
+print("y:", y.item())
+print("z:", z.item())
+print("cache_size:", transform.cache_size)

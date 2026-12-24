@@ -1,0 +1,49 @@
+import torch
+import torch.nn.functional as F
+
+input_data = torch.tensor([[1.0, 2.0, 3.0], [2.0, 3.0, 4.0]], dtype=torch.float32)
+output = F.softmax(input_data, dim=1)
+print(input_data)
+print(output)
+print(output.sum(dim=1))
+print(output.min().item(), output.max().item())
+assert torch.allclose(output.sum(dim=1), torch.ones(2))
+assert torch.all((output >= 0) & (output <= 1))
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.functional as F
+
+input_data = torch.tensor([[1.0, 2.0], [3.0, 4.0], [5.0, 6.0]], dtype=torch.float64)
+output = F.softmax(input_data, dim=0)
+print(input_data)
+print(output)
+print(output.sum(dim=0))
+assert output.shape == input_data.shape
+assert torch.allclose(output.sum(dim=0), torch.ones(2, dtype=torch.float64))
+assert torch.all(output >= 0)
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.functional as F
+
+input_data = torch.tensor([[-1.0, 0.0, 1.0, 2.0]], dtype=torch.float32)
+output = F.softmax(input_data, dim=-1, dtype=torch.float64)
+print(input_data)
+print(output)
+print(output.dtype)
+print(output.sum(dim=-1))
+assert output.dtype == torch.float64
+assert torch.allclose(output.sum(dim=-1), torch.ones(1, dtype=torch.float64))
+assert output.argmax(dim=-1).item() == 3
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.functional as F
+
+input_data = torch.tensor([[[1.0, 2.0], [3.0, 4.0]], [[2.0, 0.0], [1.0, 5.0]]])
+output = F.softmax(input_data, dim=1)
+print(input_data)
+print(output)
+print(output.shape)
+print(output.sum(dim=1))
+assert output.shape == (2, 2, 2)
+assert torch.allclose(output.sum(dim=1), torch.ones(2, 2))
+assert torch.all((output >= 0) & (output <= 1))

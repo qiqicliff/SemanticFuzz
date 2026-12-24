@@ -1,0 +1,54 @@
+import torch
+from torch.distributions.transforms import ExpTransform
+x = torch.tensor([1.0, 2.0, -1.0], dtype=torch.float32)
+transform = ExpTransform(cache_size=1)
+inverse = transform.inv
+assert inverse.inv is transform
+y = transform(x)
+z = inverse(y)
+assert torch.allclose(z, x)
+assert torch.allclose(y, torch.exp(x))
+assert inverse.domain == transform.codomain
+assert inverse.codomain == transform.domain
+
+=====PROGRAM-BOUNDARY=====
+import torch
+from torch.distributions.transforms import ExpTransform
+x = torch.tensor([-2.0, 0.0, 3.0], dtype=torch.float32)
+transform = ExpTransform(cache_size=1)
+inverse = transform.inv
+assert inverse.inv is transform
+y = transform(x)
+recovered = inverse(y)
+assert torch.allclose(recovered, x)
+assert torch.all(y > 0)
+assert torch.allclose(y, torch.exp(x))
+assert inverse.inv.inv is inverse
+
+=====PROGRAM-BOUNDARY=====
+import torch
+from torch.distributions.transforms import ExpTransform
+x = torch.tensor([0.5, -0.5], dtype=torch.float32)
+transform = ExpTransform(cache_size=1)
+inverse = transform.inv
+assert inverse.inv is transform
+forward = transform(x)
+backward = inverse(forward)
+assert torch.allclose(backward, x)
+assert torch.allclose(forward, torch.exp(x))
+assert inverse.event_dim == transform.event_dim
+assert inverse.sign == transform.sign
+
+=====PROGRAM-BOUNDARY=====
+import torch
+from torch.distributions.transforms import ExpTransform
+x = torch.tensor([1.25, -1.25], dtype=torch.float32)
+transform = ExpTransform(cache_size=1)
+inverse = transform.inv
+assert inverse.inv is transform
+values = transform(x)
+round_trip = inverse(values)
+assert torch.allclose(round_trip, x)
+assert torch.all(values > 0)
+assert torch.allclose(values.log(), x)
+assert inverse.inv is transform

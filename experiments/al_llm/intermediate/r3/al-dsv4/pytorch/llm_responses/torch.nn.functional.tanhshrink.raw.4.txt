@@ -1,0 +1,47 @@
+import torch
+import torch.nn.functional as F
+
+input_data = torch.tensor([[-1.0, 0.0, 1.0], [0.5, -0.5, 2.0]], dtype=torch.float32)
+
+output = F.tanhshrink(input_data)
+
+print("Input:")
+print(input_data)
+print("Output:")
+print(output)
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.functional as F
+
+x = torch.tensor([0.0, 1.0, -1.0, 3.0, -3.0], dtype=torch.float32)
+
+y = F.tanhshrink(x)
+
+
+print("x:", x)
+
+print("tanhshrink(x):", y)
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.functional as F
+
+input_data = torch.tensor([[1.0, 2.0], [3.0, 4.0]], dtype=torch.float32, requires_grad=True)
+output = F.tanhshrink(input_data)
+print(output)
+
+loss = output.sum()
+
+loss.backward()
+print(input_data.grad)
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.functional as F
+
+x = torch.linspace(-2.0, 2.0, steps=5)
+
+y = F.tanhshrink(x)
+
+
+for i in range(x.shape[0]):
+
+    print(x[i].item(), y[i].item())

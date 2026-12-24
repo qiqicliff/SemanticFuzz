@@ -1,0 +1,51 @@
+{
+  "method": "sf",
+  "lib": "pytorch",
+  "phase": "mutate",
+  "apis_planned": 10,
+  "stages": {
+    "help": {
+      "done": 10,
+      "failed": 0
+    },
+    "extract": {
+      "done": 10,
+      "failed": 0
+    },
+    "decompose": {
+      "done": 10,
+      "failed": 0
+    },
+    "combos": {
+      "done": 10,
+      "failed": 0
+    },
+    "partition": {
+      "done": 10,
+      "failed": 0
+    },
+    "generate": {
+      "done": 10,
+      "failed": 0
+    },
+    "mutate": {
+      "done": 10,
+      "failed": 0
+    }
+  },
+  "globals": {
+    "llm_probe": "done",
+    "help": "done",
+    "extract": "done",
+    "decompose": "done",
+    "combos": "done",
+    "partition": "done",
+    "generate": "done",
+    "mutate": "done"
+  },
+  "counters": {
+    "variants": 271
+  },
+  "updated_at": "2026-12-23 21:46:59",
+  "pid": 3439179
+}

@@ -1,0 +1,74 @@
+import torch
+torch.manual_seed(0)
+L = torch.tensor([[2.0, 0.0, 0.0], [1.0, 3.0, 0.0], [-1.0, 0.5, 2.0]], dtype=torch.float32)
+L_before = L.clone()
+result = torch.cholesky_inverse(L)
+A = L @ L.T
+expected = torch.linalg.inv(A)
+assert result.shape == (3, 3)
+assert result.dtype == L.dtype
+assert result.device == L.device
+assert torch.allclose(result, expected, atol=1e-6, rtol=1e-6)
+assert torch.allclose(result, result.T, atol=1e-6, rtol=1e-6)
+assert torch.allclose(A @ result, torch.eye(3), atol=1e-6, rtol=1e-6)
+assert torch.equal(L, L_before)
+assert torch.isfinite(result).all()
+assert (torch.diagonal(result) > 0).all()
+assert torch.linalg.slogdet(result).sign > 0
+assert not result.requires_grad
+=====PROGRAM-BOUNDARY=====
+import torch
+U = torch.tensor([[2.0, 1.0, -0.5], [0.0, 3.0, 0.25], [0.0, 0.0, 1.5]], dtype=torch.float64)
+U_before = U.clone()
+out = torch.empty_like(U)
+A = U.T @ U
+expected = torch.linalg.inv(A)
+result = torch.cholesky_inverse(U, upper=True, out=out)
+assert result is out
+assert result.shape == (3, 3)
+assert result.dtype == torch.float64
+assert torch.allclose(result, expected, atol=1e-12, rtol=1e-12)
+assert torch.allclose(result, result.T, atol=1e-12, rtol=1e-12)
+assert torch.allclose(A @ result, torch.eye(3, dtype=torch.float64), atol=1e-12, rtol=1e-12)
+assert torch.equal(U, U_before)
+assert torch.isfinite(result).all()
+assert (torch.diagonal(result) > 0).all()
+assert torch.linalg.slogdet(result).sign > 0
+assert result.data_ptr() == out.data_ptr()
+=====PROGRAM-BOUNDARY=====
+import torch
+L_batch = torch.tensor([[[2.0, 0.0], [0.5, 1.5]], [[1.0, 0.0], [-0.25, 2.0]]], dtype=torch.float64)
+result = torch.cholesky_inverse(L_batch, upper=False)
+A_batch = L_batch @ L_batch.transpose(-1, -2)
+expected = torch.linalg.inv(A_batch)
+identity = torch.eye(2, dtype=torch.float64).expand(2, 2, 2)
+assert result.shape == (2, 2, 2)
+assert result.dtype == torch.float64
+assert torch.allclose(result, expected, atol=1e-12, rtol=1e-12)
+assert torch.allclose(result, result.transpose(-1, -2), atol=1e-12, rtol=1e-12)
+assert torch.allclose(A_batch @ result, identity, atol=1e-12, rtol=1e-12)
+assert torch.isfinite(result).all()
+assert (torch.diagonal(result, dim1=-2, dim2=-1) > 0).all()
+assert torch.allclose(result[0], torch.linalg.inv(A_batch[0]), atol=1e-12, rtol=1e-12)
+assert torch.allclose(result[1], torch.linalg.inv(A_batch[1]), atol=1e-12, rtol=1e-12)
+assert not result.requires_grad
+assert result.contiguous()
+=====PROGRAM-BOUNDARY=====
+import torch
+A = torch.tensor([[4.0, 1.0, 0.5], [1.0, 3.0, -0.25], [0.5, -0.25, 2.0]], dtype=torch.float32)
+L = torch.linalg.cholesky(A)
+L_before = L.clone()
+result = torch.cholesky_inverse(L, upper=False)
+expected = torch.linalg.inv(A)
+assert L.shape == (3, 3)
+assert result.shape == A.shape
+assert torch.allclose(L @ L.T, A, atol=1e-6, rtol=1e-6)
+assert torch.allclose(result, expected, atol=1e-6, rtol=1e-6)
+assert torch.allclose(A @ result, torch.eye(3), atol=1e-6, rtol=1e-6)
+assert torch.allclose(result @ A, torch.eye(3), atol=1e-6, rtol=1e-6)
+assert torch.allclose(result, result.T, atol=1e-6, rtol=1e-6)
+assert torch.equal(L, L_before)
+assert torch.isfinite(result).all()
+assert torch.linalg.slogdet(result).sign > 0
+assert (torch.diagonal(result) > 0).all
+assert result.dtype == torch.float32

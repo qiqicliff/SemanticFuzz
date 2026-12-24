@@ -1,0 +1,167 @@
+{
+  "dir": "/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r3/sf/pytorch",
+  "tokens": {
+    "total": 120485,
+    "prompt": 86696,
+    "completion": 33789,
+    "calls": 93,
+    "failed": 0,
+    "seconds": 460.85599999999994,
+    "by_step": {
+      "unknown": {
+        "calls": 1,
+        "failed": 0,
+        "prompt": 9,
+        "completion": 8,
+        "total": 17
+      },
+      "step2_extract": {
+        "calls": 10,
+        "failed": 0,
+        "prompt": 26775,
+        "completion": 6148,
+        "total": 32923
+      },
+      "step3_decompose": {
+        "calls": 10,
+        "failed": 0,
+        "prompt": 17560,
+        "completion": 709,
+        "total": 18269
+      },
+      "init_code": {
+        "calls": 10,
+        "failed": 0,
+        "prompt": 4080,
+        "completion": 552,
+        "total": 4632
+      },
+      "gen": {
+        "calls": 26,
+        "failed": 0,
+        "prompt": 14276,
+        "completion": 4545,
+        "total": 18821
+      },
+      "mirror_boundary": {
+        "calls": 9,
+        "failed": 0,
+        "prompt": 3600,
+        "completion": 2031,
+        "total": 5631
+      },
+      "mirror_type": {
+        "calls": 9,
+        "failed": 0,
+        "prompt": 3384,
+        "completion": 1388,
+        "total": 4772
+      },
+      "mirror_shape": {
+        "calls": 9,
+        "failed": 0,
+        "prompt": 3393,
+        "completion": 1561,
+        "total": 4954
+      },
+      "func_mutate": {
+        "calls": 9,
+        "failed": 0,
+        "prompt": 13619,
+        "completion": 16847,
+        "total": 30466
+      }
+    },
+    "by_group": {}
+  },
+  "runtime": {
+    "total_s": 362.2,
+    "count": 7,
+    "by_stage": {
+      "combos": 0.6,
+      "decompose": 3.8,
+      "extract": 20.8,
+      "generate": 11.3,
+      "help": 2.8,
+      "mutate": 319.5,
+      "partition": 3.4
+    },
+    "by_api_top20": {}
+  },
+  "apis": {},
+  "progress": {
+    "method": "sf",
+    "lib": "pytorch",
+    "phase": "mutate",
+    "apis_planned": 10,
+    "stages": {
+      "help": {
+        "done": 10,
+        "failed": 0
+      },
+      "extract": {
+        "done": 10,
+        "failed": 0
+      },
+      "decompose": {
+        "done": 10,
+        "failed": 0
+      },
+      "combos": {
+        "done": 10,
+        "failed": 0
+      },
+      "partition": {
+        "done": 10,
+        "failed": 0
+      },
+      "generate": {
+        "done": 10,
+        "failed": 0
+      },
+      "mutate": {
+        "done": 10,
+        "failed": 0
+      }
+    },
+    "globals": {
+      "llm_probe": "done",
+      "help": "done",
+      "extract": "done",
+      "decompose": "done",
+      "combos": "done",
+      "partition": "done",
+      "generate": "done",
+      "mutate": "done"
+    },
+    "counters": {
+      "variants": 271
+    },
+    "updated_at": "2026-12-23 21:46:59",
+    "pid": 3439179
+  },
+  "coverage": {
+    "covered_lines": 35872,
+    "num_statements": 274742,
+    "percent": 13.06,
+    "files": 1797
+  },
+  "coverage_parts_pending": 0,
+  "events": 117,
+  "mem": {
+    "total_mb": 128773.1,
+    "available_mb": 96051.2,
+    "used_mb": 32721.9,
+    "swap_total_mb": 32768.0,
+    "swap_free_mb": 8740.4
+  },
+  "load": [
+    14.2,
+    13.94,
+    13.91
+  ],
+  "companion_cpu_s": 0.412,
+  "pid": 3454756,
+  "updated_at": "2026-12-23 21:47:53",
+  "tested_samples": 271
+}

@@ -1,0 +1,95 @@
+import torch
+
+input_tensor = torch.tensor([7.0, -7.0, 9.0], dtype=torch.float32)
+other_tensor = torch.tensor([2.0, 2.0, 4.0], dtype=torch.float32)
+
+result = torch.div(input_tensor, other_tensor, rounding_mode="floor")
+
+expected = torch.tensor([3.0, -4.0, 2.0], dtype=torch.float32)
+
+assert torch.equal(result, expected)
+
+print("input:", input_tensor)
+print("other:", other_tensor)
+print("floor division result:", result)
+print("dtype:", result.dtype)
+print("shape:", result.shape)
+
+another = torch.tensor([10.0, 20.0, 30.0], dtype=torch.float32)
+divisor = torch.tensor([3.0, 4.0, 6.0], dtype=torch.float32)
+
+another_result = torch.div(another, divisor, rounding_mode="floor")
+print("another floor result:", another_result)
+assert another_result.dtype == torch.float32
+=====PROGRAM-BOUNDARY=====
+import torch
+
+input_tensor = torch.tensor([5.0, -5.0, 3.0], dtype=torch.float32)
+other_tensor = torch.tensor([2.0, 2.0, 2.0], dtype=torch.float32)
+
+out_tensor = torch.empty_like(input_tensor)
+torch.div(input_tensor, other_tensor, rounding_mode="floor", out=out_tensor)
+
+expected = torch.tensor([2.0, -3.0, 1.0], dtype=torch.float32)
+assert torch.equal(out_tensor, expected)
+
+print("input:", input_tensor)
+print("other:", other_tensor)
+print("out:", out_tensor)
+print("out dtype:", out_tensor.dtype)
+
+out_tensor2 = torch.empty_like(input_tensor)
+torch.div(input_tensor, other_tensor, rounding_mode="trunc", out=out_tensor2)
+expected2 = torch.tensor([2.0, -2.0, 1.0], dtype=torch.float32)
+assert torch.equal(out_tensor2, expected2)
+
+print("trunc out:", out_tensor2)
+print("done")
+=====PROGRAM-BOUNDARY=====
+import torch
+
+a = torch.tensor([[10.0, 20.0], [30.0, 40.0]], dtype=torch.float32)
+b = torch.tensor([4.0, 5.0], dtype=torch.float32)
+
+result = torch.div(a, b)
+expected = torch.tensor([[2.5, 4.0], [7.5, 8.0]], dtype=torch.float32)
+assert torch.allclose(result, expected)
+
+print("broadcast division result:")
+print(result)
+
+floor_result = torch.div(a, b, rounding_mode="floor")
+expected_floor = torch.tensor([[2.0, 4.0], [7.0, 8.0]], dtype=torch.float32)
+assert torch.equal(floor_result, expected_floor)
+
+print("broadcast floor division result:")
+print(floor_result)
+
+c = torch.tensor([[-9.0, -8.0], [7.0, 6.0]], dtype=torch.float32)
+d = torch.tensor([2.0, -3.0], dtype=torch.float32)
+trunc_result = torch.div(c, d, rounding_mode="trunc")
+print("broadcast trunc result:", trunc_result)
+=====PROGRAM-BOUNDARY=====
+import torch
+
+input_tensor = torch.tensor([1.0, 2.0, 3.0, 4.0], dtype=torch.float32)
+other_tensor = torch.tensor([2.0, 2.0, 2.0, 2.0], dtype=torch.float32)
+
+out_tensor = torch.empty(4, dtype=torch.float32)
+torch.div(input_tensor, other_tensor, out=out_tensor)
+
+expected = torch.tensor([0.5, 1.0, 1.5, 2.0], dtype=torch.float32)
+assert torch.equal(out_tensor, expected)
+
+print("default division:", out_tensor)
+
+neg_input = torch.tensor([-1.0, -2.0, -3.0, -4.0], dtype=torch.float32)
+neg_out = torch.empty(4, dtype=torch.float32)
+torch.div(neg_input, other_tensor, rounding_mode="floor", out=neg_out)
+
+expected_floor = torch.tensor([-1.0, -1.0, -2.0, -2.0], dtype=torch.float32)
+assert torch.equal(neg_out, expected_floor)
+
+print("floor division with negatives:", neg_out)
+
+print("all assertions passed")

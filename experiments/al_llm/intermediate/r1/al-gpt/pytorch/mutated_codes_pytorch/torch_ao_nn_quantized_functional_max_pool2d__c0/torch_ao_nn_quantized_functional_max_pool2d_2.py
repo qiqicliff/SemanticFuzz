@@ -1,0 +1,9 @@
+import torch
+import torch.ao.nn.quantized.functional as qf
+x = torch.randn(1, 2, 11, 11)
+x_q = torch.quantize_per_tensor(x, scale=0.05, zero_point=0, dtype=torch.qint8)
+output = qf.max_pool2d(x_q, kernel_size=3, stride=2, padding=1, dilation=1, ceil_mode=False, return_indices=False)
+assert output.dtype == torch.qint8
+assert output.shape == torch.Size([1, 2, 6, 6])
+assert output.q_scale() == 0.05
+assert output.q_zero_point() == 0

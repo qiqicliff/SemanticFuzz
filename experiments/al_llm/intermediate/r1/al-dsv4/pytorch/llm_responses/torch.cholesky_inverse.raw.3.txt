@@ -1,0 +1,93 @@
+import torch
+
+L = torch.tensor([[2.0, 0.0], [1.0, 2.0]], dtype=torch.float32)
+result = torch.cholesky_inverse(L)
+expected = torch.tensor([[0.3125, -0.125], [-0.125, 0.25]], dtype=torch.float32)
+
+assert result.shape == expected.shape
+assert result.dtype == expected.dtype
+assert torch.allclose(result, expected)
+
+print("L:")
+print(L)
+print("result:")
+print(result)
+print("expected:")
+print(expected)
+print("result shape:", result.shape)
+print("result dtype:", result.dtype)
+print("allclose:", torch.allclose(result, expected))
+print("test_passed")
+print("done")
+=====PROGRAM-BOUNDARY=====
+import torch
+
+L = torch.tensor([[[2.0, 0.0], [1.0, 2.0]], [[3.0, 0.0], [2.0, 3.0]]], dtype=torch.float32)
+result = torch.cholesky_inverse(L)
+A = torch.matmul(L, L.transpose(-2, -1))
+expected = torch.inverse(A)
+
+assert result.shape == expected.shape
+assert result.shape == (2, 2, 2)
+assert torch.allclose(result, expected)
+
+print("batch L:")
+print(L)
+print("batch A:")
+print(A)
+print("batch inverse:")
+print(result)
+print("expected:")
+print(expected)
+print("result shape:", result.shape)
+print("allclose:", torch.allclose(result, expected))
+print("test_passed")
+=====PROGRAM-BOUNDARY=====
+import torch
+
+U = torch.tensor([[2.0, 1.0], [0.0, 2.0]], dtype=torch.float32)
+result = torch.cholesky_inverse(U, upper=True)
+A = torch.matmul(U.transpose(-2, -1), U)
+expected = torch.inverse(A)
+lower = torch.cholesky_inverse(torch.tensor([[2.0, 0.0], [1.0, 2.0]], dtype=torch.float32))
+
+assert result.shape == expected.shape
+assert torch.allclose(result, expected)
+assert torch.allclose(result, lower)
+
+print("U:")
+print(U)
+print("A = U^T U:")
+print(A)
+print("inverse:")
+print(result)
+print("expected:")
+print(expected)
+print("lower result:")
+print(lower)
+print("upper matches lower:", torch.allclose(result, lower))
+print("test_passed")
+=====PROGRAM-BOUNDARY=====
+import torch
+
+L = torch.tensor([[2.0, 0.0], [1.0, 2.0]], dtype=torch.float32)
+out = torch.empty(2, 2, dtype=torch.float32)
+result = torch.cholesky_inverse(L, out=out)
+expected = torch.tensor([[0.3125, -0.125], [-0.125, 0.25]], dtype=torch.float32)
+
+assert result.shape == expected.shape
+assert torch.allclose(result, expected)
+assert torch.allclose(out, expected)
+
+print("L:")
+print(L)
+print("out:")
+print(out)
+print("result:")
+print(result)
+print("expected:")
+print(expected)
+print("result is out:", result is out)
+print("out values:")
+print(out)
+print("test_passed")

@@ -1,0 +1,31 @@
+import torch
+source = torch.arange(24, dtype=torch.float64).reshape(2, 3, 4)
+result = torch.randn_like(source, dtype=torch.float32, device="cpu", requires_grad=False)
+assert result.shape == source.shape
+assert result.dtype == torch.float32
+assert result.device.type == "cpu"
+assert torch.isfinite(result).all()
+assert not result.requires_grad
+assert result.std() > 0
+
+import torch
+source = torch.empty((5, 7), dtype=torch.float32, device="cpu")
+result = torch.randn_like(source, dtype=torch.float64, device="cpu", requires_grad=True)
+assert result.shape == source.shape
+assert result.dtype == torch.float64
+assert result.device.type == "cpu"
+assert result.requires_grad
+assert torch.isfinite(result).all()
+result.sum().backward()
+assert torch.equal(result.grad, torch.ones_like(result))
+
+import torch
+source = torch.randn(2, 3, 4, dtype=torch.float32)
+result = torch.randn_like(source, dtype=torch.float32, layout=torch.strided, device="cpu", requires_grad=False, memory_format=torch.channels_last)
+assert result.shape == source.shape
+assert result.dtype == source.dtype
+assert result.layout == torch.strided
+assert result.device.type == "cpu"
+assert not result.requires_grad
+assert torch.isfinite(result).all()
+assert result.is_contiguous(memory_format=torch.channels_last)

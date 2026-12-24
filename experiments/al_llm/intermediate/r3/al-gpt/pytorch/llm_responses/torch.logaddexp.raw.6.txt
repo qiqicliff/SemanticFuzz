@@ -1,0 +1,83 @@
+import torch
+
+x = torch.tensor([1.0, 2.0, 3.0])
+y = torch.tensor([2.0, 3.0, 4.0])
+result = torch.logaddexp(x, y)
+expected = torch.log(torch.exp(x) + torch.exp(y))
+assert torch.allclose(result, expected)
+assert result.shape == x.shape
+assert torch.isfinite(result).all()
+assert torch.all(result > x)
+assert torch.all(result > y)
+assert torch.allclose(torch.logaddexp(x, y), torch.logaddexp(y, x))
+assert torch.allclose(result[0], torch.logaddexp(x[0], y[0]))
+assert result.dtype == x.dtype
+assert result.device == x.device
+assert result.numel() == 3
+assert torch.allclose(torch.logaddexp(x, y), expected)
+assert not torch.allclose(result, torch.logsumexp(torch.stack((x, y)), dim=0).sum())
+print(result)
+
+import torch
+
+x = torch.tensor([-1000.0, 0.0, 1000.0])
+y = torch.tensor([-1001.0, 0.0, 999.0])
+result = torch.logaddexp(x, y)
+assert result.shape == x.shape
+assert torch.isfinite(result).all()
+assert torch.all(result >= torch.maximum(x, y))
+assert torch.all(result <= torch.maximum(x, y) + torch.log(torch.tensor(2.0)))
+assert torch.allclose(result[0], torch.tensor(-999.6867), atol=1e-3)
+assert torch.allclose(result[1], torch.tensor(0.6931), atol=1e-3)
+assert torch.allclose(result[2], torch.tensor(1000.3133), atol=1e-3)
+assert torch.allclose(result, torch.logaddexp(y, x))
+assert result.dtype == torch.float32
+assert result.device.type == "cpu"
+assert result.numel() == 3
+assert torch.logaddexp(x, y).shape == x.shape
+assert torch.isfinite(torch.logaddexp(x, y)).all()
+assert torch.allclose(torch.logaddexp(x, y), result)
+print(result)
+
+import torch
+
+x = torch.tensor([[1.0], [2.0], [3.0]])
+y = torch.tensor([[0.0, 1.0, 2.0, 3.0]])
+result = torch.logaddexp(x, y)
+expected = torch.log(torch.exp(x) + torch.exp(y))
+assert result.shape == (3, 4)
+assert torch.allclose(result, expected)
+assert torch.isfinite(result).all()
+assert torch.all(result >= torch.maximum(x, y))
+assert torch.all(result <= torch.maximum(x, y) + torch.log(torch.tensor(2.0)))
+assert torch.allclose(result[0, 0], torch.logaddexp(x[0, 0], y[0, 0]))
+assert torch.allclose(result[2, 3], torch.logaddexp(x[2, 0], y[0, 3]))
+assert result.numel() == 12
+assert result.dtype == torch.float32
+assert torch.allclose(result, torch.logaddexp(y, x))
+assert torch.allclose(result[:, 0], torch.logaddexp(x[:, 0], y[0, 0]))
+assert torch.isfinite(result).all()
+assert not torch.equal(result, torch.logsumexp(torch.stack((x.expand_as(result), y.expand_as(result))), dim=0).sum(dim=0))
+print(result)
+
+import torch
+
+x = torch.tensor([0.0, -1.0, 5.0, -8.0], dtype=torch.float64)
+y = torch.tensor([0.0, 2.0, -3.0, -7.0], dtype=torch.float64)
+out = torch.empty_like(x)
+returned = torch.logaddexp(x, y, out=out)
+expected = torch.log(torch.exp(x) + torch.exp(y))
+assert returned is out
+assert torch.allclose(out, expected)
+assert out.shape == x.shape
+assert out.dtype == torch.float64
+assert torch.isfinite(out).all()
+assert torch.all(out >= torch.maximum(x, y))
+assert torch.all(out <= torch.maximum(x, y) + torch.log(torch.tensor(2.0, dtype=x.dtype)))
+assert torch.allclose(out, torch.logaddexp(y, x))
+assert torch.allclose(out[0], torch.tensor(0.69314718056, dtype=x.dtype))
+assert torch.allclose(out[1], torch.tensor(2.04858735157, dtype=x.dtype))
+assert torch.allclose(out[2], torch.tensor(5.00033540637, dtype=x.dtype))
+assert torch.allclose(out[3], torch.tensor(-6.68673831248, dtype=x.dtype))
+assert out.numel() == 4
+print(out)

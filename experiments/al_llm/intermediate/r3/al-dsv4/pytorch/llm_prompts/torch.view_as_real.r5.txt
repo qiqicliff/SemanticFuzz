@@ -1,0 +1,12 @@
+以下是一个 API 的语义模板信息：
+API：torch.view_as_real
+初始代码：
+import torch
+
+input_tensor = torch.complex(torch.randn(3, 4), torch.randn(3, 4))
+output_tensor = torch.view_as_real(input_tensor)
+参数类型：{"input": "Tensor"}
+功能交互：将复数张量转换为实数张量，最后一维包含实部和虚部（文档原文：Returns a view of :attr:`input` as a real tensor. For an input complex tensor of :attr:`size` :math:`m1, m2, \dots, mi`, this function returns a new real tensor of size :math:`m1, m2, \dots, mi, 2`, where the last dimension of size 2 represents the real and imaginary components of complex numbers.）
+语法约束：:func:`view_as_real` is only supported for tensors with ``complex dtypes``.
+
+请生成 2 个调用该 API 的 Python 测试程序；每个程序的总行数须在 10–16 行之间（目标 13 行）；相邻程序之间用单独一行 =====PROGRAM-BOUNDARY===== 分隔；只输出可执行 Python 代码，不要解释、注释或 markdown 标记。

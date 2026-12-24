@@ -1,0 +1,21 @@
+import torch
+input_data = torch.tensor([[1.0, float('nan')], [3.0, 4.0]])
+flattened = torch.flatten(input_data)
+assert input_data.numel() == 4
+assert torch.isnan(input_data).any()
+result = torch.nanmean(input_data, dtype=torch.float32)
+result_flat = torch.nanmean(flattened, dtype=torch.float32)
+expected = torch.tensor((1.0 + 3.0 + 4.0) / 3.0)
+assert result.dtype == torch.float32
+assert result.shape == ()
+assert result_flat.shape == ()
+assert torch.allclose(result, expected)
+assert torch.allclose(result_flat, expected)
+assert torch.equal(result, result_flat)
+print("input shape:", input_data.shape)
+print("flattened:", flattened)
+print("has_nan:", torch.isnan(input_data).any())
+print("result:", result)
+print("result_flat:", result_flat)
+print("expected:", expected)
+print("test 3 passed")

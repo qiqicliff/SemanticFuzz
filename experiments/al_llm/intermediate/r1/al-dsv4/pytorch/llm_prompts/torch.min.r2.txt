@@ -1,0 +1,12 @@
+以下是一个 API 的语义模板信息：
+API：torch.min
+初始代码：
+import torch
+
+input_tensor = torch.tensor([3.0, 1.0, 4.0, 2.0])
+result = torch.min(input_tensor, dim=0, keepdim=False)
+参数类型：{}
+功能交互：
+语法约束：This function produces deterministic (sub)gradients unlike ``min(dim=0)``
+
+请生成 4 个调用该 API 的 Python 测试程序；每个程序的总行数须在 11–17 行之间（目标 14 行）；相邻程序之间用单独一行 =====PROGRAM-BOUNDARY===== 分隔；只输出可执行 Python 代码，不要解释、注释或 markdown 标记。

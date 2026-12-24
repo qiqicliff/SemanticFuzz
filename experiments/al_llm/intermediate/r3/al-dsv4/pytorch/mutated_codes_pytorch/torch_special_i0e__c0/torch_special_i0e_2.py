@@ -1,0 +1,11 @@
+import torch
+x = torch.tensor([0.0, 1.0, -1.0, 10.0])
+y = torch.special.i0e(x)
+print("x:", x)
+print("y:", y)
+expected = torch.tensor([1.0, 0.4657596077, 0.4657596077, 0.1278333371])
+print("Expected:", expected)
+print("Diff:", torch.abs(y - expected))
+assert torch.allclose(y, expected, atol=1e-6)
+print("All close")
+print("Done")

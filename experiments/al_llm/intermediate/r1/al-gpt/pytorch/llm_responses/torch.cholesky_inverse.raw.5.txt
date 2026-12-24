@@ -1,0 +1,77 @@
+import torch
+L = torch.tensor([[2.0, 0.0], [1.0, 2.0]], dtype=torch.float32)
+A = L @ L.T
+result = torch.cholesky_inverse(L)
+expected = torch.linalg.inv(A)
+torch.testing.assert_close(result, expected)
+torch.testing.assert_close(result, result.T)
+identity = A @ result
+torch.testing.assert_close(identity, torch.eye(2))
+assert result.shape == (2, 2)
+assert result.dtype == torch.float32
+assert torch.isfinite(result).all()
+assert torch.allclose(result[0, 1], result[1, 0])
+assert result[0, 0] > 0
+assert result[1, 1] > 0
+assert torch.linalg.det(result) > 0
+assert torch.allclose(result @ A, torch.eye(2))
+assert not torch.equal(result, A)
+=====PROGRAM-BOUNDARY=====
+import torch
+U = torch.tensor([[2.0, 1.0], [0.0, 3.0]], dtype=torch.float64)
+A = U.T @ U
+result = torch.cholesky_inverse(U, upper=True)
+expected = torch.linalg.inv(A)
+torch.testing.assert_close(result, expected)
+torch.testing.assert_close(result, result.T)
+torch.testing.assert_close(A @ result, torch.eye(2, dtype=torch.float64))
+assert result.shape == (2, 2)
+assert result.dtype == torch.float64
+assert torch.isfinite(result).all()
+assert torch.allclose(result[0, 1], result[1, 0])
+assert torch.all(torch.linalg.eigvalsh(result) > 0)
+assert torch.allclose(result @ A, torch.eye(2, dtype=torch.float64))
+assert torch.linalg.det(result) > 0
+assert torch.allclose(torch.cholesky_inverse(U, upper=True), result)
+assert torch.allclose(U @ U.T, torch.tensor([[5.0, 3.0], [3.0, 9.0]], dtype=torch.float64))
+assert torch.allclose(A, torch.tensor([[4.0, 2.0], [2.0, 10.0]], dtype=torch.float64))
+=====PROGRAM-BOUNDARY=====
+import torch
+L = torch.tensor([[[2.0, 0.0], [1.0, 2.0]], [[1.5, 0.0], [-0.5, 1.0]]])
+A = L @ L.transpose(-1, -2)
+result = torch.cholesky_inverse(L)
+expected = torch.linalg.inv(A)
+torch.testing.assert_close(result, expected)
+torch.testing.assert_close(result, result.transpose(-1, -2))
+identity = torch.eye(2).expand(2, 2, 2)
+torch.testing.assert_close(A @ result, identity)
+assert result.shape == (2, 2, 2)
+assert result.dtype == L.dtype
+assert torch.isfinite(result).all()
+assert torch.all(torch.linalg.det(result) > 0)
+assert torch.all(result[:, 0, 0] > 0)
+assert torch.all(result[:, 1, 1] > 0)
+assert torch.allclose(result[0], torch.linalg.inv(A[0]))
+assert torch.allclose(result[1], torch.linalg.inv(A[1]))
+assert not torch.allclose(result[0], result[1])
+assert torch.allclose(result @ A, identity)
+=====PROGRAM-BOUNDARY=====
+import torch
+L = torch.tensor([[3.0, 0.0, 0.0], [1.0, 2.0, 0.0], [-1.0, 0.5, 1.5]], dtype=torch.float64)
+A = L @ L.T
+out = torch.empty_like(L)
+result = torch.cholesky_inverse(L, out=out)
+expected = torch.linalg.inv(A)
+torch.testing.assert_close(result, expected)
+torch.testing.assert_close(out, expected)
+torch.testing.assert_close(A @ result, torch.eye(3, dtype=torch.float64))
+assert result is out
+assert result.shape == (3, 3)
+assert result.dtype == torch.float64
+assert torch.isfinite(result).all()
+assert torch.allclose(result, result.T)
+assert torch.all(torch.linalg.eigvalsh(result) > 0)
+assert torch.linalg.det(result) > 0
+assert torch.allclose(result @ A, torch.eye(3, dtype=torch.float64))
+assert torch.allclose(torch.cholesky_inverse(L), expected)
+assert torch.allclose(out, out.T)

@@ -1,0 +1,14 @@
+以下是一个 API 的语义模板信息：
+API：torch.distributions.transforms.ExpTransform
+初始代码：
+import torch
+from torch.distributions.transforms import ExpTransform
+
+x = torch.tensor([1.0, 2.0, -1.0], dtype=torch.float32)
+transform = ExpTransform(cache_size=1)
+y = transform(x)
+参数类型：{"cache_size": "int"}
+功能交互：计算变换的对数雅可比行列式（文档原文：Computes the log det jacobian `log |dy/dx|` given input and output.）
+语法约束：
+
+请生成 4 个调用该 API 的 Python 测试程序；每个程序的总行数须在 9–15 行之间（目标 12 行）；相邻程序之间用单独一行 =====PROGRAM-BOUNDARY===== 分隔；只输出可执行 Python 代码，不要解释、注释或 markdown 标记。

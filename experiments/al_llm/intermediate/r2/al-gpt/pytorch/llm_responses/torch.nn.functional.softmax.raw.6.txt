@@ -1,0 +1,44 @@
+import torch
+import torch.nn.functional as F
+
+input_data = torch.tensor([[1.0, 2.0, 3.0], [2.0, 3.0, 4.0]])
+output = F.softmax(input_data, dim=1)
+print(output)
+print(output.sum(dim=1))
+print(output.min().item())
+print(output.max().item())
+print(output.shape)
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.functional as F
+
+input_data = torch.tensor([[1.0, 2.0], [3.0, 4.0], [5.0, 6.0]])
+output = F.softmax(input_data, dim=0)
+print(output)
+print(output.sum(dim=0))
+print(output[:, 0])
+print(output[:, 1])
+print(output.dtype)
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.functional as F
+
+input_data = torch.tensor([[-1000.0, 0.0, 1000.0]])
+output = F.softmax(input_data, dim=1, dtype=torch.float64)
+print(output)
+print(output.sum(dim=1))
+print(output.dtype)
+print(torch.isfinite(output).all().item())
+print(output.argmax(dim=1).item())
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.functional as F
+
+input_data = torch.tensor([[[1.0, 2.0], [3.0, 4.0]], [[2.0, 1.0], [4.0, 3.0]]])
+output = F.softmax(input_data, dim=2)
+print(output)
+print(output.sum(dim=2))
+print(output[:, 0, :])
+print(output[:, 1, :])
+print(output.shape)
+print(output.requires_grad)

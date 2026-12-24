@@ -1,0 +1,2 @@
+{"case": 0, "status": "exception", "elapsed": 0.757, "detail": "AssertionError: b has been specialized to have value 100 but got another value"}
+{"case": 0, "status": "exception", "elapsed": 0.89, "detail": "AssertionError: b has been specialized to have value 100 but got another value"}

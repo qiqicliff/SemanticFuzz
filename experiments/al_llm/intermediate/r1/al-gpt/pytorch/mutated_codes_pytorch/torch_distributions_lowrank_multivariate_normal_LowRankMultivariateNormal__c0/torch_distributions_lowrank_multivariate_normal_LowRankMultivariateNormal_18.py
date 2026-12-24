@@ -1,0 +1,15 @@
+import torch
+from torch.distributions import LowRankMultivariateNormal
+loc = torch.tensor([1.0, -1.0, 0.5])
+cov_factor = torch.tensor([[0.4, 0.2], [0.1, 0.3], [0.5, 0.6]])
+cov_diag = torch.tensor([0.7, 1.0, 1.3])
+dist = LowRankMultivariateNormal(loc, cov_factor, cov_diag, validate_args=True)
+identity = torch.eye(cov_factor.shape[-1], dtype=cov_factor.dtype)
+capacitance = identity + cov_factor.T @ (cov_factor / cov_diag[:, None])
+samples = dist.rsample((6,))
+assert samples.shape == (6, 3)
+assert torch.isfinite(samples).all()
+assert capacitance.shape == (2, 2)
+log_probs = dist.log_prob(samples)
+assert log_probs.shape == (6,)
+print(samples.mean(dim=0))

@@ -1,0 +1,12 @@
+import torch
+input_tensor = torch.empty(2, 2, dtype=torch.float32, device="cpu")
+result = torch.randn_like(input_tensor, dtype=torch.float32, layout=torch.strided, device="cpu", requires_grad=True)
+print(result.requires_grad)
+print(result.shape)
+print(result.dtype)
+print(result.layout)
+print(result.grad_fn)
+print(result.is_leaf)
+print(result.size(0))
+print(result.size(1))
+print(result.stride())

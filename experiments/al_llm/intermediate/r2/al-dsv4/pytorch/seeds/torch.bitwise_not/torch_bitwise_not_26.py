@@ -1,0 +1,16 @@
+import torch
+bool_tensor = torch.tensor([[True, False], [False, True]])
+print("Boolean tensor:")
+print(bool_tensor)
+print("Shape:", bool_tensor.shape)
+result = torch.bitwise_not(bool_tensor)
+print("Result:")
+print(result)
+print("Result dtype:", result.dtype)
+expected = ~bool_tensor
+print("Expected:", expected)
+print("Matches:", torch.equal(result, expected))
+print("Logical not check:", torch.equal(result, torch.logical_not(bool_tensor)))
+print("All elements bool:", result.dtype == torch.bool)
+print("Test passed.")
+print("All checks passed")

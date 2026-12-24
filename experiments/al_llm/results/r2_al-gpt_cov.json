@@ -1,0 +1,11 @@
+{
+ "lib": "pytorch",
+ "legs": [
+  "work/r2/al-gpt/pytorch"
+ ],
+ "n_dirs": 10,
+ "n_dirs_ok": 10,
+ "covered_lines": 38672,
+ "num_statements": 274742,
+ "percent": 14.0758
+}

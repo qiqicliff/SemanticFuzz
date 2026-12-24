@@ -1,0 +1,13 @@
+以下是一个 API 的语义模板信息：
+API：torch.nested.nested_tensor
+初始代码：
+import torch
+
+tensor_list = [torch.tensor([1, 2, 3]), torch.tensor([4, 5]), torch.tensor([6, 7, 8, 9])]
+nt = torch.nested.nested_tensor(tensor_list, dtype=torch.float32, device="cpu", requires_grad=False, layout=torch.jagged, pin_memory=False)
+参数类型：{"device": "torch.device", "requires_grad": "bool", "tensor_list": "array_like", "layout": "torch.layout", "dtype": "torch.dtype", "pin_memory": "bool"}
+功能交互：构造无自动求导历史的嵌套张量（文档原文：Constructs a nested tensor with no autograd history (also known as a "leaf tensor", see :ref:`Autograd mechanics <autograd-mechanics>`) from :attr:`tensor_list` a list of tensors.）
+语法约束：Only strided and jagged layouts are supported.
+Works only for CPU tensors.
+
+请生成 2 个调用该 API 的 Python 测试程序；每个程序的总行数须在 12–18 行之间（目标 15 行）；相邻程序之间用单独一行 =====PROGRAM-BOUNDARY===== 分隔；只输出可执行 Python 代码，不要解释、注释或 markdown 标记。

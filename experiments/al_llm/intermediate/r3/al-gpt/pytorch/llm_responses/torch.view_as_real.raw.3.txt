@@ -1,0 +1,53 @@
+import torch
+
+input_tensor = torch.complex(torch.randn(3, 4), torch.randn(3, 4))
+output_tensor = torch.view_as_real(input_tensor)
+assert output_tensor.shape == (3, 4, 2)
+assert torch.equal(output_tensor[..., 0], input_tensor.real)
+assert torch.equal(output_tensor[..., 1], input_tensor.imag)
+assert output_tensor.dtype == torch.float32
+output_tensor[..., 0] = 7.0
+assert torch.all(input_tensor.real == 7.0)
+print(output_tensor.shape)
+print(output_tensor.dtype)
+print(output_tensor[0, 0].tolist())
+=====PROGRAM-BOUNDARY=====
+import torch
+
+real_part = torch.arange(6, dtype=torch.float64).reshape(2, 3)
+imag_part = torch.full((2, 3), -2.0, dtype=torch.float64)
+input_tensor = torch.complex(real_part, imag_part)
+output_tensor = torch.view_as_real(input_tensor)
+assert output_tensor.shape == (2, 3, 2)
+assert output_tensor.dtype == torch.float64
+assert torch.equal(output_tensor[..., 0], real_part)
+assert torch.equal(output_tensor[..., 1], imag_part)
+assert output_tensor.is_contiguous()
+print(output_tensor)
+=====PROGRAM-BOUNDARY=====
+import torch
+
+real_part = torch.randn(2, 3, 4, dtype=torch.float32)
+imag_part = torch.randn(2, 3, 4, dtype=torch.float32)
+input_tensor = torch.complex(real_part, imag_part)
+output_tensor = torch.view_as_real(input_tensor)
+assert output_tensor.shape == (2, 3, 4, 2)
+assert output_tensor.dtype == torch.float32
+assert torch.allclose(output_tensor[..., 0], real_part)
+assert torch.allclose(output_tensor[..., 1], imag_part)
+assert output_tensor.stride(-1) == 1
+print(output_tensor.shape)
+print(output_tensor[0, 0, 0].tolist())
+=====PROGRAM-BOUNDARY=====
+import torch
+
+real_part = torch.tensor([[1.0, 2.0], [3.0, 4.0]])
+imag_part = torch.tensor([[0.5, -0.5], [1.5, -1.5]])
+input_tensor = torch.complex(real_part, imag_part)
+output_tensor = torch.view_as_real(input_tensor)
+assert output_tensor.shape == (2, 2, 2)
+assert torch.equal(output_tensor[..., 0], real_part)
+assert torch.equal(output_tensor[..., 1], imag_part)
+assert output_tensor.untyped_storage().data_ptr() == input_tensor.untyped_storage().data_ptr()
+print(output_tensor)
+print(output_tensor[1, 0].tolist())

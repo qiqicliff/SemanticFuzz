@@ -1,0 +1,10 @@
+{"api_name": "torch.div"}
+{"api_name": "torch.special.i0e"}
+{"api_name": "torch.optim.lr_scheduler.LambdaLR"}
+{"api_name": "torch.logaddexp"}
+{"api_name": "torch.neg"}
+{"api_name": "torch.nested.nested_tensor"}
+{"api_name": "torch.randn_like"}
+{"api_name": "torch.fx.symbolic_trace"}
+{"api_name": "torch.nn.functional.tanhshrink"}
+{"api_name": "torch.view_as_real"}

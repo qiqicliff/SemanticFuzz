@@ -1,0 +1,67 @@
+ import torch
+
+x = torch.tensor([1, -2, 3, 0], dtype=torch.int32)
+result = torch.bitwise_not(x)
+expected = torch.tensor([-2, 1, -4, -1], dtype=torch.int32)
+assert torch.equal(result, expected)
+assert result.dtype == x.dtype
+assert result.shape == x.shape
+y = torch.bitwise_not(result)
+assert torch.equal(y, x)
+assert torch.equal(x, torch.tensor([1, -2, 3, 0], dtype=torch.int32))
+scalar = torch.tensor(7, dtype=torch.int32)
+scalar_result = torch.bitwise_not(scalar)
+assert scalar_result.item() == -8
+assert scalar_result.ndim == 0
+print("integer and scalar tests passed")
+=====PROGRAM-BOUNDARY=====
+import torch
+
+x = torch.tensor([[True, False], [False, True]], dtype=torch.bool)
+original = x.clone()
+result = torch.bitwise_not(x)
+expected = torch.tensor([[False, True], [True, False]], dtype=torch.bool)
+assert torch.equal(result, expected)
+assert result.dtype == torch.bool
+assert torch.equal(x, original)
+out = torch.empty_like(x)
+returned = torch.bitwise_not(x, out=out)
+assert returned is out
+assert torch.equal(out, expected)
+assert torch.equal(torch.bitwise_not(result), x)
+assert result.shape == (2, 2)
+print("boolean tests passed")
+=====PROGRAM-BOUNDARY=====
+import torch
+
+x = torch.tensor([0, 1, 127, 128, 254, 255], dtype=torch.uint8)
+expected = torch.tensor([255, 254, 128, 127, 1, 0], dtype=torch.uint8)
+out = torch.empty_like(x)
+result = torch.bitwise_not(x, out=out)
+assert result is out
+assert torch.equal(out, expected)
+assert out.dtype == torch.uint8
+assert torch.equal(x, torch.tensor([0, 1, 127, 128, 254, 255], dtype=torch.uint8))
+alias = x.clone()
+returned = torch.bitwise_not(alias, out=alias)
+assert returned is alias
+assert torch.equal(alias, expected)
+assert torch.equal(torch.bitwise_not(alias), x)
+print("unsigned and output alias tests passed")
+=====PROGRAM-BOUNDARY=====
+import torch
+
+base = torch.arange(24, dtype=torch.int64).reshape(4, 6)
+x = base[:, ::2]
+assert not x.is_contiguous()
+result = torch.bitwise_not(x)
+assert torch.equal(result, -x - 1)
+assert result.shape == (4, 3)
+storage = torch.full((4, 6), 99, dtype=torch.int64)
+out = storage[:, ::2]
+returned = torch.bitwise_not(x, out=out)
+assert returned is out
+assert torch.equal(out, result)
+assert torch.all(storage[:, 1::2] == 99).item()
+assert torch.bitwise_not(torch.empty((0, 3), dtype=torch.int64)).shape == (0, 3)
+print("strided and empty tensor tests passed")

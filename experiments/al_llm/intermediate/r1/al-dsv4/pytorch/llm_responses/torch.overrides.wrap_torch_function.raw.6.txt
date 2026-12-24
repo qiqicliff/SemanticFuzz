@@ -1,0 +1,31 @@
+import torch
+
+def my_func(*args, **kwargs):
+    return args[0] + args[1] + kwargs.get("c", 0)
+
+wrapped_func = torch.overrides.wrap_torch_function(my_func, "add")
+a = torch.tensor([1.0, 2.0])
+b = torch.tensor([3.0, 4.0])
+result = wrapped_func(a, b, c=torch.tensor([1.0, 1.0]))
+assert callable(wrapped_func)
+assert isinstance(result, torch.Tensor)
+assert torch.equal(result, torch.tensor([5.0, 7.0]))
+assert result.shape == (2,)
+assert result.numel() == 2
+print("result:", result)
+=====PROGRAM-BOUNDARY=====
+import torch
+
+def multiply(*args, **kwargs):
+    return args[0] * args[1]
+
+wrapped = torch.overrides.wrap_torch_function(multiply, "mul")
+x = torch.tensor([[2.0, 3.0], [4.0, 5.0]])
+y = torch.tensor([[1.0, 2.0], [3.0, 4.0]])
+out = wrapped(x, y)
+assert callable(wrapped)
+assert isinstance(out, torch.Tensor)
+assert torch.equal(out, torch.tensor([[2.0, 6.0], [12.0, 20.0]]))
+assert out.shape == (2, 2)
+assert out.dtype == torch.float32
+print("out:", out)

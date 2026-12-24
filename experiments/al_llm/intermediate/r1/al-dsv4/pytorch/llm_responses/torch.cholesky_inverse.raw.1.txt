@@ -1,0 +1,87 @@
+import torch
+
+L = torch.tensor([[2.0, 0.0], [1.0, 2.0]], dtype=torch.float32)
+result = torch.cholesky_inverse(L)
+print("result:")
+print(result)
+
+A = L @ L.T
+print("A:")
+print(A)
+identity = result @ A
+print("identity check:")
+print(identity)
+print("identity shape:", identity.shape)
+
+expected = torch.linalg.inv(A)
+diff = (result - expected).abs().max().item()
+print("max abs diff:", diff)
+assert diff < 1e-5
+
+print("program 1 done")
+=====PROGRAM-BOUNDARY=====
+import torch
+
+U = torch.tensor([[2.0, 1.0], [0.0, 2.0]], dtype=torch.float32)
+out = torch.empty_like(U)
+result = torch.cholesky_inverse(U, upper=True, out=out)
+print("result:")
+print(result)
+print("out is result:", result is out)
+
+A = U.T @ U
+print("A:")
+print(A)
+identity = A @ result
+print("identity check:")
+print(identity)
+
+expected = torch.linalg.inv(A)
+diff = (result - expected).abs().max().item()
+print("max abs diff:", diff)
+assert diff < 1e-5
+print("program 2 done")
+=====PROGRAM-BOUNDARY=====
+import torch
+
+torch.manual_seed(0)
+X = torch.randn(3, 3, dtype=torch.float32)
+A = X @ X.T + torch.eye(3, dtype=torch.float32)
+L = torch.linalg.cholesky(A)
+result = torch.cholesky_inverse(L, upper=False)
+print("result:")
+print(result)
+
+print("A:")
+print(A)
+identity = result @ A
+print("identity check:")
+print(identity)
+
+expected = torch.linalg.inv(A)
+diff = (result - expected).abs().max().item()
+print("max abs diff:", diff)
+assert diff < 1e-5
+print("program 3 done")
+=====PROGRAM-BOUNDARY=====
+import torch
+
+torch.manual_seed(1)
+Xr = torch.randn(3, 3, dtype=torch.float32)
+Xi = torch.randn(3, 3, dtype=torch.float32)
+X = torch.complex(Xr, Xi)
+A = X @ X.conj().T + torch.eye(3, dtype=torch.complex64)
+L = torch.linalg.cholesky(A)
+result = torch.cholesky_inverse(L)
+print("result:")
+print(result)
+
+identity = result @ A
+print("identity check:")
+print(identity)
+
+expected = torch.linalg.inv(A)
+diff = (result - expected).abs().max().item()
+print("max abs diff:", diff)
+assert diff < 1e-5
+print("program 4 done")

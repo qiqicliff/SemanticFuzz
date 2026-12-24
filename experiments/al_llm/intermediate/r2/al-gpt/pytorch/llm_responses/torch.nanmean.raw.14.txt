@@ -1,0 +1,87 @@
+import torch
+input_data = torch.tensor([[1.0, float("nan"), 3.0], [4.0, 5.0, float("nan")]])
+result = torch.nanmean(input_data, dim=1, keepdim=False, dtype=torch.float32)
+expected = torch.tensor([2.0, 4.5])
+print("input:", input_data)
+print("result:", result)
+print("expected:", expected)
+print("shape:", tuple(result.shape))
+print("dtype:", result.dtype)
+print("close:", torch.allclose(result, expected))
+print("has nan:", torch.isnan(result).any().item())
+print("row 0 count:", torch.isfinite(input_data[0]).sum().item())
+print("row 1 count:", torch.isfinite(input_data[1]).sum().item())
+print("row 0 mean:", result[0].item())
+print("row 1 mean:", result[1].item())
+print("keepdim:", False)
+print("specified dim:", 1)
+print("finite result:", torch.isfinite(result).all().item())
+print("test complete")
+
+import torch
+torch.manual_seed(4)
+input_data = torch.randn(2, 3, 4, dtype=torch.float64)
+input_data[0, 1, 2] = float("nan")
+input_data[1, 2, 0] = float("nan")
+result = torch.nanmean(input_data, dim=2, keepdim=True, dtype=torch.float64)
+cleaned = torch.nan_to_num(input_data, nan=0.0)
+counts = torch.isfinite(input_data).sum(dim=2, keepdim=True)
+expected = cleaned.sum(dim=2, keepdim=True) / counts
+print("input shape:", tuple(input_data.shape))
+print("result shape:", tuple(result.shape))
+print("dtype:", result.dtype)
+print("result:", result)
+print("expected:", expected)
+print("close:", torch.allclose(result, expected))
+print("keepdim retained:", result.shape == (2, 3, 1))
+print("nan count:", torch.isnan(input_data).sum().item())
+print("finite output:", torch.isfinite(result).all().item())
+print("count tensor:", counts)
+print("test complete")
+
+import torch
+input_data = torch.tensor([2.0, -1.0, 5.0, 8.0], dtype=torch.float32)
+nan_result = torch.nanmean(input_data, dim=0, keepdim=False)
+mean_result = torch.mean(input_data, dim=0, keepdim=False)
+print("input:", input_data)
+print("nanmean:", nan_result)
+print("mean:", mean_result)
+print("same value:", torch.equal(nan_result, mean_result))
+print("close:", torch.allclose(nan_result, mean_result))
+print("input has nan:", torch.isnan(input_data).any().item())
+print("result shape:", tuple(nan_result.shape))
+print("result dtype:", nan_result.dtype)
+print("expected scalar:", input_data.sum().item() / input_data.numel())
+print("finite nanmean:", torch.isfinite(nan_result).item())
+print("finite mean:", torch.isfinite(mean_result).item())
+print("dim:", 0)
+print("keepdim:", False)
+print("test complete")
+
+import torch
+input_data = torch.tensor(
+    [[float("nan"), 2.0], [float("nan"), 6.0]],
+    dtype=torch.float32,
+)
+out = torch.empty(2, dtype=torch.float64)
+result = torch.nanmean(
+    input_data,
+    dim=1,
+    keepdim=False,
+    dtype=torch.float64,
+    out=out,
+)
+print("input:", input_data)
+print("result:", result)
+print("out tensor:", out)
+print("same storage:", result.data_ptr() == out.data_ptr())
+print("shape:", tuple(result.shape))
+print("dtype:", result.dtype)
+print("expected:", torch.tensor([2.0, 6.0], dtype=torch.float64))
+print("close:", torch.allclose(result, torch.tensor([2.0, 6.0], dtype=torch.float64)))
+print("nan output:", torch.isnan(result).any().item())
+print("finite output:", torch.isfinite(result).all().item())
+print("input nan count:", torch.isnan(input_data).sum().item())
+print("specified dim:", 1)
+print("keepdim:", False)
+print("test complete")

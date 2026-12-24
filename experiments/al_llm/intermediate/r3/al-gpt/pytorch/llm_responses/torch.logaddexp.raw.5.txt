@@ -1,0 +1,89 @@
+import torch
+
+x = torch.tensor([1.0, 2.0, 3.0])
+y = torch.tensor([2.0, 3.0, 4.0])
+result = torch.logaddexp(x, y)
+expected = torch.log(torch.exp(x) + torch.exp(y))
+assert torch.allclose(result, expected)
+assert result.shape == x.shape
+assert torch.isfinite(result).all()
+assert torch.all(result > torch.maximum(x, y))
+assert torch.all(result < torch.maximum(x, y) + 1.0)
+assert torch.allclose(torch.logaddexp(x, y), torch.logaddexp(y, x))
+shift = 7.0
+shifted = torch.logaddexp(x + shift, y + shift)
+assert torch.allclose(shifted, result + shift)
+assert torch.allclose(torch.logaddexp(x, x), x + torch.log(torch.tensor(2.0)))
+assert result.dtype == x.dtype
+assert result.device == x.device
+assert result.numel() == 3
+assert torch.all(result[1:] > result[:-1])
+print(result)
+
+=====PROGRAM-BOUNDARY=====
+import torch
+
+left = torch.tensor([-1000.0, -900.0, -800.0])
+right = torch.tensor([-1001.0, -899.0, -801.0])
+combined = torch.logaddexp(left, right)
+assert torch.isfinite(combined).all()
+assert combined.shape == left.shape
+assert torch.all(combined >= torch.maximum(left, right))
+assert torch.all(combined <= torch.maximum(left, right) + torch.log(torch.tensor(2.0)))
+assert torch.allclose(torch.logaddexp(left, right), torch.logaddexp(right, left))
+assert combined.dtype == torch.float32
+assert combined.device == left.device
+assert torch.all(combined[:2] > combined[2])
+assert torch.allclose(combined[0], left[0] + torch.log1p(torch.exp(right[0] - left[0])))
+assert torch.allclose(combined[1], right[1] + torch.log1p(torch.exp(left[1] - right[1])))
+assert torch.isfinite(torch.exp(combined)).all()
+assert torch.all(torch.exp(combined) > 0)
+assert torch.all(combined < 0)
+assert combined.numel() == 3
+print(combined)
+
+=====PROGRAM-BOUNDARY=====
+import torch
+
+log_a = torch.tensor([-3.0, -5.0, -7.0, -9.0], dtype=torch.float64)
+log_b = torch.tensor([-4.0, -4.0, -8.0, -8.0], dtype=torch.float64)
+merged = torch.logaddexp(log_a, log_b)
+assert merged.dtype == torch.float64
+assert merged.shape == log_a.shape
+assert torch.isfinite(merged).all()
+assert torch.all(merged > torch.maximum(log_a, log_b))
+assert torch.all(merged < torch.maximum(log_a, log_b) + 1.0)
+assert torch.allclose(torch.logaddexp(log_a, log_b), torch.logaddexp(log_b, log_a))
+assert torch.allclose(torch.logaddexp(log_a, log_b), merged)
+assert torch.all(merged < 0)
+assert torch.all(torch.exp(merged) < 1)
+assert torch.all(torch.exp(merged) > 0)
+assert merged.device == log_a.device
+assert merged.numel() == 4
+assert torch.all(merged[:2] > merged[2:])
+assert torch.allclose(torch.logaddexp(log_a[0], log_b[0]), merged[0])
+assert torch.allclose(torch.logaddexp(log_a[3], log_b[3]), merged[3])
+print(merged)
+
+=====PROGRAM-BOUNDARY=====
+import torch
+
+prior = torch.tensor([-2.0, -4.0, -6.0])
+evidence = torch.tensor([-3.0, -5.0, -7.0])
+posterior = torch.logaddexp(prior, evidence)
+expected = torch.log(torch.exp(prior) + torch.exp(evidence))
+assert torch.allclose(posterior, expected)
+assert posterior.shape == prior.shape
+assert posterior.dtype == prior.dtype
+assert torch.isfinite(posterior).all()
+assert torch.all(posterior > prior)
+assert torch.all(posterior > evidence)
+assert torch.all(posterior < torch.maximum(prior, evidence) + 1.0)
+assert torch.all(posterior < 0)
+assert torch.all(torch.exp(posterior) < 1)
+assert torch.allclose(torch.logaddexp(prior, evidence), torch.logaddexp(evidence, prior))
+assert torch.allclose(torch.logaddexp(prior + 2, evidence + 2), posterior + 2)
+assert torch.all(posterior[:-1] > posterior[1:])
+assert posterior.numel() == 3
+assert posterior.device == prior.device
+print(posterior)

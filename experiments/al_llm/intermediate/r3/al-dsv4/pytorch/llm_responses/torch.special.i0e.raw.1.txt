@@ -1,0 +1,40 @@
+import torch
+input_data = torch.tensor([0.0, 1.0, -1.0, 2.5])
+result = torch.special.i0e(input_data)
+print("result:", result)
+print("shape:", result.shape)
+print("dtype:", result.dtype)
+assert result.shape == input_data.shape
+assert torch.isnan(result).sum() == 0
+print("ok")
+=====PROGRAM-BOUNDARY=====
+import torch
+input_tensor = torch.tensor([[0.0, 1.0], [2.0, 3.0]])
+out_tensor = torch.empty_like(input_tensor)
+result = torch.special.i0e(input_tensor, out=out_tensor)
+print(result)
+print(out_tensor)
+assert result is out_tensor
+assert torch.equal(result, out_tensor)
+print("out ok")
+=====PROGRAM-BOUNDARY=====
+import torch
+input_data = torch.linspace(-3.0, 3.0, 7, dtype=torch.float64)
+result = torch.special.i0e(input_data)
+print(result)
+print(result.dtype)
+print(result.shape)
+assert result.dtype == torch.float64
+assert result.shape == (7,)
+assert torch.all(result > 0)
+print("double ok")
+=====PROGRAM-BOUNDARY=====
+import torch
+input_data = torch.tensor([-0.5, 0.5, -1.0, 1.0])
+expected = torch.special.i0e(input_data)
+manual = torch.special.i0e(input_data.clone())
+print(expected)
+print(manual)
+assert torch.allclose(expected, manual)
+assert torch.allclose(expected[0], torch.special.i0e(torch.tensor(-0.5)))
+print("allclose ok")

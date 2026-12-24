@@ -1,0 +1,11 @@
+import torch
+x = torch.tensor([1.0, 2.0, 3.0], requires_grad=True)
+y = torch.special.i0e(x)
+loss = y.sum()
+loss.backward()
+print("Y:", y)
+print("Loss:", loss.item())
+print("Grad:", x.grad)
+print("X:", x)
+print("Requires grad:", x.requires_grad)
+print("Grad shape:", x.grad.shape)

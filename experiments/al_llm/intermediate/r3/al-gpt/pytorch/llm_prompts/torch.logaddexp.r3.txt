@@ -1,0 +1,13 @@
+以下是一个 API 的语义模板信息：
+API：torch.logaddexp
+初始代码：
+import torch
+
+x = torch.tensor([1.0, 2.0, 3.0])
+y = torch.tensor([2.0, 3.0, 4.0])
+result = torch.logaddexp(x, y)
+参数类型：{"input": "Tensor", "other": "Tensor", "out": "Tensor"}
+功能交互：与torch.logsumexp区分，后者在单个张量上执行约简（文档原文：This op should be disambiguated with :func:`torch.logsumexp` which performs a reduction on a single tensor.）
+语法约束：
+
+请生成 4 个调用该 API 的 Python 测试程序；每个程序的总行数须在 18–28 行之间（目标 23 行）；相邻程序之间用单独一行 =====PROGRAM-BOUNDARY===== 分隔；只输出可执行 Python 代码，不要解释、注释或 markdown 标记。

@@ -1,0 +1,75 @@
+import torch
+import torch.nn as nn
+from torch.nn.utils import spectral_norm
+torch.manual_seed(0)
+module = nn.Conv2d(4, 8, kernel_size=3, padding=1, bias=False)
+original_shape = module.weight.shape
+spectral_norm(module, n_power_iterations=1, eps=1e-12, dim=0, name="weight")
+x = torch.randn(2, 4, 7, 7)
+output = module(x)
+assert tuple(output.shape) == (2, 8, 7, 7)
+assert tuple(module.weight.shape) == tuple(original_shape)
+assert torch.isfinite(output).all().item()
+assert hasattr(module, "weight_orig")
+assert hasattr(module, "weight_u")
+assert hasattr(module, "weight_v")
+output.square().mean().backward()
+assert module.weight_orig.grad is not None
+assert torch.isfinite(module.weight_orig.grad).all().item()
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn as nn
+from torch.nn.utils import spectral_norm
+torch.manual_seed(1)
+module = nn.Conv2d(4, 8, kernel_size=3, padding=1, bias=True)
+spectral_norm(module, n_power_iterations=3, eps=1e-8, dim=1, name="weight")
+assert tuple(module.weight.shape) == (8, 4, 3, 3)
+assert module.weight_u.numel() == 4
+assert module.weight_v.numel() == 72
+x = torch.randn(2, 4, 6, 6)
+output = module(x)
+assert tuple(output.shape) == (2, 8, 6, 6)
+assert torch.isfinite(output).all().item()
+loss = output.abs().mean()
+loss.backward()
+assert module.weight_orig.grad is not None
+assert torch.isfinite(module.weight_orig.grad).all().item()
+assert torch.isfinite(module.weight).all().item()
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn as nn
+from torch.nn.utils import spectral_norm
+torch.manual_seed(2)
+module = nn.ConvTranspose2d(4, 6, kernel_size=3, padding=1, bias=False)
+spectral_norm(module, n_power_iterations=2, eps=1e-10, dim=1, name="weight")
+assert module.weight_u.numel() == 6
+assert module.weight_v.numel() == 36
+x = torch.randn(2, 4, 7, 7)
+output = module(x)
+assert tuple(output.shape) == (2, 6, 7, 7)
+assert torch.isfinite(output).all().item()
+target = torch.randn_like(output)
+loss = (output - target).square().mean()
+loss.backward()
+assert module.weight_orig.grad is not None
+assert torch.isfinite(module.weight_orig.grad).all().item()
+assert module.bias is None
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn as nn
+from torch.nn.utils import spectral_norm
+torch.manual_seed(3)
+module = nn.Conv3d(2, 4, kernel_size=3, padding=1)
+spectral_norm(module, n_power_iterations=4, eps=1e-6, dim=0, name="weight")
+x = torch.randn(1, 2, 4, 5, 6)
+output = module(x)
+assert tuple(output.shape) == (1, 4, 4, 5, 6)
+assert torch.isfinite(output).all().item()
+weight_matrix = module.weight.reshape(module.weight.shape[0], -1)
+assert weight_matrix.shape == (4, 54)
+assert torch.isfinite(weight_matrix).all().item()
+output.mean().backward()
+assert module.weight_orig.grad is not None
+assert torch.isfinite(module.weight_orig.grad).all().item()
+assert module.weight_u.numel() == 4
+assert module.weight_v.numel() == 54

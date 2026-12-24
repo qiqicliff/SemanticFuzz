@@ -1,0 +1,11 @@
+import torch
+input_tensor = torch.randn(2, 3, 4, 5, dtype=torch.float32, device="cpu")
+result = torch.randn_like(input_tensor, memory_format=torch.channels_last)
+print(result.shape)
+print(result.is_contiguous(memory_format=torch.channels_last))
+print(result.is_contiguous())
+print(result.dtype)
+print(result.device)
+print(result.requires_grad)
+print(torch.all(torch.isfinite(result)).item())
+print(result.stride())

@@ -1,0 +1,35 @@
+import torch
+
+input_tensor = torch.tensor([0.0, 2.5, -3.0])
+output_tensor = torch.neg(input_tensor)
+expected = torch.tensor([0.0, -2.5, 3.0])
+assert torch.equal(output_tensor, expected)
+
+print(output_tensor)
+=====PROGRAM-BOUNDARY=====
+import torch
+
+input_tensor = torch.tensor([[1, -2], [3, -4]])
+output_tensor = torch.neg(input_tensor)
+expected = torch.tensor([[-1, 2], [-3, 4]])
+assert torch.equal(output_tensor, expected)
+
+print(output_tensor)
+=====PROGRAM-BOUNDARY=====
+import torch
+
+input_tensor = torch.tensor([True, False, True])
+output_tensor = torch.neg(input_tensor.to(torch.int64))
+expected = torch.tensor([-1, 0, -1])
+assert torch.equal(output_tensor, expected)
+
+print(output_tensor)
+=====PROGRAM-BOUNDARY=====
+import torch
+
+input_tensor = torch.tensor([1.25, -0.5, 8.0], dtype=torch.float64)
+output_tensor = torch.neg(input_tensor)
+expected = torch.tensor([-1.25, 0.5, -8.0], dtype=torch.float64)
+assert torch.allclose(output_tensor, expected)
+
+print(output_tensor)

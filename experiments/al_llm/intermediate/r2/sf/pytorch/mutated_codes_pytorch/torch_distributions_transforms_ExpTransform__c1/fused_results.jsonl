@@ -1,0 +1,10 @@
+{"case": 0, "status": "success", "elapsed": 0.639, "detail": ""}
+{"case": 1, "status": "success", "elapsed": 0.707, "detail": ""}
+{"case": 2, "status": "success", "elapsed": 0.641, "detail": ""}
+{"case": 3, "status": "exception", "elapsed": 0.624, "detail": "ValueError: cache_size must be 0 or 1"}
+{"case": 4, "status": "exception", "elapsed": 0.609, "detail": "ValueError: cache_size must be 0 or 1"}
+{"case": 0, "status": "success", "elapsed": 0.614, "detail": ""}
+{"case": 1, "status": "success", "elapsed": 0.288, "detail": ""}
+{"case": 2, "status": "success", "elapsed": 0.289, "detail": ""}
+{"case": 3, "status": "exception", "elapsed": 0.293, "detail": "ValueError: cache_size must be 0 or 1"}
+{"case": 4, "status": "exception", "elapsed": 0.289, "detail": "ValueError: cache_size must be 0 or 1"}

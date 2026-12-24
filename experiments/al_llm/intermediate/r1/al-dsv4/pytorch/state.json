@@ -1,0 +1,156 @@
+{
+  "method": "al-dsv4",
+  "lib": "pytorch",
+  "created": "2026-12-23 17:53:06",
+  "updated": "2026-12-23 18:23:29",
+  "globals": {
+    "help": {
+      "status": "done",
+      "t": "2026-12-23 17:53:06",
+      "note": "prepopulated from /home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r1/sf/pytorch"
+    },
+    "extract": {
+      "status": "done",
+      "t": "2026-12-23 17:53:06",
+      "note": "prepopulated from /home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r1/sf/pytorch"
+    },
+    "llm_probe": {
+      "status": "done",
+      "t": "2026-12-23 17:53:10"
+    },
+    "llm_match": {
+      "status": "done",
+      "t": "2026-12-23 18:22:29",
+      "seconds": 1758.0,
+      "variants": 232,
+      "exec_poison_skip": 0,
+      "results": {
+        "success": 176,
+        "runerror": 0,
+        "runcrash": 0,
+        "timeout": 0,
+        "exception": 56
+      }
+    },
+    "sf_pipeline": {
+      "status": "done",
+      "t": "2026-12-23 18:22:29",
+      "variants": 232
+    }
+  },
+  "apis": {
+    "torch.distributed.monitored_barrier": {
+      "llm_match": {
+        "status": "gen",
+        "t": "2026-12-23 17:54:20",
+        "written": 5
+      },
+      "execute": {
+        "status": "done",
+        "t": "2026-12-23 18:22:28"
+      }
+    },
+    "torch.ao.nn.quantized.functional.max_pool2d": {
+      "llm_match": {
+        "status": "gen",
+        "t": "2026-12-23 17:58:42",
+        "written": 5
+      },
+      "execute": {
+        "status": "done",
+        "t": "2026-12-23 18:22:28"
+      }
+    },
+    "torch.min": {
+      "llm_match": {
+        "status": "gen",
+        "t": "2026-12-23 17:59:10",
+        "written": 25
+      },
+      "execute": {
+        "status": "done",
+        "t": "2026-12-23 18:22:28"
+      }
+    },
+    "torch.ao.nn.quantized.functional.threshold": {
+      "llm_match": {
+        "status": "gen",
+        "t": "2026-12-23 18:01:25",
+        "written": 5
+      },
+      "execute": {
+        "status": "done",
+        "t": "2026-12-23 18:22:28"
+      }
+    },
+    "torch.optim.lr_scheduler.ExponentialLR": {
+      "llm_match": {
+        "status": "gen",
+        "t": "2026-12-23 18:04:51",
+        "written": 28
+      },
+      "execute": {
+        "status": "done",
+        "t": "2026-12-23 18:22:28"
+      }
+    },
+    "torch.distributions.lowrank_multivariate_normal.LowRankMultivariateNormal": {
+      "llm_match": {
+        "status": "gen",
+        "t": "2026-12-23 18:13:21",
+        "written": 54
+      },
+      "execute": {
+        "status": "done",
+        "t": "2026-12-23 18:22:28"
+      }
+    },
+    "torch.cholesky_inverse": {
+      "llm_match": {
+        "status": "gen",
+        "t": "2026-12-23 18:16:48",
+        "written": 43
+      },
+      "execute": {
+        "status": "done",
+        "t": "2026-12-23 18:22:28"
+      }
+    },
+    "torch.overrides.wrap_torch_function": {
+      "llm_match": {
+        "status": "gen",
+        "t": "2026-12-23 18:17:17",
+        "written": 22
+      },
+      "execute": {
+        "status": "done",
+        "t": "2026-12-23 18:22:28"
+      }
+    },
+    "torch.nn.utils.spectral_norm": {
+      "llm_match": {
+        "status": "gen",
+        "t": "2026-12-23 18:19:04",
+        "written": 25
+      },
+      "execute": {
+        "status": "done",
+        "t": "2026-12-23 18:22:28"
+      }
+    },
+    "torch.nn.attention.sdpa_kernel": {
+      "llm_match": {
+        "status": "gen",
+        "t": "2026-12-23 18:20:40",
+        "written": 20
+      },
+      "execute": {
+        "status": "done",
+        "t": "2026-12-23 18:22:28"
+      }
+    }
+  },
+  "counters": {
+    "variants": 232
+  }
+}

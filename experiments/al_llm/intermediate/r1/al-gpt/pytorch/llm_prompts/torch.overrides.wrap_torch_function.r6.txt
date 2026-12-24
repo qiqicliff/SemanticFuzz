@@ -1,0 +1,17 @@
+以下是一个 API 的语义模板信息：
+API：torch.overrides.wrap_torch_function
+初始代码：
+import torch
+
+def dummy_func(*args, **kwargs):
+    return args[0]
+
+wrapped_func = torch.overrides.wrap_torch_function(dummy_func, "add")
+result = wrapped_func(torch.tensor([1.0]), torch.tensor([2.0]))
+assert callable(wrapped_func)
+assert isinstance(result, torch.Tensor)
+参数类型：{}
+功能交互：
+语法约束：
+
+请生成 2 个调用该 API 的 Python 测试程序；每个程序的总行数须在 12–18 行之间（目标 15 行）；相邻程序之间用单独一行 =====PROGRAM-BOUNDARY===== 分隔；只输出可执行 Python 代码，不要解释、注释或 markdown 标记。

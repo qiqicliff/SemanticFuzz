@@ -1,0 +1,47 @@
+import torch
+import torch.nn.functional as F
+
+input_data = torch.tensor([[1.0, 2.0, 3.0], [2.0, 3.0, 4.0]], dtype=torch.float32)
+output = F.softmax(input_data, dim=1)
+
+print("Input:", input_data)
+print("Output:", output)
+print("Row sums:", output.sum(dim=1))
+
+print("All in [0,1]:", ((output >= 0) & (output <= 1)).all().item())
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.functional as F
+
+input_data = torch.tensor([[[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]], [[7.0, 8.0, 9.0], [10.0, 11.0, 12.0]]], dtype=torch.float32)
+output = F.softmax(input_data, dim=2, dtype=torch.float64)
+
+print("Output dtype:", output.dtype)
+print("Output shape:", output.shape)
+print("Slice sums:", output.sum(dim=2))
+
+print("First slice:", output[0, 0])
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.functional as F
+
+input_data = torch.tensor([[2.0, 1.0, 0.5], [0.1, 0.2, 0.3]], dtype=torch.float32)
+output = F.softmax(input_data, dim=1, _stacklevel=3)
+log_output = F.log_softmax(input_data, dim=1)
+
+print("Softmax:", output)
+print("LogSoftmax:", log_output)
+print("Exp(log_softmax):", torch.exp(log_output))
+print("Close:", torch.allclose(output, torch.exp(log_output)))
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.functional as F
+
+input_data = torch.tensor([1.0, 2.0, 3.0, 4.0], dtype=torch.float32)
+output = F.softmax(input_data, dim=None)
+
+print("Input:", input_data)
+print("Output:", output)
+print("Sum:", output.sum().item())
+
+print("Shape:", output.shape)

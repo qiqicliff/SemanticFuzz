@@ -1,0 +1,75 @@
+import torch
+import torch.optim as optim
+
+params = [torch.tensor(1.0, requires_grad=True)]
+optimizer = optim.SGD(params, lr=0.1)
+lr_lambda = lambda epoch: 0.95 ** epoch
+scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lr_lambda=lr_lambda, last_epoch=-1, verbose=False)
+
+print("initial lr:", optimizer.param_groups[0]["lr"])
+for epoch in range(3):
+    scheduler.step()
+    current_lr = scheduler.get_last_lr()[0]
+    print(f"epoch {epoch+1}: {current_lr:.6f}")
+    for group in optimizer.param_groups:
+        group["lr"] = current_lr
+
+assert scheduler.last_epoch == 2
+print("done")
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.optim as optim
+
+params = [
+    {"params": [torch.tensor(1.0, requires_grad=True)]},
+    {"params": [torch.tensor(2.0, requires_grad=True)]},
+]
+optimizer = optim.SGD(params, lr=0.1)
+lr_lambda = [
+    lambda epoch: 0.1 * (epoch + 1),
+    lambda epoch: 0.2 * (epoch + 1),
+]
+scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lr_lambda=lr_lambda, last_epoch=-1, verbose=False)
+
+for epoch in range(2):
+    scheduler.step()
+    print([group["lr"] for group in optimizer.param_groups])
+assert len(scheduler.get_last_lr()) == 2
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.optim as optim
+
+params = [torch.tensor(1.0, requires_grad=True)]
+optimizer = optim.Adam(params, lr=0.01)
+lr_lambda = lambda epoch: 1.0 / (epoch + 1)
+scheduler = torch.optim.lr_scheduler.LambdaLR(
+    optimizer,
+    lr_lambda=lr_lambda,
+    last_epoch=5,
+    verbose=True,
+)
+
+for epoch in range(2):
+    scheduler.step()
+    print(f"epoch {epoch}: {scheduler.get_last_lr()}")
+
+print("final lr:", optimizer.param_groups[0]["lr"])
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.optim as optim
+
+params = [torch.tensor(1.0, requires_grad=True)]
+optimizer = optim.SGD(params, lr=0.1)
+lr_lambda = lambda epoch: 0.5
+scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lr_lambda=lr_lambda, last_epoch=-1, verbose=False)
+
+print("before:", optimizer.param_groups[0]["lr"])
+for epoch in range(4):
+    optimizer.zero_grad()
+    loss = params[0] * 2
+    loss.backward()
+    optimizer.step()
+    scheduler.step()
+    print(f"step {epoch}: {optimizer.param_groups[0]['lr']}")
+
+print("last_epoch:", scheduler.last_epoch)

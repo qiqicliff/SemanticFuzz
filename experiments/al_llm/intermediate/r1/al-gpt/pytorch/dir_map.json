@@ -1,0 +1,12 @@
+{
+  "torch_cholesky_inverse__c0": "torch.cholesky_inverse",
+  "torch_optim_lr_scheduler_ExponentialLR__c0": "torch.optim.lr_scheduler.ExponentialLR",
+  "torch_distributions_lowrank_multivariate_normal_LowRankMultivariateNormal__c0": "torch.distributions.lowrank_multivariate_normal.LowRankMultivariateNormal",
+  "torch_ao_nn_quantized_functional_max_pool2d__c0": "torch.ao.nn.quantized.functional.max_pool2d",
+  "torch_min__c0": "torch.min",
+  "torch_distributed_monitored_barrier__c0": "torch.distributed.monitored_barrier",
+  "torch_nn_attention_sdpa_kernel__c0": "torch.nn.attention.sdpa_kernel",
+  "torch_nn_utils_spectral_norm__c0": "torch.nn.utils.spectral_norm",
+  "torch_ao_nn_quantized_functional_threshold__c0": "torch.ao.nn.quantized.functional.threshold",
+  "torch_overrides_wrap_torch_function__c0": "torch.overrides.wrap_torch_function"
+}

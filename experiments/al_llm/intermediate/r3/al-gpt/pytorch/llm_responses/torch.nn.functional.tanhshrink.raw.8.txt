@@ -1,0 +1,46 @@
+import torch
+import torch.nn.functional as F
+
+x = torch.tensor([-2.0, -0.5, 0.0, 0.5, 2.0])
+y = F.tanhshrink(x)
+expected = x - torch.tanh(x)
+assert torch.allclose(y, expected)
+assert y.shape == x.shape
+assert y.dtype == x.dtype
+assert y[2].item() == 0.0
+print(y)
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.functional as F
+
+x = torch.linspace(-3, 3, steps=7)
+y = F.tanhshrink(x)
+assert torch.allclose(y, x - torch.tanh(x))
+assert torch.allclose(y, -F.tanhshrink(-x))
+assert torch.isfinite(y).all()
+assert y[3].item() == 0.0
+print(y)
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.functional as F
+
+x = torch.tensor([[1.0, -1.0], [2.0, -2.0]], dtype=torch.float64)
+y = F.tanhshrink(x)
+expected = x - torch.tanh(x)
+assert torch.allclose(y, expected)
+assert y.shape == (2, 2)
+assert y.dtype == torch.float64
+assert torch.allclose(y[0], -y[1])
+print(y)
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.functional as F
+
+x = torch.tensor([0.1, 0.5, 1.0, 5.0])
+y = F.tanhshrink(x)
+assert torch.allclose(y, x - torch.tanh(x))
+assert (y >= 0).all()
+assert (y <= x).all()
+assert y[0] < y[1] < y[2] < y[3]
+assert torch.isfinite(y).all()
+print(y)

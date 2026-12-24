@@ -1,0 +1,127 @@
+{
+ "created": "2026-12-23 18:25:43",
+ "rows": [
+  {
+   "method": "sf",
+   "label": "SF (Qwen80b, 功能变异优先)",
+   "status": "completed",
+   "coverage_percent_replay": 31.8317,
+   "covered_lines_replay": 87455,
+   "num_statements": 274742,
+   "n_dirs_replay": 28,
+   "coverage_percent_inline": 18.98,
+   "covered_lines_inline": 52143,
+   "programs": 232,
+   "valid_programs": 232,
+   "tokens_total": 122811,
+   "tokens_prompt": 89936,
+   "tokens_completion": 32875,
+   "llm_calls": 88,
+   "seconds": 704.4,
+   "timing": {
+    "gen_seconds": 517.6,
+    "coverage_seconds": 0.0,
+    "stages": {
+     "help": 128.8,
+     "extract": 16.9,
+     "decompose": 4.0,
+     "combos": 0.5,
+     "partition": 3.0,
+     "generate": 8.2,
+     "mutate": 356.2
+    }
+   },
+   "categories": {
+    "success": 100,
+    "exception": 132,
+    "runerror": 0,
+    "runcrash": 0,
+    "timeout": 0
+   }
+  },
+  {
+   "method": "al-dsv4",
+   "label": "Direct dsv4",
+   "status": "completed",
+   "coverage_percent_replay": 19.1623,
+   "covered_lines_replay": 52647,
+   "num_statements": 274742,
+   "n_dirs_replay": 10,
+   "coverage_percent_inline": 12.76,
+   "covered_lines_inline": 35044,
+   "programs": 232,
+   "valid_programs": 232,
+   "tokens_total": 528467,
+   "tokens_prompt": 28764,
+   "tokens_completion": 499703,
+   "llm_calls": 64,
+   "seconds": 1820.8,
+   "timing": {
+    "gen_seconds": 1758.0,
+    "coverage_seconds": 0.0,
+    "stages": {
+     "llm_match": 1758.0
+    }
+   },
+   "categories": {
+    "success": 176,
+    "exception": 56,
+    "runerror": 0,
+    "runcrash": 0,
+    "timeout": 0
+   }
+  },
+  {
+   "method": "al-glm",
+   "label": "Direct GLM-5.3-flash",
+   "status": null,
+   "coverage_percent_replay": null,
+   "covered_lines_replay": null,
+   "num_statements": null,
+   "n_dirs_replay": null,
+   "coverage_percent_inline": null,
+   "covered_lines_inline": null,
+   "programs": null,
+   "valid_programs": 0,
+   "tokens_total": null,
+   "tokens_prompt": null,
+   "tokens_completion": null,
+   "llm_calls": null,
+   "seconds": null,
+   "timing": null,
+   "categories": {}
+  },
+  {
+   "method": "al-gpt",
+   "label": "Direct GPT-6-sol",
+   "status": "completed",
+   "coverage_percent_replay": 19.3287,
+   "covered_lines_replay": 53104,
+   "num_statements": 274742,
+   "n_dirs_replay": 10,
+   "coverage_percent_inline": 8.59,
+   "covered_lines_inline": 23587,
+   "programs": 232,
+   "valid_programs": 232,
+   "tokens_total": 167089,
+   "tokens_prompt": 18226,
+   "tokens_completion": 148863,
+   "llm_calls": 65,
+   "seconds": 1493.5,
+   "timing": {
+    "gen_seconds": 1424.6,
+    "coverage_seconds": 0.0,
+    "stages": {
+     "llm_match": 1424.6
+    }
+   },
+   "categories": {
+    "success": 193,
+    "exception": 39,
+    "runerror": 0,
+    "runcrash": 0,
+    "timeout": 0
+   }
+  }
+ ]
+}

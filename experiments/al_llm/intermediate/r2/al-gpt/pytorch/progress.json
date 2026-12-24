@@ -1,0 +1,27 @@
+{
+  "method": "al-gpt",
+  "lib": "pytorch",
+  "phase": "llm_match",
+  "apis_planned": 10,
+  "stages": {
+    "llm_match": {
+      "done": 0,
+      "failed": 0
+    },
+    "execute": {
+      "done": 10,
+      "failed": 0
+    }
+  },
+  "globals": {
+    "help": "done",
+    "extract": "done",
+    "llm_probe": "done",
+    "llm_match": "done"
+  },
+  "counters": {
+    "variants": 269
+  },
+  "updated_at": "2026-12-23 22:06:22",
+  "pid": 3467892
+}

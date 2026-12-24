@@ -1,0 +1,44 @@
+{"case": 0, "status": "exception", "elapsed": 0.632, "detail": "AssertionError: "}
+{"case": 1, "status": "exception", "elapsed": 0.669, "detail": "AssertionError: "}
+{"case": 2, "status": "exception", "elapsed": 0.723, "detail": "AssertionError: "}
+{"case": 3, "status": "exception", "elapsed": 0.692, "detail": "AssertionError: "}
+{"case": 4, "status": "exception", "elapsed": 0.838, "detail": "AssertionError: "}
+{"case": 5, "status": "exception", "elapsed": 0.66, "detail": "AssertionError: "}
+{"case": 6, "status": "exception", "elapsed": 4.501, "detail": "AssertionError: "}
+{"case": 7, "status": "exception", "elapsed": 0.654, "detail": "AssertionError: "}
+{"case": 8, "status": "exception", "elapsed": 0.659, "detail": "AssertionError: "}
+{"case": 9, "status": "success", "elapsed": 0.668, "detail": ""}
+{"case": 10, "status": "exception", "elapsed": 0.655, "detail": "RuntimeError: logaddexp(): functions with out=... arguments don't support automatic differentiation, but one of the arguments requires grad."}
+{"case": 11, "status": "exception", "elapsed": 0.659, "detail": "AssertionError: "}
+{"case": 12, "status": "exception", "elapsed": 0.671, "detail": "AssertionError: "}
+{"case": 13, "status": "exception", "elapsed": 0.66, "detail": "AssertionError: "}
+{"case": 14, "status": "exception", "elapsed": 1.773, "detail": "AssertionError: "}
+{"case": 15, "status": "exception", "elapsed": 0.842, "detail": "AssertionError: "}
+{"case": 16, "status": "exception", "elapsed": 0.781, "detail": "AssertionError: "}
+{"case": 17, "status": "exception", "elapsed": 0.81, "detail": "AssertionError: "}
+{"case": 18, "status": "exception", "elapsed": 0.649, "detail": "AssertionError: "}
+{"case": 19, "status": "exception", "elapsed": 0.67, "detail": "AssertionError: "}
+{"case": 20, "status": "exception", "elapsed": 0.66, "detail": "AssertionError: "}
+{"case": 21, "status": "exception", "elapsed": 0.679, "detail": "AssertionError: "}
+{"case": 4, "status": "exception", "elapsed": 2.67, "detail": "AssertionError: "}
+{"case": 5, "status": "exception", "elapsed": 0.279, "detail": "AssertionError: "}
+{"case": 6, "status": "exception", "elapsed": 7.996, "detail": "AssertionError: "}
+{"case": 7, "status": "exception", "elapsed": 0.312, "detail": "AssertionError: "}
+{"case": 8, "status": "exception", "elapsed": 0.275, "detail": "AssertionError: "}
+{"case": 9, "status": "success", "elapsed": 0.287, "detail": ""}
+{"case": 10, "status": "exception", "elapsed": 0.34, "detail": "RuntimeError: logaddexp(): functions with out=... arguments don't support automatic differentiation, but one of the arguments requires grad."}
+{"case": 11, "status": "exception", "elapsed": 0.289, "detail": "AssertionError: "}
+{"case": 12, "status": "exception", "elapsed": 0.291, "detail": "RuntimeError: logaddexp(): functions with out=... arguments don't support automatic differentiation, but one of the arguments requires grad."}
+{"case": 13, "status": "exception", "elapsed": 0.29, "detail": "RuntimeError: logaddexp(): functions with out=... arguments don't support automatic differentiation, but one of the arguments requires grad."}
+{"case": 14, "status": "exception", "elapsed": 2.053, "detail": "AssertionError: "}
+{"case": 15, "status": "exception", "elapsed": 0.315, "detail": "AssertionError: "}
+{"case": 16, "status": "exception", "elapsed": 0.296, "detail": "AssertionError: "}
+{"case": 17, "status": "exception", "elapsed": 0.293, "detail": "AssertionError: "}
+{"case": 18, "status": "exception", "elapsed": 0.289, "detail": "AssertionError: "}
+{"case": 19, "status": "exception", "elapsed": 0.314, "detail": "AssertionError: "}
+{"case": 20, "status": "exception", "elapsed": 0.562, "detail": "AssertionError: "}
+{"case": 21, "status": "exception", "elapsed": 0.348, "detail": "AssertionError: "}
+{"case": 0, "status": "exception", "elapsed": 0.328, "detail": "RuntimeError: logaddexp(): functions with out=... arguments don't support automatic differentiation, but one of the arguments requires grad."}
+{"case": 1, "status": "exception", "elapsed": 0.487, "detail": "RuntimeError: logaddexp(): functions with out=... arguments don't support automatic differentiation, but one of the arguments requires grad."}
+{"case": 2, "status": "exception", "elapsed": 0.294, "detail": "RuntimeError: logaddexp(): functions with out=... arguments don't support automatic differentiation, but one of the arguments requires grad."}
+{"case": 3, "status": "exception", "elapsed": 0.287, "detail": "RuntimeError: logaddexp(): functions with out=... arguments don't support automatic differentiation, but one of the arguments requires grad."}

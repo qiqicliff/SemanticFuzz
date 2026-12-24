@@ -1,0 +1,59 @@
+import torch
+input_tensor = torch.tensor([[3.0, 1.0, 4.0], [2.0, 8.0, 0.0]])
+result = torch.min(input_tensor, dim=0, keepdim=False)
+min_values = result.values
+min_indices = result.indices
+print("Input tensor:")
+print(input_tensor)
+print("Min values along dim 0:")
+print(min_values)
+print("Indices:")
+print(min_indices)
+print("Keepdim:", result.values.shape)
+print("Number of dims:", input_tensor.dim())
+print("Done")
+=====PROGRAM-BOUNDARY=====
+import torch
+input_tensor = torch.tensor([[5.0, 2.0], [3.0, 9.0], [7.0, 1.0]])
+result = torch.min(input_tensor, dim=1, keepdim=True)
+values = result.values
+indices = result.indices
+print("Shape with keepdim:", values.shape)
+print("Values:", values)
+print("Indices:", indices)
+print("Squeezed values:", values.squeeze())
+print("Squeezed indices:", indices.squeeze())
+print("Flattened min:", torch.min(input_tensor))
+print("Global min:", torch.min(input_tensor).item())
+print("Number of elements:", input_tensor.numel())
+print("Done")
+=====PROGRAM-BOUNDARY=====
+import torch
+input_tensor = torch.tensor([[[1.0, 4.0], [2.0, 5.0]], [[3.0, 0.0], [6.0, 7.0]]])
+result = torch.min(input_tensor, dim=0, keepdim=False)
+print("Values shape:", result.values.shape)
+print("Indices shape:", result.indices.shape)
+print("Values:")
+print(result.values)
+print("Indices:")
+print(result.indices)
+print("Minimum in entire tensor:", torch.min(input_tensor))
+print("Minimum item:", torch.min(input_tensor).item())
+print("Dim count:", input_tensor.dim())
+print("Tensor size:", input_tensor.size())
+print("End")
+=====PROGRAM-BOUNDARY=====
+import torch
+input_tensor = torch.tensor([[8.0, 3.0, 6.0], [2.0, 9.0, 1.0]])
+result = torch.min(input_tensor, dim=1, keepdim=True)
+print("Input tensor:")
+print(input_tensor)
+print("Values shape:", result.values.shape)
+print("Indices shape:", result.indices.shape)
+for i in range(input_tensor.size(0)):
+    print("Row", i, "min:", result.values[i].item(), "at index:", result.indices[i].item())
+print("Is named tuple:", isinstance(result, tuple))
+print("Fields:", result._fields)
+print("Total min:", torch.min(input_tensor).item())
+print("Tensor dim:", input_tensor.dim())
+print("Done")

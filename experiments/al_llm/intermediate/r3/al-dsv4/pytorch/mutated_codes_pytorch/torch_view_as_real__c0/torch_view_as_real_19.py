@@ -1,0 +1,13 @@
+import torch
+torch.manual_seed(2)
+real = torch.randn(2, 3, 4)
+imag = torch.randn(2, 3, 4)
+input_tensor = torch.complex(real, imag)
+output_tensor = torch.view_as_real(input_tensor)
+assert output_tensor.shape == (2, 3, 4, 2)
+assert torch.equal(output_tensor[..., 0], real)
+assert torch.equal(output_tensor[..., 1], imag)
+print("output shape:", output_tensor.shape)
+print("last dimension size:", output_tensor.size(-1))
+print("dtype:", output_tensor.dtype)
+print(output_tensor)

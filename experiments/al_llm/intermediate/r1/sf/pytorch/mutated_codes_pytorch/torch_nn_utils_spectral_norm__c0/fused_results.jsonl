@@ -1,0 +1,76 @@
+{"case": 0, "status": "exception", "elapsed": 0.866, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 1, "status": "exception", "elapsed": 0.71, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 2, "status": "exception", "elapsed": 0.639, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 3, "status": "exception", "elapsed": 1.125, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 4, "status": "exception", "elapsed": 0.838, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 5, "status": "exception", "elapsed": 0.652, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 6, "status": "exception", "elapsed": 4.977, "detail": "TorchRuntimeError: Failed running call_method copy_(*(FakeTensor(..., size=(8, 4, 3, 3)), FakeTensor(..., size=(3, 4, 5, 6))), **{}):\nexpand: attempting to expand a dimension of length 3!\n\nfrom user c"}
+{"case": 7, "status": "exception", "elapsed": 0.656, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 8, "status": "exception", "elapsed": 0.643, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 9, "status": "success", "elapsed": 0.675, "detail": ""}
+{"case": 10, "status": "exception", "elapsed": 0.649, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 11, "status": "exception", "elapsed": 0.685, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 12, "status": "exception", "elapsed": 0.653, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 13, "status": "exception", "elapsed": 0.656, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 4, "status": "exception", "elapsed": 0.842, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 5, "status": "exception", "elapsed": 0.651, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 6, "status": "exception", "elapsed": 4.36, "detail": "TorchRuntimeError: Failed running call_method copy_(*(FakeTensor(..., size=(8, 4, 3, 3)), FakeTensor(..., size=(3, 4, 5, 6))), **{}):\nexpand: attempting to expand a dimension of length 3!\n\nfrom user c"}
+{"case": 7, "status": "exception", "elapsed": 0.721, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 8, "status": "exception", "elapsed": 0.753, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 9, "status": "success", "elapsed": 0.664, "detail": ""}
+{"case": 10, "status": "exception", "elapsed": 0.693, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 11, "status": "exception", "elapsed": 0.646, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 12, "status": "exception", "elapsed": 0.654, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 13, "status": "exception", "elapsed": 0.651, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 14, "status": "exception", "elapsed": 0.64, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 15, "status": "exception", "elapsed": 0.651, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 16, "status": "exception", "elapsed": 0.736, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 17, "status": "exception", "elapsed": 0.731, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 18, "status": "exception", "elapsed": 0.654, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 19, "status": "exception", "elapsed": 0.626, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 20, "status": "exception", "elapsed": 0.634, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 21, "status": "exception", "elapsed": 0.624, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 4, "status": "exception", "elapsed": 0.846, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 5, "status": "exception", "elapsed": 0.288, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 6, "status": "exception", "elapsed": 3.873, "detail": "TorchRuntimeError: Failed running call_method copy_(*(FakeTensor(..., size=(8, 4, 3, 3)), FakeTensor(..., size=(3, 4, 5, 6))), **{}):\nexpand: attempting to expand a dimension of length 3!\n\nfrom user c"}
+{"case": 7, "status": "exception", "elapsed": 0.292, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 8, "status": "exception", "elapsed": 0.292, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 9, "status": "success", "elapsed": 0.29, "detail": ""}
+{"case": 10, "status": "exception", "elapsed": 0.288, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 11, "status": "exception", "elapsed": 0.291, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 12, "status": "exception", "elapsed": 0.293, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 13, "status": "exception", "elapsed": 0.295, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 14, "status": "exception", "elapsed": 0.321, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 15, "status": "exception", "elapsed": 0.294, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 16, "status": "exception", "elapsed": 0.286, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 17, "status": "exception", "elapsed": 0.285, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 18, "status": "exception", "elapsed": 0.33, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 19, "status": "exception", "elapsed": 0.298, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 20, "status": "exception", "elapsed": 0.287, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 21, "status": "exception", "elapsed": 0.289, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 0, "status": "exception", "elapsed": 0.287, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 1, "status": "exception", "elapsed": 0.333, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 2, "status": "exception", "elapsed": 0.286, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 3, "status": "exception", "elapsed": 0.289, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 4, "status": "exception", "elapsed": 0.846, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 5, "status": "exception", "elapsed": 0.288, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 6, "status": "exception", "elapsed": 4.919, "detail": "TorchRuntimeError: Failed running call_method copy_(*(FakeTensor(..., size=(8, 4, 3, 3)), FakeTensor(..., size=(3, 4, 5, 6))), **{}):\nexpand: attempting to expand a dimension of length 3!\n\nfrom user c"}
+{"case": 7, "status": "exception", "elapsed": 0.29, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 8, "status": "exception", "elapsed": 0.348, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 9, "status": "success", "elapsed": 0.286, "detail": ""}
+{"case": 10, "status": "exception", "elapsed": 0.287, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 11, "status": "exception", "elapsed": 0.288, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 12, "status": "exception", "elapsed": 0.29, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 13, "status": "exception", "elapsed": 0.285, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 14, "status": "exception", "elapsed": 0.285, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 15, "status": "exception", "elapsed": 0.286, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 16, "status": "exception", "elapsed": 0.286, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 17, "status": "exception", "elapsed": 0.283, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 18, "status": "exception", "elapsed": 0.285, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 19, "status": "exception", "elapsed": 0.289, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 20, "status": "exception", "elapsed": 0.294, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 21, "status": "exception", "elapsed": 0.432, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 0, "status": "exception", "elapsed": 0.285, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 1, "status": "exception", "elapsed": 0.283, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 2, "status": "exception", "elapsed": 0.282, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}
+{"case": 3, "status": "exception", "elapsed": 0.331, "detail": "RuntimeError: The size of tensor a (3) must match the size of tensor b (6) at non-singleton dimension 3"}

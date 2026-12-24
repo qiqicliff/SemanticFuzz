@@ -1,0 +1,87 @@
+import torch
+
+input_data = torch.tensor([[1.0, float('nan'), 3.0], [4.0, 5.0, float('nan')]])
+result = torch.nanmean(input_data, dim=1, keepdim=False, dtype=torch.float32)
+expected = torch.tensor([2.0, 4.5], dtype=torch.float32)
+assert result.dtype == torch.float32
+assert result.shape == (2,)
+assert torch.allclose(result, expected)
+print("test1 dim1 result:", result)
+
+clean_data = torch.tensor([[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]])
+mean_result = torch.nanmean(clean_data, dim=1)
+mean_expected = torch.mean(clean_data, dim=1)
+assert torch.allclose(mean_result, mean_expected)
+print("test1 clean equals mean:", mean_result)
+
+all_nan_row = torch.tensor([[float('nan'), float('nan')], [1.0, 2.0]])
+row_result = torch.nanmean(all_nan_row, dim=1)
+assert torch.isnan(row_result[0])
+assert torch.equal(row_result[1:], torch.tensor([1.5]))
+print("test1 nan row handled:", row_result)
+=====PROGRAM-BOUNDARY=====
+import torch
+
+input_data = torch.tensor([[float('nan'), 2.0], [3.0, float('nan')], [5.0, 6.0]])
+result = torch.nanmean(input_data, dim=0, keepdim=True)
+expected = torch.tensor([[4.0, 4.0]], dtype=torch.float32)
+assert result.shape == (1, 2)
+assert torch.allclose(result, expected)
+print("test2 dim0 keepdim:", result)
+
+out_tensor = torch.empty(2, dtype=torch.float32)
+returned = torch.nanmean(input_data, dim=1, keepdim=False, out=out_tensor)
+assert returned is out_tensor
+assert torch.allclose(out_tensor, torch.tensor([2.0, 3.0, 5.5]))
+print("test2 out:", out_tensor)
+
+scalar_data = torch.tensor([1.0, float('nan'), 3.0])
+scalar_result = torch.nanmean(scalar_data)
+assert torch.allclose(scalar_result, torch.tensor(2.0))
+assert scalar_result.dtype == torch.float32
+print("test2 scalar-like:", scalar_result)
+print("test2 done")
+=====PROGRAM-BOUNDARY=====
+import torch
+
+data = torch.tensor([[1.0, float('nan')], [3.0, 4.0]], dtype=torch.float32)
+result = torch.nanmean(data, dtype=torch.float64)
+assert result.dtype == torch.float64
+assert torch.allclose(result, torch.tensor(8.0 / 3.0, dtype=torch.float64))
+print("test3 global dtype:", result)
+
+row_result = torch.nanmean(data, dim=1, dtype=torch.float64)
+expected = torch.tensor([1.0, 3.5], dtype=torch.float64)
+assert row_result.dtype == torch.float64
+assert torch.allclose(row_result, expected)
+print("test3 rows dtype:", row_result)
+
+col_result = torch.nanmean(data, dim=0, keepdim=True, dtype=torch.float64)
+expected_col = torch.tensor([[2.0, 4.0]], dtype=torch.float64)
+assert col_result.shape == (1, 2)
+assert torch.allclose(col_result, expected_col)
+print("test3 cols keepdim:", col_result)
+assert result.shape == ()
+print("test3 done")
+=====PROGRAM-BOUNDARY=====
+import torch
+
+nan_data = torch.tensor([[float('nan'), float('nan')], [float('nan'), float('nan')]])
+result = torch.nanmean(nan_data)
+assert torch.isnan(result)
+print("test4 all nan:", result)
+assert result.dtype == torch.float32
+print("test4 nan dtype ok")
+
+part_data = torch.tensor([[float('nan'), 2.0], [3.0, float('nan')]])
+result_dim0 = torch.nanmean(part_data, dim=0)
+expected_dim0 = torch.tensor([3.0, 2.0])
+assert torch.allclose(result_dim0, expected_dim0)
+print("test4 dim0:", result_dim0)
+
+result_dim1 = torch.nanmean(part_data, dim=1, keepdim=True)
+expected_dim1 = torch.tensor([[2.0], [3.0]])
+assert result_dim1.shape == (2, 1)
+assert torch.allclose(result_dim1, expected_dim1)
+print("test4 dim1 keepdim:", result_dim1)
+print("test4 done")

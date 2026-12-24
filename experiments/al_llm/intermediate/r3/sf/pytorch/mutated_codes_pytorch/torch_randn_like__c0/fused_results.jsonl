@@ -1,0 +1,60 @@
+{"case": 0, "status": "success", "elapsed": 0.678, "detail": ""}
+{"case": 1, "status": "exception", "elapsed": 0.661, "detail": "TypeError: randn_like(): argument 'dtype' must be torch.dtype, not float"}
+{"case": 2, "status": "exception", "elapsed": 0.659, "detail": "AssertionError: "}
+{"case": 3, "status": "success", "elapsed": 1.002, "detail": ""}
+{"case": 4, "status": "success", "elapsed": 0.662, "detail": ""}
+{"case": 5, "status": "success", "elapsed": 4.837, "detail": ""}
+{"case": 6, "status": "success", "elapsed": 0.68, "detail": ""}
+{"case": 7, "status": "success", "elapsed": 0.647, "detail": ""}
+{"case": 8, "status": "success", "elapsed": 0.698, "detail": ""}
+{"case": 9, "status": "success", "elapsed": 0.727, "detail": ""}
+{"case": 10, "status": "success", "elapsed": 0.655, "detail": ""}
+{"case": 11, "status": "success", "elapsed": 0.713, "detail": ""}
+{"case": 12, "status": "success", "elapsed": 0.677, "detail": ""}
+{"case": 3, "status": "success", "elapsed": 0.844, "detail": ""}
+{"case": 4, "status": "success", "elapsed": 0.644, "detail": ""}
+{"case": 5, "status": "success", "elapsed": 4.815, "detail": ""}
+{"case": 6, "status": "success", "elapsed": 0.681, "detail": ""}
+{"case": 7, "status": "success", "elapsed": 0.697, "detail": ""}
+{"case": 8, "status": "success", "elapsed": 0.658, "detail": ""}
+{"case": 9, "status": "success", "elapsed": 0.682, "detail": ""}
+{"case": 10, "status": "success", "elapsed": 0.646, "detail": ""}
+{"case": 11, "status": "success", "elapsed": 0.646, "detail": ""}
+{"case": 12, "status": "success", "elapsed": 0.636, "detail": ""}
+{"case": 13, "status": "success", "elapsed": 1.651, "detail": ""}
+{"case": 14, "status": "success", "elapsed": 0.645, "detail": ""}
+{"case": 15, "status": "success", "elapsed": 0.718, "detail": ""}
+{"case": 16, "status": "success", "elapsed": 0.874, "detail": ""}
+{"case": 17, "status": "success", "elapsed": 0.695, "detail": ""}
+{"case": 18, "status": "success", "elapsed": 0.635, "detail": ""}
+{"case": 19, "status": "success", "elapsed": 0.686, "detail": ""}
+{"case": 20, "status": "success", "elapsed": 0.652, "detail": ""}
+{"case": 21, "status": "exception", "elapsed": 0.636, "detail": "RuntimeError: Storage size calculation overflowed with sizes=[9223372036854775807, 4, 5]"}
+{"case": 22, "status": "exception", "elapsed": 0.627, "detail": "RuntimeError: [enforce fail at alloc_cpu.cpp:117] err == 0. DefaultCPUAllocator: can't allocate memory: you tried to allocate 171798691760 bytes. Error code 12 (Cannot allocate memory)"}
+{"case": 23, "status": "success", "elapsed": 0.619, "detail": ""}
+{"case": 24, "status": "exception", "elapsed": 0.622, "detail": "RuntimeError: Trying to create tensor with negative dimension -36028797018963968: [-36028797018963968, 4, 5]"}
+{"case": 3, "status": "success", "elapsed": 0.823, "detail": ""}
+{"case": 4, "status": "success", "elapsed": 0.292, "detail": ""}
+{"case": 5, "status": "success", "elapsed": 5.162, "detail": ""}
+{"case": 6, "status": "success", "elapsed": 0.286, "detail": ""}
+{"case": 7, "status": "success", "elapsed": 0.285, "detail": ""}
+{"case": 8, "status": "success", "elapsed": 0.3, "detail": ""}
+{"case": 9, "status": "success", "elapsed": 0.283, "detail": ""}
+{"case": 10, "status": "success", "elapsed": 0.289, "detail": ""}
+{"case": 11, "status": "success", "elapsed": 0.291, "detail": ""}
+{"case": 12, "status": "success", "elapsed": 0.286, "detail": ""}
+{"case": 13, "status": "success", "elapsed": 0.287, "detail": ""}
+{"case": 14, "status": "success", "elapsed": 0.281, "detail": ""}
+{"case": 15, "status": "success", "elapsed": 0.303, "detail": ""}
+{"case": 16, "status": "success", "elapsed": 0.332, "detail": ""}
+{"case": 17, "status": "success", "elapsed": 0.287, "detail": ""}
+{"case": 18, "status": "success", "elapsed": 0.368, "detail": ""}
+{"case": 19, "status": "success", "elapsed": 0.328, "detail": ""}
+{"case": 20, "status": "success", "elapsed": 0.283, "detail": ""}
+{"case": 0, "status": "success", "elapsed": 0.281, "detail": ""}
+{"case": 1, "status": "exception", "elapsed": 0.282, "detail": "TypeError: randn_like(): argument 'dtype' must be torch.dtype, not float"}
+{"case": 2, "status": "exception", "elapsed": 0.283, "detail": "AssertionError: "}
+{"case": 21, "status": "exception", "elapsed": 0.283, "detail": "RuntimeError: Storage size calculation overflowed with sizes=[9223372036854775807, 4, 5]"}
+{"case": 22, "status": "exception", "elapsed": 0.284, "detail": "RuntimeError: [enforce fail at alloc_cpu.cpp:117] err == 0. DefaultCPUAllocator: can't allocate memory: you tried to allocate 171798691760 bytes. Error code 12 (Cannot allocate memory)"}
+{"case": 23, "status": "success", "elapsed": 0.282, "detail": ""}
+{"case": 24, "status": "exception", "elapsed": 0.28, "detail": "RuntimeError: Trying to create tensor with negative dimension -36028797018963968: [-36028797018963968, 4, 5]"}

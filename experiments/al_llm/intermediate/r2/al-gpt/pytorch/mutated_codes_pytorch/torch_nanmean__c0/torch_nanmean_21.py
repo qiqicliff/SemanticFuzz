@@ -1,0 +1,18 @@
+import torch
+values = torch.tensor([[float("nan"), float("nan")],
+                       [2.0, float("nan")]])
+row_result = torch.nanmean(values, dim=1, keepdim=True)
+assert row_result.shape == (2, 1)
+assert torch.isnan(row_result[0, 0])
+assert torch.isclose(row_result[1, 0], torch.tensor(2.0))
+column_result = torch.nanmean(values, dim=0, keepdim=False)
+assert column_result.shape == (2,)
+assert torch.isclose(column_result[0], torch.tensor(2.0))
+assert torch.isnan(column_result[1])
+full_result = torch.nanmean(values)
+assert torch.isclose(full_result, torch.tensor(2.0))
+empty_result = torch.nanmean(torch.tensor([float("nan")]))
+assert torch.isnan(empty_result)
+print("all nan slice test passed")
+print(row_result)
+print(column_result)

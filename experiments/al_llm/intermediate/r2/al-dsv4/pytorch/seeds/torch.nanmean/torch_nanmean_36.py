@@ -1,0 +1,21 @@
+import torch
+input_data = torch.tensor([[1.0, float('nan'), 3.0], [4.0, 5.0, float('nan')]])
+result = torch.nanmean(input_data, dim=1, keepdim=False, dtype=torch.float32)
+print(result)
+expected = torch.tensor([2.0, 4.5], dtype=torch.float32)
+print(torch.equal(result, expected))
+print(result.shape)
+print(result.dtype)
+print("done")
+def manual_nanmean_rows(t):
+    mask = ~torch.isnan(t)
+    sums = torch.where(mask, t, torch.zeros_like(t)).sum(dim=1)
+    counts = mask.sum(dim=1)
+    return sums / counts
+manual = manual_nanmean_rows(input_data)
+print(manual)
+print(torch.allclose(result, manual))
+assert torch.allclose(result, manual)
+print("assert passed")
+print("result:", result)
+print("shape:", result.shape)

@@ -1,0 +1,23 @@
+import torch
+
+input_tensor = torch.tensor([[7.0, -8.0, 9.0], [10.0, -11.0, 12.0]])
+other_tensor = torch.tensor([2.0, 3.0, -4.0])
+out_tensor = torch.empty_like(input_tensor)
+result = torch.div(input_tensor, other_tensor, rounding_mode='trunc', out=out_tensor)
+print("Input:")
+print(input_tensor)
+print("Other:", other_tensor)
+print("Input shape:", input_tensor.shape)
+print("Result shape:", result.shape)
+print("Out tensor:")
+print(out_tensor)
+print("Result:")
+print(result)
+print("Same object:", result is out_tensor)
+manual = torch.trunc(input_tensor / other_tensor)
+print("Manual trunc:")
+print(manual)
+print("Result matches manual:", torch.equal(result, manual))
+assert torch.equal(result, manual)
+assert result is out_tensor
+print("Trunc rounding test passed.")

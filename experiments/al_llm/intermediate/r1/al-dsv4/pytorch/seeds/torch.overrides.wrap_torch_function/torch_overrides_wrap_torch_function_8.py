@@ -1,0 +1,15 @@
+import torch
+
+def dummy_func(*args, **kwargs):
+    return args[0]
+
+wrapped_func = torch.overrides.wrap_torch_function(dummy_func, "add")
+a = torch.tensor([1.0])
+b = torch.tensor([2.0])
+result = wrapped_func(a, b)
+
+assert callable(wrapped_func)
+assert isinstance(result, torch.Tensor)
+assert torch.equal(result, a)
+assert result.shape == a.shape
+assert result.numel() == 1

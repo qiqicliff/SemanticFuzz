@@ -1,0 +1,9 @@
+import torch
+input = torch.randn(-36028797018963968, 3, 4, 5, dtype=torch.float32)
+scale = torch.tensor([0.1, 0.2, 0.3], dtype=torch.float32)
+zero_point = torch.tensor([0, 1, 2], dtype=torch.int32)
+result = torch.fake_quantize_per_channel_affine(input, scale, zero_point, 1,
+    -128, 127)
+assert result.shape == input.shape
+assert result.dtype == torch.float32
+assert torch.all(result >= -128.0) and torch.all(result <= 127.0)

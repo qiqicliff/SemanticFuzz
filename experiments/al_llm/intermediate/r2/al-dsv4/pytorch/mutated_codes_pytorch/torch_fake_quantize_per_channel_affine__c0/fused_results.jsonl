@@ -1,0 +1,30 @@
+{"case": 0, "status": "success", "elapsed": 0.666, "detail": ""}
+{"case": 1, "status": "success", "elapsed": 0.66, "detail": ""}
+{"case": 2, "status": "success", "elapsed": 0.62, "detail": ""}
+{"case": 3, "status": "success", "elapsed": 0.628, "detail": ""}
+{"case": 4, "status": "success", "elapsed": 0.623, "detail": ""}
+{"case": 5, "status": "exception", "elapsed": 0.726, "detail": "RuntimeError: `zero_point` must be between `quant_min` and `quant_max`."}
+{"case": 6, "status": "success", "elapsed": 0.64, "detail": ""}
+{"case": 7, "status": "exception", "elapsed": 0.627, "detail": "RuntimeError: `axis` must be between 0 and number of dimensions of input"}
+{"case": 8, "status": "success", "elapsed": 0.616, "detail": ""}
+{"case": 9, "status": "success", "elapsed": 0.612, "detail": ""}
+{"case": 10, "status": "exception", "elapsed": 0.631, "detail": "RuntimeError: dimensions of scale and zero-point are not consistent with input tensor"}
+{"case": 11, "status": "success", "elapsed": 0.634, "detail": ""}
+{"case": 12, "status": "success", "elapsed": 0.627, "detail": ""}
+{"case": 13, "status": "success", "elapsed": 0.628, "detail": ""}
+{"case": 14, "status": "success", "elapsed": 0.632, "detail": ""}
+{"case": 0, "status": "success", "elapsed": 0.603, "detail": ""}
+{"case": 1, "status": "success", "elapsed": 0.287, "detail": ""}
+{"case": 2, "status": "success", "elapsed": 0.285, "detail": ""}
+{"case": 3, "status": "success", "elapsed": 0.288, "detail": ""}
+{"case": 4, "status": "success", "elapsed": 0.285, "detail": ""}
+{"case": 5, "status": "exception", "elapsed": 0.282, "detail": "RuntimeError: `zero_point` must be between `quant_min` and `quant_max`."}
+{"case": 6, "status": "success", "elapsed": 0.29, "detail": ""}
+{"case": 7, "status": "exception", "elapsed": 0.326, "detail": "RuntimeError: `axis` must be between 0 and number of dimensions of input"}
+{"case": 8, "status": "success", "elapsed": 0.287, "detail": ""}
+{"case": 9, "status": "success", "elapsed": 0.286, "detail": ""}
+{"case": 10, "status": "exception", "elapsed": 0.281, "detail": "RuntimeError: dimensions of scale and zero-point are not consistent with input tensor"}
+{"case": 11, "status": "success", "elapsed": 0.283, "detail": ""}
+{"case": 12, "status": "success", "elapsed": 0.282, "detail": ""}
+{"case": 13, "status": "success", "elapsed": 0.283, "detail": ""}
+{"case": 14, "status": "success", "elapsed": 0.286, "detail": ""}

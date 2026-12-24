@@ -1,0 +1,31 @@
+import torch
+import torch.nn.functional as F
+x = torch.tensor([[1.0, 2.0, 3.0], [2.0, 3.0, 4.0]])
+y = F.softmax(x, dim=1)
+assert torch.allclose(y.sum(dim=1), torch.ones(2))
+assert torch.all((y >= 0) & (y <= 1))
+print(y)
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.functional as F
+x = torch.tensor([[0.0, 1.0], [2.0, 3.0], [4.0, 5.0]])
+y = F.softmax(x, dim=0)
+assert torch.allclose(y.sum(dim=0), torch.ones(2))
+assert torch.all((y >= 0) & (y <= 1))
+print(y)
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.functional as F
+x = torch.tensor([[-2.0, 0.0, 2.0], [3.0, 1.0, -1.0]])
+y = F.softmax(x, dim=-1)
+assert torch.allclose(y.sum(dim=-1), torch.ones(2))
+assert y[0, 2] > y[0, 1] > y[0, 0]
+print(y)
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.nn.functional as F
+x = torch.tensor([[1.0, 2.0], [3.0, 4.0]], dtype=torch.float32)
+y = F.softmax(x, dim=1, dtype=torch.float64)
+assert y.dtype == torch.float64
+assert torch.allclose(y.sum(dim=1), torch.ones(2, dtype=torch.float64))
+print(y)

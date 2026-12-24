@@ -1,0 +1,2 @@
+{"case": 0, "status": "exception", "elapsed": 0.674, "detail": "TypeError: var_mean() received an invalid combination of arguments - got (Tensor, out=tuple, keepdim=bool, correction=int, dim=int), but expected one of:\n * (Tensor input, tuple of ints dim, bool unbi"}
+{"case": 0, "status": "exception", "elapsed": 0.629, "detail": "TypeError: var_mean() received an invalid combination of arguments - got (Tensor, out=tuple, keepdim=bool, correction=int, dim=int), but expected one of:\n * (Tensor input, tuple of ints dim, bool unbi"}

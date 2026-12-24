@@ -1,0 +1,10 @@
+{"case": 0, "status": "success", "elapsed": 0.609, "detail": ""}
+{"case": 1, "status": "exception", "elapsed": 0.652, "detail": "RuntimeError: Storage size calculation overflowed with sizes=[9223372036854775807, 3, 4, 5]"}
+{"case": 2, "status": "exception", "elapsed": 0.61, "detail": "RuntimeError: [enforce fail at alloc_cpu.cpp:117] err == 0. DefaultCPUAllocator: can't allocate memory: you tried to allocate 515396075280 bytes. Error code 12 (Cannot allocate memory)"}
+{"case": 3, "status": "success", "elapsed": 0.633, "detail": ""}
+{"case": 4, "status": "exception", "elapsed": 0.603, "detail": "RuntimeError: Trying to create tensor with negative dimension -36028797018963968: [-36028797018963968, 3, 4, 5]"}
+{"case": 0, "status": "success", "elapsed": 0.653, "detail": ""}
+{"case": 1, "status": "exception", "elapsed": 0.345, "detail": "RuntimeError: Storage size calculation overflowed with sizes=[9223372036854775807, 3, 4, 5]"}
+{"case": 2, "status": "exception", "elapsed": 0.305, "detail": "RuntimeError: [enforce fail at alloc_cpu.cpp:117] err == 0. DefaultCPUAllocator: can't allocate memory: you tried to allocate 515396075280 bytes. Error code 12 (Cannot allocate memory)"}
+{"case": 3, "status": "success", "elapsed": 0.302, "detail": ""}
+{"case": 4, "status": "exception", "elapsed": 0.306, "detail": "RuntimeError: Trying to create tensor with negative dimension -36028797018963968: [-36028797018963968, 3, 4, 5]"}

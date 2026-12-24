@@ -1,0 +1,47 @@
+import torch
+input_data = torch.tensor([0.0, 1.0, -1.0, 2.5], dtype=torch.float64)
+result = torch.special.i0e(input_data)
+assert result.shape == input_data.shape
+assert result.dtype == input_data.dtype
+assert torch.isfinite(result).all()
+assert torch.all(result > 0)
+assert torch.isclose(result[0], torch.tensor(1.0, dtype=result.dtype))
+assert torch.isclose(result[1], result[2])
+assert torch.all(result <= 1.0)
+print(result)
+=====PROGRAM-BOUNDARY=====
+import torch
+input_data = torch.linspace(-8.0, 8.0, steps=9, dtype=torch.float32)
+result = torch.special.i0e(input_data)
+expected = torch.special.i0e(-input_data)
+assert result.shape == input_data.shape
+assert torch.isfinite(result).all()
+assert torch.allclose(result, expected)
+assert torch.all(result > 0)
+assert torch.isclose(result[4], torch.tensor(1.0))
+assert result[4] == result.max()
+print(result)
+=====PROGRAM-BOUNDARY=====
+import torch
+input_data = torch.tensor([0.0, 3.0, 20.0, 100.0], dtype=torch.float64)
+result = torch.special.i0e(input_data)
+assert result.shape == input_data.shape
+assert result.dtype == input_data.dtype
+assert torch.isfinite(result).all()
+assert torch.all(result > 0)
+assert torch.isclose(result[0], torch.tensor(1.0, dtype=result.dtype))
+assert result[1] > result[2]
+assert result[2] > result[3]
+print(result)
+=====PROGRAM-BOUNDARY=====
+import torch
+base = torch.tensor([[1.0, -1.0], [2.0, -2.0], [0.0, 0.0]])
+input_data = base.transpose(0, 1)
+result = torch.special.i0e(input_data)
+assert result.shape == input_data.shape
+assert result.dtype == input_data.dtype
+assert torch.isfinite(result).all()
+assert torch.all(result > 0)
+assert torch.allclose(result[0], result[1])
+assert torch.isclose(result[0, 2], torch.tensor(1.0))
+print(result)

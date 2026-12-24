@@ -1,0 +1,50 @@
+import torch
+input_tensor = torch.randn(3, 4, 5, dtype=torch.float32)
+result = torch.randn_like(input_tensor)
+print(result.shape)
+print(result.dtype)
+print(result.layout)
+print(result.device)
+print(result.requires_grad)
+assert result.shape == input_tensor.shape
+assert result.dtype == input_tensor.dtype
+=====PROGRAM-BOUNDARY=====
+import torch
+input_tensor = torch.randn(2, 6, dtype=torch.float64)
+result = torch.randn_like(input_tensor, dtype=torch.float32, requires_grad=True)
+print(result.shape)
+print(result.dtype)
+print(result.requires_grad)
+print(result.layout)
+print(result.device)
+assert result.shape == input_tensor.shape
+assert result.dtype == torch.float32
+assert result.requires_grad
+=====PROGRAM-BOUNDARY=====
+import torch
+input_tensor = torch.randn(2, 3, 4, 5, dtype=torch.float32)
+input_tensor = input_tensor.contiguous(memory_format=torch.channels_last)
+result = torch.randn_like(input_tensor, memory_format=torch.channels_last)
+print(result.shape)
+print(result.stride())
+print(result.dtype)
+print(result.layout)
+print(result.device)
+assert result.shape == input_tensor.shape
+assert result.is_contiguous(memory_format=torch.channels_last)
+assert result.dtype == input_tensor.dtype
+=====PROGRAM-BOUNDARY=====
+import torch
+base = torch.randn(8, 10, dtype=torch.float32)
+input_tensor = base[:, ::2]
+result = torch.randn_like(input_tensor, dtype=torch.float64, device=torch.device("cpu"))
+print(input_tensor.shape)
+print(input_tensor.stride())
+print(result.shape)
+print(result.stride())
+print(result.dtype)
+print(result.layout)
+print(result.device)
+assert result.shape == input_tensor.shape
+assert result.dtype == torch.float64
+assert result.device.type == "cpu"

@@ -1,0 +1,39 @@
+import torch
+x = torch.tensor([0.0, 2.0, -3.0])
+y = torch.neg(x)
+assert torch.equal(y, torch.tensor([0.0, -2.0, 3.0]))
+assert torch.equal(x, torch.tensor([0.0, 2.0, -3.0]))
+assert y.shape == x.shape
+assert y.dtype == x.dtype
+assert y.device == x.device
+assert torch.equal(torch.neg(y), x)
+=====PROGRAM-BOUNDARY=====
+import torch
+x = torch.tensor([[1, -2], [3, -4]], dtype=torch.int64)
+y = torch.neg(x)
+expected = torch.tensor([[-1, 2], [-3, 4]], dtype=torch.int64)
+assert torch.equal(y, expected)
+assert y.shape == (2, 2)
+assert y.dtype == torch.int64
+assert torch.equal(torch.neg(y), x)
+assert torch.equal(x, torch.tensor([[1, -2], [3, -4]]))
+=====PROGRAM-BOUNDARY=====
+import torch
+x = torch.tensor([1.25, -2.5, 0.75], dtype=torch.float64)
+y = torch.neg(x)
+expected = torch.tensor([-1.25, 2.5, -0.75], dtype=torch.float64)
+assert torch.allclose(y, expected)
+assert y.dtype == torch.float64
+assert y.numel() == 3
+assert torch.allclose(torch.neg(y), x)
+assert torch.allclose(x + y, torch.zeros_like(x))
+=====PROGRAM-BOUNDARY=====
+import torch
+x = torch.tensor([], dtype=torch.float32)
+y = torch.neg(x)
+assert y.numel() == 0
+assert y.shape == x.shape
+assert y.dtype == x.dtype
+z = torch.neg(torch.tensor([-8.0]))
+assert torch.equal(z, torch.tensor([8.0]))
+assert torch.equal(torch.neg(z), torch.tensor([-8.0]))

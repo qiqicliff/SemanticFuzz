@@ -1,0 +1,86 @@
+import torch
+x = torch.randn(3, 3, requires_grad=True)
+y = x ** 2
+z = y.sum()
+with torch.autograd.grad_mode.set_multithreading_enabled(True):
+    z.backward()
+print(x.grad)
+x.grad = None
+with torch.autograd.grad_mode.set_multithreading_enabled(False):
+    y = x ** 3
+    z = y.sum()
+    z.backward()
+print(x.grad)
+w = torch.randn(3, 3, requires_grad=True)
+out = (w * x).sum()
+out.backward()
+print(w.grad)
+torch.autograd.grad_mode.set_multithreading_enabled(True)
+torch.autograd.grad_mode.set_multithreading_enabled(False)
+a = torch.randn(2, 2, requires_grad=True)
+b = a.sum()
+with torch.autograd.grad_mode.set_multithreading_enabled(True):
+    b.backward()
+print(a.grad)
+with torch.autograd.grad_mode.set_multithreading_enabled(False):
+    b = (a * 2).sum()
+    b.backward()
+print(a.grad)
+=====PROGRAM-BOUNDARY=====
+import torch
+import threading
+x = torch.randn(4, 4, requires_grad=True)
+def worker():
+    y = (x * x).sum()
+    with torch.autograd.grad_mode.set_multithreading_enabled(True):
+        y.backward()
+    print(x.grad)
+thread = threading.Thread(target=worker)
+thread.start()
+thread.join()
+x.grad = None
+with torch.autograd.grad_mode.set_multithreading_enabled(False):
+    y = (x * x).sum()
+    y.backward()
+print(x.grad)
+torch.autograd.grad_mode.set_multithreading_enabled(True)
+torch.autograd.grad_mode.set_multithreading_enabled(False)
+a = torch.randn(3, 3, requires_grad=True)
+with torch.autograd.grad_mode.set_multithreading_enabled(True):
+    a.mul(2).sum().backward()
+print(a.grad)
+torch.autograd.grad_mode.set_multithreading_enabled(False)
+a.mul(3).sum().backward()
+print(a.grad)
+z = torch.randn(2, 2, requires_grad=True)
+z.sum().backward()
+print(z.grad)
+=====PROGRAM-BOUNDARY=====
+import torch
+x = torch.randn(5, requires_grad=True)
+y = x ** 2
+with torch.autograd.grad_mode.set_multithreading_enabled(True):
+    grad = torch.autograd.grad(y.sum(), x)[0]
+print(grad)
+x.grad = None
+with torch.autograd.grad_mode.set_multithreading_enabled(False):
+    grad = torch.autograd.grad((x ** 3).sum(), x)[0]
+print(grad)
+torch.autograd.grad_mode.set_multithreading_enabled(True)
+torch.autograd.grad_mode.set_multithreading_enabled(False)
+a = torch.randn(3, 3, requires_grad=True)
+b = a ** 2
+c = b.sum()
+with torch.autograd.grad_mode.set_multithreading_enabled(True):
+    c.backward()
+print(a.grad)
+a.grad = None
+with torch.autograd.grad_mode.set_multithreading_enabled(False):
+    (a * 2).sum().backward()
+print(a.grad)
+z = torch.randn(2, 2, requires_grad=True)
+with torch.autograd.grad_mode.set_multithreading_enabled(True):
+    z.sum().backward()
+with torch.autograd.grad_mode.set_multithreading_enabled(False):
+    z.mul(3).sum().backward()
+print(z.grad)

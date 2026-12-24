@@ -1,0 +1,106 @@
+{
+ "leg": "work/r3/sf/pytorch",
+ "apis": {
+  "torch.div": {
+   "valid": 44,
+   "success": 33,
+   "exception": 11,
+   "timeout": 0,
+   "runcrash": 0,
+   "runerror": 0,
+   "bad_stages": [],
+   "unusable_reasons": []
+  },
+  "torch.special.i0e": {
+   "valid": 24,
+   "success": 21,
+   "exception": 3,
+   "timeout": 0,
+   "runcrash": 0,
+   "runerror": 0,
+   "bad_stages": [],
+   "unusable_reasons": []
+  },
+  "torch.optim.lr_scheduler.LambdaLR": {
+   "valid": 29,
+   "success": 19,
+   "exception": 10,
+   "timeout": 0,
+   "runcrash": 0,
+   "runerror": 0,
+   "bad_stages": [],
+   "unusable_reasons": []
+  },
+  "torch.logaddexp": {
+   "valid": 32,
+   "success": 6,
+   "exception": 26,
+   "timeout": 0,
+   "runcrash": 0,
+   "runerror": 0,
+   "bad_stages": [],
+   "unusable_reasons": []
+  },
+  "torch.neg": {
+   "valid": 22,
+   "success": 18,
+   "exception": 4,
+   "timeout": 0,
+   "runcrash": 0,
+   "runerror": 0,
+   "bad_stages": [],
+   "unusable_reasons": []
+  },
+  "torch.nested.nested_tensor": {
+   "valid": 22,
+   "success": 9,
+   "exception": 13,
+   "timeout": 0,
+   "runcrash": 0,
+   "runerror": 0,
+   "bad_stages": [],
+   "unusable_reasons": []
+  },
+  "torch.randn_like": {
+   "valid": 30,
+   "success": 22,
+   "exception": 8,
+   "timeout": 0,
+   "runcrash": 0,
+   "runerror": 0,
+   "bad_stages": [],
+   "unusable_reasons": []
+  },
+  "torch.fx.symbolic_trace": {
+   "valid": 21,
+   "success": 6,
+   "exception": 15,
+   "timeout": 0,
+   "runcrash": 0,
+   "runerror": 0,
+   "bad_stages": [],
+   "unusable_reasons": []
+  },
+  "torch.nn.functional.tanhshrink": {
+   "valid": 25,
+   "success": 21,
+   "exception": 4,
+   "timeout": 0,
+   "runcrash": 0,
+   "runerror": 0,
+   "bad_stages": [],
+   "unusable_reasons": []
+  },
+  "torch.view_as_real": {
+   "valid": 22,
+   "success": 19,
+   "exception": 3,
+   "timeout": 0,
+   "runcrash": 0,
+   "runerror": 0,
+   "bad_stages": [],
+   "unusable_reasons": []
+  }
+ },
+ "flagged": []
+}

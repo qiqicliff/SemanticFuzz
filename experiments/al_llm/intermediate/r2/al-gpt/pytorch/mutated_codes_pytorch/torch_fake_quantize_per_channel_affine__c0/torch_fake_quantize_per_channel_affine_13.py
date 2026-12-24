@@ -1,0 +1,10 @@
+import torch
+input = torch.tensor([[[-2.0, -0.5], [0.1, 1.7], [3.3, 5.8]]], dtype=torch.float32)
+scale = torch.tensor([0.5, 1.0, 2.0], dtype=torch.float32)
+zero_point = torch.tensor([0, 2, -1], dtype=torch.int32)
+result = torch.fake_quantize_per_channel_affine(input, scale, zero_point, 1, -2, 3)
+expected = torch.tensor([[[-1.0, -0.5], [0.0, 2.0], [3.0, 3.0]]])
+print("result:", result)
+print("expected:", expected)
+print("matches:", torch.allclose(result, expected))
+print("clamped:", torch.all((result >= -2) & (result <= 3)))

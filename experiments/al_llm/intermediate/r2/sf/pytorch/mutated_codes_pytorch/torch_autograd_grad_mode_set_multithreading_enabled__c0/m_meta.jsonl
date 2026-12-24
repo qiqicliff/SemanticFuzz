@@ -1,0 +1,2 @@
+{"file": "m_boundary.py", "api": "torch.autograd.grad_mode.set_multithreading_enabled", "strategy": "boundary", "desc": "Mirror boundary 变异"}
+{"file": "m_shape.py", "api": "torch.autograd.grad_mode.set_multithreading_enabled", "strategy": "shape", "desc": "Mirror shape 变异"}

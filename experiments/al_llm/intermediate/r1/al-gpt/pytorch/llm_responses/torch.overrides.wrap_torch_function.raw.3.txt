@@ -1,0 +1,66 @@
+import torch
+def dummy_func(*args, **kwargs):
+    return args[0] + args[1]
+wrapped_func = torch.overrides.wrap_torch_function(dummy_func, "add")
+left = torch.tensor([1.0, 2.0])
+right = torch.tensor([2.0, 4.0])
+result = wrapped_func(left, right)
+assert callable(wrapped_func)
+assert wrapped_func.__name__ == "dummy_func"
+assert isinstance(result, torch.Tensor)
+assert result.shape == torch.Size([2])
+assert result.dtype == torch.float32
+assert result.device == left.device
+assert not result.requires_grad
+torch.testing.assert_close(result, torch.tensor([3.0, 6.0]))
+=====PROGRAM-BOUNDARY=====
+import torch
+class Marker:
+    def __init__(self, value):
+        self.value = value
+    def __torch_function__(self, func, types, args=(), kwargs=None):
+        if kwargs is None:
+            kwargs = {}
+        return args[0].value + len(types)
+def dummy_func(*args, **kwargs):
+    raise RuntimeError("dispatcher should be bypassed")
+wrapped_func = torch.overrides.wrap_torch_function(dummy_func, "marker")
+marker = Marker(41)
+result = wrapped_func(marker)
+assert result == 42
+assert isinstance(result, int)
+=====PROGRAM-BOUNDARY=====
+import torch
+def dummy_func(value, scale=1.0, bias=0.0):
+    return value * scale + bias
+wrapped_func = torch.overrides.wrap_torch_function(dummy_func, "scaled_add")
+values = torch.tensor([1.0, 2.0, 3.0])
+result = wrapped_func(values, scale=3.0, bias=-1.0)
+assert callable(wrapped_func)
+assert wrapped_func.__name__ == "dummy_func"
+assert isinstance(result, torch.Tensor)
+assert result.shape == torch.Size([3])
+assert result.dtype == torch.float32
+assert result.device == values.device
+assert not result.requires_grad
+assert result.tolist() == [2.0, 5.0, 8.0]
+torch.testing.assert_close(result, torch.tensor([2.0, 5.0, 8.0]))
+=====PROGRAM-BOUNDARY=====
+import torch
+class OverrideTensor(torch.Tensor):
+    @staticmethod
+    def __new__(cls, value):
+        return torch.Tensor._make_subclass(cls, value, value.requires_grad)
+    @classmethod
+    def __torch_function__(cls, func, types, args=(), kwargs=None):
+        if func.__name__ == "dummy_func":
+            return torch.tensor([-7.0])
+        return super().__torch_function__(func, types, args, kwargs)
+def dummy_func(*args, **kwargs):
+    return args[0] + 100
+wrapped_func = torch.overrides.wrap_torch_function(dummy_func, "override")
+source = OverrideTensor(torch.tensor([3.0]))
+result = wrapped_func(source)
+assert isinstance(result, torch.Tensor)
+assert not isinstance(result, OverrideTensor)
+torch.testing.assert_close(result, torch.tensor([-7.0]))

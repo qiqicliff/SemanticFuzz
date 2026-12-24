@@ -1,0 +1,50 @@
+import torch
+input_data = torch.tensor([0.0, 1.0, -1.0, 2.5])
+result = torch.special.i0e(input_data)
+print("Input:", input_data)
+print("Result:", result)
+print("Shape:", result.shape)
+print("Dtype:", result.dtype)
+expected = torch.exp(-torch.abs(input_data)) * torch.special.i0(input_data)
+print("Expected:", expected)
+comparison = torch.allclose(result, expected)
+print("All close:", comparison)
+assert comparison
+=====PROGRAM-BOUNDARY=====
+import torch
+input_data = torch.tensor([[0.0, 1.0], [2.0, 3.0]], dtype=torch.float64)
+result = torch.special.i0e(input_data)
+print("Input shape:", input_data.shape)
+print("Result:")
+print(result)
+print("Result shape:", result.shape)
+print("Result dtype:", result.dtype)
+flat = result.flatten()
+print("Flattened:", flat)
+print("Mean:", flat.mean())
+print("Sum:", flat.sum())
+=====PROGRAM-BOUNDARY=====
+import torch
+input_data = torch.linspace(-5.0, 5.0, steps=11)
+result = torch.special.i0e(input_data)
+print("Input:", input_data)
+print("Result:", result)
+print("Min:", result.min())
+print("Max:", result.max())
+print("Sum:", result.sum())
+positive_part = input_data[input_data > 0]
+print("Positive inputs:", positive_part)
+print("Corresponding results:", result[input_data > 0])
+=====PROGRAM-BOUNDARY=====
+import torch
+x = torch.tensor(1.5, requires_grad=True)
+y = torch.special.i0e(x)
+y.backward()
+print("Input:", x)
+print("Output:", y)
+print("Gradient:", x.grad)
+x2 = torch.tensor([-2.0, 0.0, 2.0])
+y2 = torch.special.i0e(x2)
+print("Vector input:", x2)
+print("Vector output:", y2)
+print("Done")

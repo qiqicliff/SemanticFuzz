@@ -1,0 +1,16 @@
+import torch
+input_tensor = torch.tensor([[0, -1], [2, -3]], dtype=torch.int64)
+result = torch.bitwise_not(input_tensor)
+expected = torch.tensor([[-1, 0], [-3, 2]], dtype=torch.int64)
+assert torch.equal(result, expected)
+out = torch.empty_like(input_tensor)
+torch.bitwise_not(input_tensor, out=out)
+assert torch.equal(out, expected)
+assert result.dtype == torch.int64
+assert result.shape == (2, 2)
+assert result.is_contiguous()
+assert torch.equal(torch.bitwise_not(result), input_tensor)
+print("input:", input_tensor.tolist())
+print("result:", result.tolist())
+print("out:", out.tolist())
+print("bitwise_not int64 2d test passed")

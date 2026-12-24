@@ -1,0 +1,33 @@
+import torch
+input_tensor = torch.tensor([1.0, -2.0, 3.5, -4.2])
+output_tensor = torch.neg(input_tensor)
+print(output_tensor)
+print(output_tensor.shape)
+print(output_tensor.dtype)
+print(torch.equal(output_tensor, -input_tensor))
+=====PROGRAM-BOUNDARY=====
+import torch
+a = torch.tensor([[1, -2], [3, -4]])
+b = torch.neg(a)
+print(b)
+print(b.shape)
+print(b.dtype)
+c = torch.neg(b)
+print(torch.equal(c, a))
+=====PROGRAM-BOUNDARY=====
+import torch
+x = torch.tensor([0.0, -0.0, 1e-8, -1e-8])
+y = torch.neg(x)
+print(y)
+print(y[0] == 0.0)
+print(y[1] == 0.0)
+print(torch.isneginf(y).any())
+=====PROGRAM-BOUNDARY=====
+import torch
+t = torch.arange(6).reshape(2, 3).float()
+r = torch.neg(t)
+print(r)
+print(r.sum())
+print(r.min())
+print(r.max())
+print(torch.neg(r).equal(t))

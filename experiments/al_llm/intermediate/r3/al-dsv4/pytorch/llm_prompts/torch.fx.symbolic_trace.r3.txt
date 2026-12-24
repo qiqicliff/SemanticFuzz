@@ -1,0 +1,18 @@
+以下是一个 API 的语义模板信息：
+API：torch.fx.symbolic_trace
+初始代码：
+import torch
+import torch.fx
+
+class SimpleModule(torch.nn.Module):
+    def forward(self, x):
+        return torch.relu(x + 1)
+
+input_data = torch.randn(3, 4)
+gm = torch.fx.symbolic_trace(SimpleModule())
+参数类型：{"concrete_args": "Optional[Dict[str, Any]]", "root": "Union[torch.nn.modules.module.Module, Callable[..., Any]]"}
+功能交互：使用 concrete_args 消除数据结构处理（文档原文：We can also use `concrete_args` to eliminate data-structure handling from
+    our function. This will use pytrees to flatten your input.）
+语法约束：
+
+请生成 1 个调用该 API 的 Python 测试程序；每个程序的总行数须在 13–21 行之间（目标 17 行）；相邻程序之间用单独一行 =====PROGRAM-BOUNDARY===== 分隔；只输出可执行 Python 代码，不要解释、注释或 markdown 标记。

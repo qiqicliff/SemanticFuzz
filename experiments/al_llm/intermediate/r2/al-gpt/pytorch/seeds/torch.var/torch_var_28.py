@@ -1,0 +1,17 @@
+import torch
+input_data = torch.tensor([[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]])
+result = torch.var(input_data, dim=0, correction=1, keepdim=False)
+expected = torch.tensor([4.5, 4.5, 4.5])
+assert torch.allclose(result, expected)
+assert result.shape == (3,)
+print("column variance:", result)
+row_result = torch.var(input_data, dim=1, correction=0, keepdim=True)
+row_expected = torch.tensor([[2.0 / 3.0], [2.0 / 3.0]])
+assert torch.allclose(row_result, row_expected)
+assert row_result.shape == (2, 1)
+print("row population variance:", row_result)
+flat_result = torch.var(input_data, dim=None, correction=0, keepdim=False)
+flat_expected = torch.tensor(35.0 / 12.0)
+assert torch.allclose(flat_result, flat_expected)
+assert flat_result.ndim == 0
+print("overall variance:", flat_result)

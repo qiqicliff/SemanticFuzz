@@ -1,0 +1,88 @@
+{
+  "dir": "/home/zhourongkui/work/2026/SF/paper/ecoop27/al_llm/work/r1/al-gpt/pytorch",
+  "tokens": {
+    "total": 167089,
+    "prompt": 18226,
+    "completion": 148863,
+    "calls": 65,
+    "failed": 1,
+    "seconds": 3248.5520000000006,
+    "by_step": {
+      "unknown": {
+        "calls": 1,
+        "failed": 0,
+        "prompt": 9,
+        "completion": 8,
+        "total": 17
+      },
+      "llm_match_gen": {
+        "calls": 64,
+        "failed": 1,
+        "prompt": 18217,
+        "completion": 148855,
+        "total": 167072
+      }
+    },
+    "by_group": {}
+  },
+  "runtime": {
+    "total_s": 1424.6,
+    "count": 1,
+    "by_stage": {
+      "llm_match": 1424.6
+    },
+    "by_api_top20": {}
+  },
+  "apis": {},
+  "progress": {
+    "method": "al-gpt",
+    "lib": "pytorch",
+    "phase": "llm_match",
+    "apis_planned": 10,
+    "stages": {
+      "llm_match": {
+        "done": 0,
+        "failed": 0
+      },
+      "execute": {
+        "done": 10,
+        "failed": 0
+      }
+    },
+    "globals": {
+      "help": "done",
+      "extract": "done",
+      "llm_probe": "done",
+      "llm_match": "done"
+    },
+    "counters": {
+      "variants": 232
+    },
+    "updated_at": "2026-12-23 18:16:56",
+    "pid": 3057904
+  },
+  "coverage": {
+    "covered_lines": 23587,
+    "num_statements": 274742,
+    "percent": 8.59,
+    "files": 1797
+  },
+  "coverage_parts_pending": 0,
+  "events": 71,
+  "mem": {
+    "total_mb": 128773.1,
+    "available_mb": 95914.3,
+    "used_mb": 32858.8,
+    "swap_total_mb": 32768.0,
+    "swap_free_mb": 8735.6
+  },
+  "load": [
+    35.43,
+    36.65,
+    33.37
+  ],
+  "companion_cpu_s": 1.102,
+  "pid": 3105492,
+  "updated_at": "2026-12-23 18:18:05",
+  "tested_samples": 232
+}

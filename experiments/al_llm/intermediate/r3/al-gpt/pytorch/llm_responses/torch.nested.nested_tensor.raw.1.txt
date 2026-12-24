@@ -1,0 +1,63 @@
+  import torch
+a = torch.tensor([1, 2, 3])
+b = torch.tensor([4, 5])
+c = torch.tensor([6, 7, 8, 9])
+tensor_list = [a, b, c]
+nt = torch.nested.nested_tensor(tensor_list, dtype=torch.float32, device=torch.device("cpu"), requires_grad=False, layout=torch.strided, pin_memory=False)
+assert nt.is_nested
+assert nt.is_leaf
+assert nt.grad_fn is None
+assert nt.dtype == torch.float32
+assert nt.device.type == "cpu"
+assert not nt.requires_grad
+expected = torch.tensor([[1, 2, 3, 0], [4, 5, 0, 0], [6, 7, 8, 9]], dtype=torch.float32)
+torch.testing.assert_close(nt.to_padded_tensor(0), expected)
+print("strided construction passed")
+=====PROGRAM-BOUNDARY=====
+import torch
+a = torch.tensor([1, 2, 3])
+b = torch.tensor([4, 5])
+c = torch.tensor([6, 7, 8, 9])
+tensor_list = [a, b, c]
+nt = torch.nested.nested_tensor(tensor_list, dtype=torch.float32, device=torch.device("cpu"), requires_grad=False, layout=torch.jagged, pin_memory=False)
+assert nt.is_nested
+assert nt.layout == torch.jagged
+assert nt.is_leaf and nt.grad_fn is None
+assert nt.dtype == torch.float32
+assert nt.device.type == "cpu"
+assert not nt.requires_grad
+torch.testing.assert_close(nt.offsets(), torch.tensor([0, 3, 5, 9]))
+torch.testing.assert_close(nt.values(), torch.arange(1, 10, dtype=torch.float32))
+print("jagged construction passed")
+=====PROGRAM-BOUNDARY=====
+import torch
+source = torch.tensor([1.0, 2.0, 3.0], requires_grad=True)
+derived = source * 2
+tensor_list = [derived, derived[:2]]
+nt = torch.nested.nested_tensor(tensor_list, dtype=torch.float32, device=torch.device("cpu"), requires_grad=True, layout=torch.strided, pin_memory=False)
+assert nt.is_leaf
+assert nt.grad_fn is None
+assert nt.requires_grad
+loss = nt.to_padded_tensor(0).sum()
+loss.backward()
+assert source.grad is None
+assert nt.grad is not None
+torch.testing.assert_close(nt.grad.unbind()[0], torch.ones(3))
+torch.testing.assert_close(nt.grad.unbind()[1], torch.ones(2))
+print("leaf autograd isolation passed")
+=====PROGRAM-BOUNDARY=====
+import torch
+a = torch.tensor([[1, 2], [3, 4]], dtype=torch.int64)
+b = torch.tensor([[5, 6]], dtype=torch.int64)
+tensor_list = [a, b]
+nt = torch.nested.nested_tensor(tensor_list, dtype=torch.float64, device=torch.device("cpu"), requires_grad=False, layout=torch.jagged, pin_memory=False)
+assert nt.is_nested
+assert nt.layout == torch.jagged
+assert nt.dtype == torch.float64
+assert nt.device.type == "cpu"
+assert nt.is_leaf and nt.grad_fn is None
+assert not nt.requires_grad
+parts = nt.unbind()
+assert len(parts) == 2
+torch.testing.assert_close(nt.values(), torch.cat(tensor_list).to(torch.float64))
+print("jagged matrix dtype conversion passed")

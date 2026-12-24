@@ -1,0 +1,73 @@
+import torch
+import torch.fx
+
+class Module(torch.nn.Module):
+    def forward(self, x, scale):
+        return torch.relu(x * scale)
+
+module = Module()
+graph = torch.fx.symbolic_trace(module, concrete_args={"scale": 2.0})
+x = torch.randn(3, 4)
+first = graph(x, 2.0)
+second = graph(x, 9.0)
+assert torch.allclose(first, second)
+assert torch.allclose(first, torch.relu(x * 2.0))
+assert len(list(graph.graph.nodes)) > 0
+assert isinstance(graph, torch.fx.GraphModule)
+print("concrete scale ignored")
+
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.fx
+
+class Module(torch.nn.Module):
+    def forward(self, x, bias):
+        return torch.sigmoid(x + bias)
+
+module = Module()
+graph = torch.fx.symbolic_trace(module, concrete_args={"bias": 1.5})
+x = torch.randn(2, 5)
+result_a = graph(x, 1.5)
+result_b = graph(x, -7.0)
+expected = torch.sigmoid(x + 1.5)
+assert torch.allclose(result_a, result_b)
+assert torch.allclose(result_a, expected)
+assert isinstance(graph, torch.fx.GraphModule)
+print("concrete bias ignored")
+
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.fx
+
+def operation(x, factor):
+    return torch.tanh(x * factor)
+
+graph = torch.fx.symbolic_trace(operation, concrete_args={"factor": 3.0})
+x = torch.randn(4)
+output_a = graph(x, 3.0)
+output_b = graph(x, 0.25)
+expected = torch.tanh(x * 3.0)
+assert torch.allclose(output_a, output_b)
+assert torch.allclose(output_a, expected)
+assert isinstance(graph, torch.fx.GraphModule)
+assert len(list(graph.graph.nodes)) >= 3
+print("callable factor ignored")
+
+=====PROGRAM-BOUNDARY=====
+import torch
+import torch.fx
+
+class Module(torch.nn.Module):
+    def forward(self, x, shift):
+        return torch.relu(x - shift)
+
+module = Module()
+graph = torch.fx.symbolic_trace(module, concrete_args={"shift": 4.0})
+x = torch.randn(3, 2)
+output_a = graph(x, 4.0)
+output_b = graph(x, 12.0)
+assert torch.allclose(output_a, output_b)
+assert torch.allclose(output_a, torch.relu(x - 4.0))
+assert isinstance(graph, torch.fx.GraphModule)
+assert graph.graph is not None
+print("concrete shift ignored")

@@ -1,0 +1,90 @@
+{"kind": "note", "ts": 1798033727.568, "msg": "sf driver start", "method": "al-dsv4", "mode": "llm_direct", "lib": "pytorch"}
+{"kind": "note", "ts": 1798033728.751, "msg": "sf_worker start mode=llm_direct", "pid": 3456281, "planned": 10}
+{"kind": "token", "ts": 1798033729.482, "endpoint": "qwen_80b", "step": "", "api": "", "prompt": 9, "completion": 8, "seconds": 0.731, "failed": false}
+{"kind": "stage", "ts": 1798033729.655, "stage": "llm_match", "status": "start"}
+{"kind": "token", "ts": 1798033767.206, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.fake_quantize_per_channel_affine", "prompt": 407, "completion": 2095, "seconds": 37.395, "failed": false}
+{"kind": "token", "ts": 1798033789.698, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.nn.utils.clip_grad_value_", "prompt": 294, "completion": 3173, "seconds": 59.89, "failed": false}
+{"kind": "token", "ts": 1798033798.356, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.nn.utils.clip_grad_value_", "prompt": 294, "completion": 484, "seconds": 8.657, "failed": false}
+{"kind": "token", "ts": 1798033798.858, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.fake_quantize_per_channel_affine", "prompt": 421, "completion": 1730, "seconds": 31.652, "failed": false}
+{"kind": "token", "ts": 1798033809.63, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.bitwise_not", "prompt": 263, "completion": 4297, "seconds": 79.824, "failed": false}
+{"kind": "token", "ts": 1798033829.536, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.distributions.transforms.ExpTransform", "prompt": 290, "completion": 4989, "seconds": 99.727, "failed": false}
+{"kind": "token", "ts": 1798033838.368, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.fake_quantize_per_channel_affine", "prompt": 368, "completion": 2167, "seconds": 39.509, "failed": false}
+{"kind": "token", "ts": 1798033855.357, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.fake_quantize_per_channel_affine", "prompt": 407, "completion": 909, "seconds": 16.988, "failed": false}
+{"kind": "token", "ts": 1798033904.475, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.bitwise_not", "prompt": 262, "completion": 5333, "seconds": 94.844, "failed": false}
+{"kind": "token", "ts": 1798033904.476, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.ao.quantization.observer.get_observer_state_dict", "prompt": 336, "completion": 2533, "seconds": 49.081, "failed": false}
+{"kind": "token", "ts": 1798033909.938, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.distributions.transforms.ExpTransform", "prompt": 272, "completion": 3985, "seconds": 80.402, "failed": false}
+{"kind": "token", "ts": 1798033948.94, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.nn.utils.clip_grad_value_", "prompt": 294, "completion": 7897, "seconds": 150.583, "failed": false}
+{"kind": "token", "ts": 1798033953.594, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.distributions.transforms.ExpTransform", "prompt": 285, "completion": 2273, "seconds": 43.614, "failed": false}
+{"kind": "token", "ts": 1798033958.101, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.bitwise_not", "prompt": 259, "completion": 2907, "seconds": 53.624, "failed": false}
+{"kind": "token", "ts": 1798033961.567, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.nanmean", "prompt": 314, "completion": 3126, "seconds": 57.089, "failed": false}
+{"kind": "mem_emergency", "ts": 1798033977.62, "avail_mb": 5483.7, "killed": 1}
+{"kind": "note", "ts": 1798034033.399, "msg": "sf_worker start mode=llm_direct", "pid": 3466742, "planned": 10}
+{"kind": "mem_emergency", "ts": 1798034038.319, "avail_mb": 4369.8, "killed": 1}
+{"kind": "note", "ts": 1798034071.136, "msg": "sf_worker start mode=llm_direct", "pid": 3467922, "planned": 10}
+{"kind": "token", "ts": 1798034072.062, "endpoint": "qwen_80b", "step": "", "api": "", "prompt": 9, "completion": 8, "seconds": 0.926, "failed": false}
+{"kind": "stage", "ts": 1798034073.197, "stage": "llm_match", "status": "start"}
+{"kind": "token", "ts": 1798034127.703, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.nn.utils.clip_grad_value_", "prompt": 294, "completion": 2850, "seconds": 53.696, "failed": false}
+{"kind": "token", "ts": 1798034150.855, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.bitwise_not", "prompt": 263, "completion": 4333, "seconds": 76.844, "failed": false}
+{"kind": "token", "ts": 1798034172.295, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.nn.utils.clip_grad_value_", "prompt": 294, "completion": 2357, "seconds": 44.504, "failed": false}
+{"kind": "token", "ts": 1798034184.841, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.distributions.transforms.ExpTransform", "prompt": 290, "completion": 5328, "seconds": 110.831, "failed": false}
+{"kind": "token", "ts": 1798034219.08, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.bitwise_not", "prompt": 262, "completion": 3844, "seconds": 68.225, "failed": false}
+{"kind": "token", "ts": 1798034222.287, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.nn.utils.clip_grad_value_", "prompt": 294, "completion": 2538, "seconds": 49.992, "failed": false}
+{"kind": "token", "ts": 1798034260.707, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.nn.utils.clip_grad_value_", "prompt": 294, "completion": 1951, "seconds": 38.419, "failed": false}
+{"kind": "token", "ts": 1798034311.275, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.bitwise_not", "prompt": 259, "completion": 4721, "seconds": 92.194, "failed": false}
+{"kind": "token", "ts": 1798034346.376, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.distributions.transforms.ExpTransform", "prompt": 272, "completion": 7861, "seconds": 161.535, "failed": false}
+{"kind": "token", "ts": 1798034376.85, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.nanmean", "prompt": 628, "completion": 16527, "seconds": 302.466, "failed": false}
+{"kind": "token", "ts": 1798034401.174, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.distributions.transforms.ExpTransform", "prompt": 285, "completion": 2650, "seconds": 54.797, "failed": false}
+{"kind": "token", "ts": 1798034441.148, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.distributions.transforms.ExpTransform", "prompt": 284, "completion": 2087, "seconds": 39.973, "failed": false}
+{"kind": "token", "ts": 1798034473.984, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.bitwise_not", "prompt": 263, "completion": 8141, "seconds": 162.708, "failed": false}
+{"kind": "token", "ts": 1798034522.366, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.distributions.transforms.ExpTransform", "prompt": 291, "completion": 4022, "seconds": 81.216, "failed": false}
+{"kind": "token", "ts": 1798034539.24, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.autograd.grad_mode.set_multithreading_enabled", "prompt": 616, "completion": 15275, "seconds": 278.531, "failed": false}
+{"kind": "token", "ts": 1798034550.637, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.bitwise_not", "prompt": 262, "completion": 3757, "seconds": 76.651, "failed": false}
+{"kind": "token", "ts": 1798034580.585, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.distributions.transforms.ExpTransform", "prompt": 290, "completion": 2989, "seconds": 58.219, "failed": false}
+{"kind": "token", "ts": 1798034584.901, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.nn.functional.softmax", "prompt": 375, "completion": 1741, "seconds": 34.263, "failed": false}
+{"kind": "token", "ts": 1798034649.486, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.nn.functional.softmax", "prompt": 375, "completion": 3492, "seconds": 64.584, "failed": false}
+{"kind": "token", "ts": 1798034709.028, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.nanmean", "prompt": 662, "completion": 19075, "seconds": 332.177, "failed": false}
+{"kind": "token", "ts": 1798034725.69, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.nn.functional.softmax", "prompt": 375, "completion": 3847, "seconds": 76.203, "failed": false}
+{"kind": "token", "ts": 1798034731.336, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.var", "prompt": 324, "completion": 8192, "seconds": 150.75, "failed": false}
+{"kind": "token", "ts": 1798034783.306, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.nn.functional.softmax", "prompt": 375, "completion": 2937, "seconds": 57.615, "failed": false}
+{"kind": "token", "ts": 1798034818.499, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.var", "prompt": 397, "completion": 4482, "seconds": 87.162, "failed": false}
+{"kind": "token", "ts": 1798034851.406, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.nanmean", "prompt": 364, "completion": 7501, "seconds": 142.377, "failed": false}
+{"kind": "token", "ts": 1798034860.326, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.nn.functional.softmax", "prompt": 375, "completion": 4140, "seconds": 77.019, "failed": false}
+{"kind": "token", "ts": 1798034929.917, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.var", "prompt": 346, "completion": 5796, "seconds": 111.417, "failed": false}
+{"kind": "token", "ts": 1798034931.721, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.nn.functional.softmax", "prompt": 375, "completion": 3641, "seconds": 71.395, "failed": false}
+{"kind": "token", "ts": 1798034988.214, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.nn.functional.softmax", "prompt": 375, "completion": 2467, "seconds": 56.491, "failed": false}
+{"kind": "token", "ts": 1798035002.672, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.nanmean", "prompt": 349, "completion": 7445, "seconds": 151.265, "failed": false}
+{"kind": "token", "ts": 1798035018.901, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.var", "prompt": 340, "completion": 4251, "seconds": 88.983, "failed": false}
+{"kind": "token", "ts": 1798035111.371, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.var_mean", "prompt": 292, "completion": 6173, "seconds": 123.155, "failed": false}
+{"kind": "token", "ts": 1798035128.703, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.nanmean", "prompt": 341, "completion": 6628, "seconds": 126.03, "failed": false}
+{"kind": "token", "ts": 1798035135.338, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.autograd.grad_mode.set_multithreading_enabled", "prompt": 600, "completion": 17394, "seconds": 596.097, "failed": false}
+{"kind": "token", "ts": 1798035214.951, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.var_mean", "prompt": 334, "completion": 5408, "seconds": 103.579, "failed": false}
+{"kind": "token", "ts": 1798035229.093, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.nanmean", "prompt": 313, "completion": 5403, "seconds": 100.389, "failed": false}
+{"kind": "token", "ts": 1798035302.118, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.var", "prompt": 648, "completion": 14967, "seconds": 283.216, "failed": false}
+{"kind": "token", "ts": 1798035329.671, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.nanmean", "prompt": 314, "completion": 5423, "seconds": 100.577, "failed": false}
+{"kind": "token", "ts": 1798035334.736, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.var_mean", "prompt": 329, "completion": 6135, "seconds": 119.785, "failed": false}
+{"kind": "token", "ts": 1798035423.616, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.nanmean", "prompt": 331, "completion": 5364, "seconds": 93.944, "failed": false}
+{"kind": "token", "ts": 1798035445.252, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.var_mean", "prompt": 293, "completion": 6458, "seconds": 110.515, "failed": false}
+{"kind": "token", "ts": 1798035445.831, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.var", "prompt": 397, "completion": 7663, "seconds": 143.712, "failed": false}
+{"kind": "token", "ts": 1798035504.259, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.var", "prompt": 346, "completion": 3009, "seconds": 58.423, "failed": false}
+{"kind": "token", "ts": 1798035559.04, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.var_mean", "prompt": 292, "completion": 6309, "seconds": 113.206, "failed": false}
+{"kind": "token", "ts": 1798035576.247, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.nanmean", "prompt": 364, "completion": 7924, "seconds": 152.631, "failed": false}
+{"kind": "token", "ts": 1798035650.494, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.var_mean", "prompt": 334, "completion": 4896, "seconds": 91.453, "failed": false}
+{"kind": "token", "ts": 1798035701.658, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.var_mean", "prompt": 329, "completion": 2668, "seconds": 51.163, "failed": false}
+{"kind": "token", "ts": 1798035741.252, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.autograd.grad_mode.set_multithreading_enabled", "prompt": 616, "completion": 20844, "seconds": 605.913, "failed": false}
+{"kind": "token", "ts": 1798035860.972, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.nanmean", "prompt": 698, "completion": 16239, "seconds": 284.724, "failed": false}
+{"kind": "note", "ts": 1798035873.034, "msg": "sf_worker start mode=llm_direct", "pid": 3530337, "planned": 10}
+{"kind": "token", "ts": 1798035873.735, "endpoint": "qwen_80b", "step": "", "api": "", "prompt": 9, "completion": 8, "seconds": 0.701, "failed": false}
+{"kind": "stage", "ts": 1798035874.89, "stage": "llm_match", "status": "start"}
+{"kind": "token", "ts": 1798035975.358, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.var", "prompt": 324, "completion": 4947, "seconds": 99.955, "failed": false}
+{"kind": "token", "ts": 1798036035.86, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.nanmean", "prompt": 314, "completion": 8192, "seconds": 160.457, "failed": false}
+{"kind": "token", "ts": 1798036061.589, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.var", "prompt": 397, "completion": 4470, "seconds": 85.911, "failed": false}
+{"kind": "token", "ts": 1798036179.881, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.var", "prompt": 346, "completion": 6595, "seconds": 118.032, "failed": false}
+{"kind": "token", "ts": 1798036228.65, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.autograd.grad_mode.set_multithreading_enabled", "prompt": 616, "completion": 19944, "seconds": 353.255, "failed": false}
+{"kind": "token", "ts": 1798036273.089, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.nanmean", "prompt": 662, "completion": 14398, "seconds": 236.469, "failed": false}
+{"kind": "token", "ts": 1798036298.269, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.nanmean", "prompt": 364, "completion": 1722, "seconds": 25.18, "failed": false}
+{"kind": "token", "ts": 1798036668.191, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.autograd.grad_mode.set_multithreading_enabled", "prompt": 900, "completion": 40960, "seconds": 439.54, "failed": true}
+{"kind": "token", "ts": 1798036778.718, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.autograd.grad_mode.set_multithreading_enabled", "prompt": 616, "completion": 17727, "seconds": 109.524, "failed": false}
+{"kind": "token", "ts": 1798036914.131, "endpoint": "deepseek-v4-flash-0731", "step": "llm_match_gen", "api": "torch.autograd.grad_mode.set_multithreading_enabled", "prompt": 600, "completion": 20217, "seconds": 135.412, "failed": false}
+{"kind": "stage", "ts": 1798037035.435, "variants": 269, "exec_poison_skip": 0, "results": {"success": 247, "runerror": 0, "runcrash": 0, "timeout": 0, "exception": 22}, "seconds": 1160.5, "status": "done", "stage": "llm_match"}
+{"kind": "runtime", "ts": 1798037035.435, "stage": "llm_match", "api": "", "seconds": 1160.5}
+{"kind": "note", "ts": 1798037036.447, "msg": "sf_worker done", "variants": 269}

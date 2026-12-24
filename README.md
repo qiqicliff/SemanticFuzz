@@ -1,6 +1,7 @@
 # SemanticFuzz — Supplementary Material
 
-It contains the
+This package accompanies the submission *Semantics-Guided Fuzzing: Enhancing
+Deep Learning Library Testing with Large Language Models*. It contains the
 SemanticFuzz implementation, the scripts used to run every experiment, and the
 intermediate and final data behind each table and figure in the evaluation.
 
@@ -31,6 +32,9 @@ experiments/
   rq3_bugs/           RQ3 — detected bugs and per-bug audit (Table 6, Figure 7)
   rq4_ablation/       RQ4 — component ablations and direct-LLM comparison
                       (Table 7)
+  al_llm/             follow-up ablation: SF (Qwen80b) vs direct stronger
+                      LLMs (dsv4, GPT-6-sol), 3 rounds x 10 PyTorch APIs;
+                      paper in al_llm/commit/, see al_llm/DATA_MANIFEST.md
 ```
 
 ## Code

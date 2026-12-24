@@ -1,0 +1,11 @@
+import torch
+input = torch.arange(-6, 6, dtype=torch.float32).reshape(2, 3, 2)
+scale = torch.tensor([0.25, 0.5, 1.0], dtype=torch.float32)
+zero_point = torch.tensor([0, 1, 2], dtype=torch.int32)
+result = torch.fake_quantize_per_channel_affine(input, scale, zero_point, 1, 0, 7)
+print("input:", input)
+print("result:", result)
+print("dtype:", result.dtype)
+print("shape:", result.shape)
+print("minimum:", result.min().item())
+print("maximum:", result.max().item())

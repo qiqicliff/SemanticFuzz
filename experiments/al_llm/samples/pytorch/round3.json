@@ -1,0 +1,32 @@
+{
+ "lib": "pytorch",
+ "round": 3,
+ "n": 10,
+ "apis": [
+  "torch.view_as_real",
+  "torch.special.i0e",
+  "torch.fx.symbolic_trace",
+  "torch.optim.lr_scheduler.LambdaLR",
+  "torch.div",
+  "torch.logaddexp",
+  "torch.neg",
+  "torch.nested.nested_tensor",
+  "torch.nn.functional.tanhshrink",
+  "torch.randn_like"
+ ],
+ "seed": 20261223,
+ "selected_at": "2026-12-23 17:32:13",
+ "strata": {
+  "torch.ao": 1,
+  "torch.autograd": 1,
+  "torch.distributed": 1,
+  "torch.distributions": 1,
+  "torch.div": 1,
+  "torch.logaddexp": 1,
+  "torch.neg": 1,
+  "torch.nested": 1,
+  "torch.nn": 1,
+  "torch.randn_like": 1
+ },
+ "replaced_at": "2026-12-23 21:40:34"
+}
