@@ -8,6 +8,19 @@ intermediate and final data behind each table and figure in the evaluation.
 The package is self-contained except for the DL-library virtual environments
 and the LLM endpoint (see **Reproduction**).
 
+## LLM Supplementary Comparison Experiment
+
+A concise supplemental study comparing SemanticFuzz (Qwen80b) with direct
+code generation by stronger LLMs (dsv4 and GPT-6-sol) on PyTorch APIs:
+3 rounds $\times$ 10 APIs, matched program count and length, replayed
+statement coverage.
+
+- **PDF:** [LLM_Supplementary_Comparison.pdf](LLM_Supplementary_Comparison.pdf)
+- **LaTeX source:** [LLM_Supplementary_Comparison.tex](LLM_Supplementary_Comparison.tex)
+- **Artifacts and scripts:** [experiments/al_llm/](experiments/al_llm/) (see its `DATA_MANIFEST.md`)
+
+![LLM Supplementary Comparison Experiment results](llm_supp_figure.png)
+
 ## Contents
 
 ```

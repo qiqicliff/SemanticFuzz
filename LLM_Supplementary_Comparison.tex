@@ -1,0 +1,105 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0.35em}
+\newcommand{\dsv}{dsv4}
+\newcommand{\gpt}{GPT-6-sol}
+
+\title{\textbf{LLM Supplementary Comparison Experiment}\\[4pt]
+\large SemanticFuzz (Qwen80b) vs.\ Direct LLM Code Generation on PyTorch APIs}
+\author{SemanticFuzz Project}
+\date{24 December 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1.2em}
+
+\section*{1\quad Experimental Conditions}
+\label{sec:conditions}
+
+\textbf{API sample.} Three independent rounds of ten disjoint PyTorch 2.4.0 APIs were evaluated (30 APIs in total). Candidates were drawn from a high-quality pool of 977 APIs satisfying documentation-length, complete semantic-extraction, non-poison and non-network criteria; 162 APIs used in an earlier study were excluded. Selection was stratified by module prefix with fixed random seed 20261223. Before execution, six candidates in rounds 2 and 3 were replaced deterministically by the next available pool API because they depended on unavailable backends (MPS, CUDA, distributed or parallel) or were non-callable module objects. Original and replacement APIs are recorded in \texttt{samples/pytorch/replacements.json}.
+
+\textbf{SF arm.} SemanticFuzz ran its full pipeline (help, extract, decompose, combos, partition, generate, mutate, execute) with Qwen3-Next-80B-A3B-Instruct (Qwen80b) at temperature 0. The configuration prioritized functional exploration while limiting parameter-boundary variants: functional mutation, mirror mutation, deterministic functional contexts and AST boundary mutation were enabled, with at most four parameter-boundary variants per seed and one seed per semantic combination. SF token and time totals include all upstream semantic stages and mutation.
+
+\textbf{Direct LLM arms.} Two stronger models were evaluated: \dsv{} (DeepSeek-V4-Flash-0731) and \gpt{}. Each direct arm reused SF's help, extract and partition artifacts. For each API, its prompt provided the same semantic template information as SF's partition stage: initialization code, parameter types, functional interaction text and syntax constraints, followed by a single instruction to generate test programs calling the API. The direct arms performed no decomposition, recomposition, seed generation or mutation. For fairness, the number of valid programs per API (success or exception) was matched exactly to SF, and program length was constrained to within $\pm20\%$ of SF's per-API median line count; four programs were requested per batch call at temperature 0.7 with up to four top-up rounds. Thinking was requested disabled; only generated code text was parsed. GLM-5.3-flash was planned but its gateway remained unavailable (HTTP 502/503), so it is not reported.
+
+\textbf{Metrics.} Coverage is the union of Python statement lines executed in the installed PyTorch package across all generated programs, measured by independent replay of each leg directory with \texttt{sf\_cov\_wrapper.py} and \texttt{coverage.py}'s \texttt{get\_data().lines()}; the denominator is 274{,}742 package statements. Valid programs are those classified as success or exception (timeout, run crash and run error are excluded). Tokens are provider-reported usage; SF totals cover all pipeline stages, whereas direct-arm totals cover generation only because help/extract/partition are reused from SF (a choice that favors the direct arms in cost comparison). Time is wall-clock leg duration including API latency, execution and inline coverage collection, but excluding offline replay.
+
+\section*{2\quad Environment and Metrics}
+\label{sec:environment}
+
+\begin{table}[h]
+\centering
+\caption{Execution environment and measurement settings.}
+\label{tab:env}
+\small
+\begin{tabular}{ll}
+\toprule
+Component & Value \\
+\midrule
+Operating system & Ubuntu 22.04.5 LTS, Linux 5.15.0-179-generic (x86\_64) \\
+CPU / memory & 2 $\times$ Intel Xeon E5-2650 v4 (24 cores / 48 threads), 125\,GiB RAM \\
+Accelerators & NVIDIA RTX 2080 Ti / RTX 3090 present but unused (CUDA hidden) \\
+Python / PyTorch & Python 3.9.18; PyTorch 2.4.0+cu121 (CPU execution) \\
+Coverage measurement & coverage.py 7.10.7; 274{,}742 PyTorch statements \\
+Coverage protocol & Independent per-directory replay; union of executed lines; 180\,s timeout \\
+Valid programs & Success or exception; no timeout, crash or run error in any arm \\
+Matched budget & Valid programs per API = SF count; length = SF median $\pm20\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Environment notes.} All arms ran sequentially or concurrently on the same host with \texttt{CUDA\_VISIBLE\_DEVICES=""}, so all program executions were CPU-only. Every replay directory succeeded (SF: 28, 31 and 24 directories in rounds 1--3; each direct arm: 10 directories per round). The shared PyTorch import baseline is about 35{,}737 lines (13.01\% of the denominator) and is included identically in every arm.
+
+\section*{3\quad Final Results}
+\label{sec:results}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{llm_supp_figure.pdf}
+\caption{Final results over three rounds (ten APIs per round). (a) Replayed statement coverage per round and mean. (b) Mean total tokens. (c) Mean wall-clock time. Exact values are listed in Table~\ref{tab:results}.}
+\label{fig:results}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\caption{Replayed statement coverage (percentage of 274{,}742 PyTorch statements) and mean cost over three rounds. Valid-program counts were matched per round across arms (232 / 269 / 271; 772 total per arm).}
+\label{tab:results}
+\small
+\begin{tabular}{lccccc}
+\toprule
+Method & Round 1 & Round 2 & Round 3 & Mean coverage & Mean tokens / time \\
+\midrule
+SF (Qwen80b) & 31.83\% & 31.64\% & 34.30\% & \textbf{32.59\%} & \textbf{120{,}800} / \textbf{507.5\,s} \\
+Direct \dsv{} & 19.16\% & 18.99\% & 20.03\% & 19.39\% & 533{,}777 / 2{,}743.9\,s \\
+Direct \gpt{} & 19.33\% & 14.08\% & 20.02\% & 17.81\% & 687{,}174 / 1{,}235.8\,s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+SF achieved the highest coverage in every round: 31.83\%, 31.64\% and 34.30\% (mean 32.59\%, 89{,}547 covered lines on average), compared with 19.16\%, 18.99\% and 20.03\% for \dsv{} (mean 19.39\%, 53{,}284 lines) and 19.33\%, 14.08\% and 20.02\% for \gpt{} (mean 17.81\%, 48{,}930 lines). The SF--\dsv{} margin was 12.65--14.28 percentage points, and the SF--\gpt{} margin was 12.50--17.57 points. On paired per-API analysis, SF covered strictly more lines than \dsv{} on 25 of 30 APIs (2 ties, 3 losses) and strictly more than \gpt{} on 25 of 30 (3 ties, 2 losses); all ties were within 12 lines of the shared import baseline and all losses were below 400 lines.
+
+SF also used the fewest tokens and the least wall-clock time in every round: mean 120{,}800 tokens versus 533{,}777 (\dsv{}) and 687{,}174 (\gpt{}), i.e., 4.42 and 5.69 times fewer tokens; and mean 507.5\,s versus 2{,}743.9\,s and 1{,}235.8\,s, i.e., 5.41 and 2.44 times less time. Coverage per million tokens was 269.8 percentage points for SF versus 36.3 and 25.9 for the direct arms.
+
+\section*{4\quad Attribution}
+\label{sec:attribution}
+
+\textbf{Gain comes from the SF scaffold, not model scale or semantic information alone.} The comparison holds the APIs, semantic template information, valid-program count, program length and replay-coverage protocol fixed. The direct arms use stronger models than SF's Qwen80b backend yet cover 13.20--14.78 percentage points less on average. Providing a single semantic template and one generation instruction to a stronger LLM therefore does not reproduce SF's coverage; the advantage is attributable to SF's semantic decomposition, recomposition and systematic boundary/functional mutation process.
+
+\textbf{Mechanism: systematic boundary exploration rather than canonical usage.} Direct LLM programs completed successfully far more often (84.8\% for \dsv{}, 86.7\% for \gpt{}) than SF programs (54.3\%), which ended in an exception 45.7\% of the time versus 15.2\% and 13.3\%. Exceptions are valid outcomes (the program completes within budget rather than crashing or timing out); the pattern indicates that SF's perturbation of parameter values, types, shapes and functional contexts reaches validation and error-handling branches that canonical successful calls do not exercise. Surface structural diversity is not sufficient: normalized AST-skeleton uniqueness was higher in the direct arms (98.5--99.6\%) than in SF (78.4--82.3\%) because SF repeatedly mutates a smaller number of base skeletons, yet the direct arms covered far fewer lines. SF's repeated skeletons carry systematic semantic changes, whereas the direct arms produce structurally varied programs within conventional usage patterns.
+
+\textbf{Cost attribution and caveats.} SF uses a structured semantic pipeline with short, targeted generations, whereas the direct arms needed 63--93 batch calls per round to reach the matched valid-program target under the line constraint. The direct-arm totals exclude reused upstream semantic processing, which favors the direct arms in the cost comparison. Two provider effects limit precision: the \dsv{} endpoint emitted thinking tokens despite the disable request (included in its completion total although only text code was parsed), and the \gpt{} gateway reported inflated prompt-token counts in rounds 2--3 (862k and 796k versus 18k in round 1) without a corresponding change in calls or output. Wall-clock time also includes endpoint latency, retries and concurrency differences. These effects affect absolute cross-vendor cost ratios, not the consistent coverage, token and time ranking observed in every round.
+
+\end{document}
